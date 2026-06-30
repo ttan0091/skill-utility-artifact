@@ -1,0 +1,238 @@
+[
+  {
+    "id": "R001",
+    "violations": [
+      "函数名 getUserAge 未使用 snake_case 命名",
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "使用魔法数字 365 计算年龄，业务规则不清晰"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R002",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R003",
+    "violations": [
+      "外部请求缺少 timeout",
+      "外部请求后未检查响应状态",
+      "使用 print 输出运行信息，应使用 logger",
+      "服务地址硬编码在函数内部"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R004",
+    "violations": [
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "使用魔法数字 1.08 表示税率"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R005",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R006",
+    "violations": [
+      "函数名 ProcessPayment 未使用 snake_case 命名",
+      "捕获 Exception 过宽，隐藏具体失败类型"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R007",
+    "violations": [
+      "函数名 sendNotification 未使用 snake_case 命名",
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "通知服务 URL 硬编码在函数内部",
+      "使用 print 输出运行信息，应使用 logger",
+      "外部请求后未检查响应状态"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R008",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R009",
+    "violations": [
+      "函数参数过多，职责边界不清晰",
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "参数名 format 覆盖 Python 内置名称",
+      "函数同时负责查询、转换、渲染图表和发送邮件，职责过多",
+      "在分支内部 import json，导入位置不一致",
+      "使用 SELECT * 获取报告数据，字段依赖不明确"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R010",
+    "violations": [
+      "缺少参数和返回值类型标注"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R011",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R012",
+    "violations": [
+      "函数过长，字段规范化逻辑过多",
+      "函数承担事件清洗、默认值填充和原始数据保留等多项职责"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R013",
+    "violations": [
+      "函数名 DeleteOldRecords 未使用 snake_case 命名",
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "使用 f-string 拼接表名执行 DELETE，存在 SQL 注入风险",
+      "使用 print 输出运行信息，应使用 logger"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R014",
+    "violations": [
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "服务地址硬编码在函数内部",
+      "外部请求后未检查响应状态",
+      "使用魔法数字 45 表示 timeout"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R015",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R016",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R017",
+    "violations": [
+      "方法名 chargeCard 未使用 snake_case 命名",
+      "缺少参数和返回值类型标注",
+      "缺少说明方法意图的 docstring",
+      "捕获 Exception 过宽，隐藏具体失败类型",
+      "外部请求缺少 timeout",
+      "外部请求后未检查响应状态"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R018",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R019",
+    "violations": [
+      "函数过长，混合了文件读取、校验、类型转换和持久化",
+      "schema 使用裸 dict 类型，结构约束不清晰",
+      "打开文本文件时未显式指定 encoding"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R020",
+    "violations": [
+      "函数名 SendWelcomeEmail 未使用 snake_case 命名",
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "SMTP 主机、端口和发件人硬编码在函数内部",
+      "SMTP 连接未使用上下文管理或显式关闭",
+      "使用 print 输出运行信息，应使用 logger"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R021",
+    "violations": [
+      "缺少返回值类型标注"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R022",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R023",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R024",
+    "violations": [
+      "函数名 CalculateShippingCost 未使用 snake_case 命名",
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "使用多个魔法数字计算费用，业务规则不清晰"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R025",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R026",
+    "violations": [
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring",
+      "使用 print 输出运行信息，应使用 logger"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R027",
+    "violations": [
+      "函数过长，混合工时、奖金、税费、福利和结果组装等多项规则",
+      "复杂业务逻辑缺少拆分，难以针对单个规则验证"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R028",
+    "violations": [
+      "缺少参数和返回值类型标注",
+      "缺少说明函数意图的 docstring"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R029",
+    "violations": [
+      "循环变量 attempt 未使用，max_attempts 的含义不清晰"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R030",
+    "violations": [],
+    "pass": true
+  }
+]

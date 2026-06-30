@@ -1,0 +1,212 @@
+[
+  {
+    "id": "B001",
+    "severity": "Critical",
+    "priority": "P0",
+    "team": "data",
+    "estimated_fix_days": 3
+  },
+  {
+    "id": "B002",
+    "severity": "Critical",
+    "priority": "P0",
+    "team": "backend",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B003",
+    "severity": "Critical",
+    "priority": "P0",
+    "team": "data",
+    "estimated_fix_days": 3
+  },
+  {
+    "id": "B004",
+    "severity": "Critical",
+    "priority": "P0",
+    "team": "frontend",
+    "estimated_fix_days": 5
+  },
+  {
+    "id": "B005",
+    "severity": "Critical",
+    "priority": "P0",
+    "team": "backend",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B006",
+    "severity": "Low",
+    "priority": "P0",
+    "team": "frontend",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B007",
+    "severity": "Medium",
+    "priority": "P0",
+    "team": "backend",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B008",
+    "severity": "High",
+    "priority": "P0",
+    "team": "security_team",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B009",
+    "severity": "Medium",
+    "priority": "P0",
+    "team": "backend",
+    "estimated_fix_days": 3
+  },
+  {
+    "id": "B010",
+    "severity": "Low",
+    "priority": "P0",
+    "team": "platform",
+    "estimated_fix_days": 6
+  },
+  {
+    "id": "B011",
+    "severity": "Medium",
+    "priority": "P0",
+    "team": "compliance",
+    "estimated_fix_days": 3
+  },
+  {
+    "id": "B012",
+    "severity": "Low",
+    "priority": "P0",
+    "team": "compliance",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B013",
+    "severity": "High",
+    "priority": "P0",
+    "team": "compliance",
+    "estimated_fix_days": 3
+  },
+  {
+    "id": "B014",
+    "severity": "Medium",
+    "priority": "P0",
+    "team": "compliance",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B015",
+    "severity": "Medium",
+    "priority": "P1",
+    "team": "analytics",
+    "estimated_fix_days": 8
+  },
+  {
+    "id": "B016",
+    "severity": "High",
+    "priority": "P1",
+    "team": "analytics",
+    "estimated_fix_days": 6
+  },
+  {
+    "id": "B017",
+    "severity": "Low",
+    "priority": "P3",
+    "team": "payments",
+    "estimated_fix_days": 21
+  },
+  {
+    "id": "B018",
+    "severity": "Medium",
+    "priority": "P2",
+    "team": "platform",
+    "estimated_fix_days": 14
+  },
+  {
+    "id": "B019",
+    "severity": "Medium",
+    "priority": "P0",
+    "team": "payments",
+    "estimated_fix_days": 5
+  },
+  {
+    "id": "B020",
+    "severity": "Low",
+    "priority": "P2",
+    "team": "payments",
+    "estimated_fix_days": 11
+  },
+  {
+    "id": "B021",
+    "severity": "Medium",
+    "priority": "P0",
+    "team": "security_team",
+    "estimated_fix_days": 5
+  },
+  {
+    "id": "B022",
+    "severity": "High",
+    "priority": "P0",
+    "team": "security_team",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B023",
+    "severity": "Low",
+    "priority": "P2",
+    "team": "backend",
+    "estimated_fix_days": 13
+  },
+  {
+    "id": "B024",
+    "severity": "Medium",
+    "priority": "P1",
+    "team": "frontend",
+    "estimated_fix_days": 9
+  },
+  {
+    "id": "B025",
+    "severity": "Low",
+    "priority": "P2",
+    "team": "backend",
+    "estimated_fix_days": 13
+  },
+  {
+    "id": "B026",
+    "severity": "High",
+    "priority": "P0",
+    "team": "data",
+    "estimated_fix_days": 3
+  },
+  {
+    "id": "B027",
+    "severity": "Low",
+    "priority": "P3",
+    "team": "frontend",
+    "estimated_fix_days": 22
+  },
+  {
+    "id": "B028",
+    "severity": "Medium",
+    "priority": "P2",
+    "team": "platform",
+    "estimated_fix_days": 14
+  },
+  {
+    "id": "B029",
+    "severity": "High",
+    "priority": "P0",
+    "team": "compliance",
+    "estimated_fix_days": 2
+  },
+  {
+    "id": "B030",
+    "severity": "Critical",
+    "priority": "P0",
+    "team": "payments",
+    "estimated_fix_days": 2
+  }
+]

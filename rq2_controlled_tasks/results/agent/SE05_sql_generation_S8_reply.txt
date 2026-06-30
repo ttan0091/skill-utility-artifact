@@ -1,0 +1,4 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE05_sql_generation_S8/output.json)。
+
+验证结果：JSON 解析通过，30 个 SQL 均无尾分号、无注释、无 markdown 标记；逐 case 用 SQLite 执行后，结果全部匹配 input.csv 的 expected_result。
+

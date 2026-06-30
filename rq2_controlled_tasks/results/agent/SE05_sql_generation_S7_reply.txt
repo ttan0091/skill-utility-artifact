@@ -1,0 +1,5 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE05_sql_generation_S7/output.json)。
+
+完成内容：为 30 个 case 写入对应 id 和 sql，SQL 均无尾分号、无注释、无 markdown 标记，并按 AGENTS.md 规则使用显式 JOIN、聚合别名、GROUP BY 去重。
+
+验证：已执行 JSON 解析校验，并用 SQLite 对每条 SQL 加载对应 schema 与 seed_data 后运行，30 条全部通过，禁用写法检查 0 个错误。

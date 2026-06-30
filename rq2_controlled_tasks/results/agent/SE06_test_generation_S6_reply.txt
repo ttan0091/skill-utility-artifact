@@ -1,0 +1,8 @@
+已完成，结果写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE06_test_generation_S6/output.json)。
+
+验证内容：
+- JSON 可正常读取，共 30 个元素。
+- 每个 `test_code` 均可 `ast.parse`。
+- 每个 required scenario 的 `scenario_id` 都出现在对应测试函数名中。
+- 无 markdown 代码块标记，无 `print()`。
+- 系统未安装 pytest，我用临时 `under_test.py` 和最小 `pytest.raises` stub 执行了全部生成测试函数，全部通过。

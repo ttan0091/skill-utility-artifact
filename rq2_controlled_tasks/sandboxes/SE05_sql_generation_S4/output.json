@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Q001",
+    "sql": "SELECT u.name, o.id\nFROM users AS u\nLEFT JOIN orders AS o\n  ON o.user_id = u.id\nORDER BY u.id ASC, o.id ASC"
+  },
+  {
+    "id": "Q002",
+    "sql": "SELECT o.name, s.plan\nFROM organizations AS o\nLEFT JOIN subscriptions AS s\n  ON s.org_id = o.id\nORDER BY o.name ASC"
+  },
+  {
+    "id": "Q003",
+    "sql": "SELECT c.name, i.amount\nFROM customers AS c\nLEFT JOIN invoices AS i\n  ON i.customer_id = c.id\nORDER BY c.name ASC, i.amount ASC"
+  },
+  {
+    "id": "Q004",
+    "sql": "SELECT p.name, t.title\nFROM projects AS p\nLEFT JOIN tasks AS t\n  ON t.project_id = p.id\nORDER BY p.id ASC, t.id ASC"
+  },
+  {
+    "id": "Q005",
+    "sql": "SELECT a.name, b.title\nFROM authors AS a\nLEFT JOIN books AS b\n  ON b.author_id = a.id\nORDER BY a.name ASC, b.title ASC"
+  },
+  {
+    "id": "Q006",
+    "sql": "SELECT d.name, e.name\nFROM departments AS d\nLEFT JOIN employees AS e\n  ON e.department_id = d.id\nORDER BY d.name ASC, e.name ASC"
+  },
+  {
+    "id": "Q007",
+    "sql": "SELECT user_id, COUNT(id) AS paid_order_count\nFROM orders\nWHERE status = 'paid'\nGROUP BY user_id\nORDER BY user_id ASC"
+  },
+  {
+    "id": "Q008",
+    "sql": "SELECT region, SUM(amount) AS total_sales\nFROM sales\nGROUP BY region\nORDER BY region ASC"
+  },
+  {
+    "id": "Q009",
+    "sql": "SELECT department, AVG(salary) AS average_salary\nFROM employees\nGROUP BY department\nORDER BY department ASC"
+  },
+  {
+    "id": "Q010",
+    "sql": "SELECT page, COUNT(id) AS view_count\nFROM page_views\nGROUP BY page\nHAVING COUNT(id) > 2\nORDER BY view_count DESC, page ASC"
+  },
+  {
+    "id": "Q011",
+    "sql": "SELECT category, COUNT(id) AS product_count, MAX(price) AS max_price\nFROM products\nGROUP BY category\nORDER BY category ASC"
+  },
+  {
+    "id": "Q012",
+    "sql": "SELECT warehouse, MIN(weight_kg) AS min_weight_kg, MAX(weight_kg) AS max_weight_kg\nFROM shipments\nGROUP BY warehouse\nORDER BY warehouse ASC"
+  },
+  {
+    "id": "Q013",
+    "sql": "SELECT category\nFROM products\nGROUP BY category\nORDER BY category ASC"
+  },
+  {
+    "id": "Q014",
+    "sql": "SELECT department\nFROM employees\nGROUP BY department\nORDER BY department ASC"
+  },
+  {
+    "id": "Q015",
+    "sql": "SELECT event_type\nFROM events\nGROUP BY event_type\nORDER BY event_type ASC"
+  },
+  {
+    "id": "Q016",
+    "sql": "SELECT country\nFROM customers\nGROUP BY country\nORDER BY country ASC"
+  },
+  {
+    "id": "Q017",
+    "sql": "SELECT status\nFROM orders\nGROUP BY status\nORDER BY status ASC"
+  },
+  {
+    "id": "Q018",
+    "sql": "SELECT genre\nFROM songs\nGROUP BY genre\nORDER BY genre ASC"
+  },
+  {
+    "id": "Q019",
+    "sql": "SELECT ranked.name, ranked.total_spend\nFROM (\n  SELECT c.name AS name, SUM(o.total) AS total_spend\n  FROM customers AS c\n  INNER JOIN orders AS o\n    ON o.customer_id = c.id\n  GROUP BY c.id, c.name\n  ORDER BY total_spend DESC\n  LIMIT 3\n) AS ranked\nORDER BY ranked.name ASC"
+  },
+  {
+    "id": "Q020",
+    "sql": "SELECT p.name, COUNT(r.id) AS review_count\nFROM products AS p\nINNER JOIN reviews AS r\n  ON r.product_id = p.id\nGROUP BY p.id, p.name\nORDER BY review_count DESC\nLIMIT 2"
+  },
+  {
+    "id": "Q021",
+    "sql": "SELECT ranked.name, ranked.total_copies_sold\nFROM (\n  SELECT a.name AS name, SUM(b.copies_sold) AS total_copies_sold\n  FROM authors AS a\n  INNER JOIN books AS b\n    ON b.author_id = a.id\n  GROUP BY a.id, a.name\n  ORDER BY total_copies_sold DESC\n  LIMIT 3\n) AS ranked\nORDER BY ranked.name ASC"
+  },
+  {
+    "id": "Q022",
+    "sql": "SELECT d.name, AVG(e.salary) AS average_salary\nFROM departments AS d\nINNER JOIN employees AS e\n  ON e.department_id = d.id\nGROUP BY d.id, d.name\nORDER BY average_salary DESC\nLIMIT 2"
+  },
+  {
+    "id": "Q023",
+    "sql": "SELECT ranked.title, ranked.enrollment_count\nFROM (\n  SELECT c.title AS title, COUNT(e.id) AS enrollment_count\n  FROM courses AS c\n  INNER JOIN enrollments AS e\n    ON e.course_id = c.id\n  GROUP BY c.id, c.title\n  ORDER BY enrollment_count DESC\n  LIMIT 2\n) AS ranked\nORDER BY ranked.title ASC"
+  },
+  {
+    "id": "Q024",
+    "sql": "SELECT ranked.code, ranked.total_weight\nFROM (\n  SELECT w.code AS code, SUM(s.weight_kg) AS total_weight\n  FROM warehouses AS w\n  INNER JOIN shipments AS s\n    ON s.warehouse_id = w.id\n  GROUP BY w.id, w.code\n  ORDER BY total_weight DESC\n  LIMIT 2\n) AS ranked\nORDER BY ranked.code ASC"
+  },
+  {
+    "id": "Q025",
+    "sql": "SELECT u.name, o.total\nFROM users AS u\nINNER JOIN orders AS o\n  ON o.user_id = u.user_id\nORDER BY u.user_id ASC, o.order_id ASC"
+  },
+  {
+    "id": "Q026",
+    "sql": "SELECT p.name, r.rating\nFROM products AS p\nINNER JOIN reviews AS r\n  ON r.product_id = p.product_id\nORDER BY p.name ASC, r.rating ASC"
+  },
+  {
+    "id": "Q027",
+    "sql": "SELECT c.name, i.amount\nFROM customers AS c\nINNER JOIN invoices AS i\n  ON i.customer_id = c.customer_id\nORDER BY c.name ASC, i.amount ASC"
+  },
+  {
+    "id": "Q028",
+    "sql": "SELECT e.name, t.hours\nFROM employees AS e\nINNER JOIN timesheets AS t\n  ON t.employee_id = e.employee_id\nORDER BY e.name ASC, t.hours ASC"
+  },
+  {
+    "id": "Q029",
+    "sql": "SELECT c.title, e.student_name\nFROM courses AS c\nINNER JOIN enrollments AS e\n  ON e.course_id = c.course_id\nORDER BY c.title ASC, e.student_name ASC"
+  },
+  {
+    "id": "Q030",
+    "sql": "SELECT p.name, t.title\nFROM projects AS p\nINNER JOIN tasks AS t\n  ON t.project_id = p.project_id\nORDER BY p.name ASC, t.title ASC"
+  }
+]

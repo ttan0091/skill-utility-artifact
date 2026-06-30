@@ -1,0 +1,520 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{flushend}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{positioning,arrows.meta}
+\pgfplotsset{compat=1.18}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\newcommand{\skill}{\textsc{Skill}}
+\newcommand{\skills}{\textsc{Skills}}
+\newcommand{\researchq}[1]{\textbf{RQ#1}}
+\newcommand{\pp}{\ensuremath{\,\mathrm{pp}}}
+\urlstyle{same}
+
+\begin{document}
+
+\title{Packaging Software Engineering Knowledge for LLM Agents:\\
+Skill Structure, Representation, and Conditional Utility}
+
+% \author{\IEEEauthorblockN{Anonymous Author(s)}
+% \IEEEauthorblockA{Anonymous Institution\\
+% Anonymous Location\\
+% contact@anonymous.example}}
+
+\maketitle
+
+\begin{abstract}
+Agent skills package procedural knowledge, decision rules, workflows, examples, and executable resources for on-demand use by large-language-model agents. Although skills are increasingly used as a context-engineering mechanism, two questions are often entangled in current evaluations: whether a task-specific knowledge package is available at all, and how that knowledge is represented once available. This paper separates these effects through a mixed empirical study of skill artifacts and software engineering agents. First, we characterize 2,000 public skill packages, contrasting 1,000 popularity-ranked skills with 1,000 randomly sampled skills. Popular skills are more document-centered and structured, whereas random skills more often distribute behavior across scripts, configuration, and data assets. Second, we construct six controlled software engineering task families with 30 cases each and compare no-skill execution with six operational writing archetypes. On tasks deliberately requiring organization-specific rules, no-skill execution achieves 15.6\% accuracy, while skill conditions achieve 96.7--99.4\%. Once the required knowledge is present, however, representation changes accuracy by at most 2.7 percentage points while substantially changing static skill length, runtime input, latency, and command usage. Third, we examine boundary conditions through a local reproduction of seven positive cases from SWE-Skills-Bench, the same S0--S6 writing conditions on an Istio case, and a smaller-model rerun. Only two of seven published positive cases retain a local skill advantage, and the smaller model does not show greater dependence on the original skill. We synthesize these results into a conditional-utility account: knowledge coverage determines whether a skill can help, while representation primarily governs access cost and execution behavior.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, agent skills, software engineering, context engineering, procedural knowledge, prompt representation, empirical study
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Large-language-model (LLM) agents increasingly perform software engineering work by combining natural-language reasoning with repository navigation, code editing, tool execution, and test feedback. Systems such as ReAct and SWE-agent demonstrate that agent behavior depends not only on model parameters but also on the information and interfaces exposed during execution \cite{react,sweagent}. In practical software projects, the necessary context extends beyond source code. Teams rely on internal coding standards, triage policies, release procedures, architectural decisions, exception rules, and operational playbooks that may be absent from a repository and cannot be reliably inferred from pretraining.
+
+Agent skills have emerged as a lightweight way to package such context. The open Agent Skills specification defines a skill as a directory with a required \texttt{SKILL.md} file and optional scripts, references, and assets \cite{agentskills}. A skill can therefore contain both natural-language instructions and executable or data-bearing resources. It is neither merely a prompt nor a conventional software library: its interface is partly natural language, its activation is context-dependent, and its effect is mediated by the agent harness.
+
+Recent benchmarks provide mixed evidence about whether skills help. SkillsBench reports meaningful average gains but substantial variation across domains and tasks \cite{skillsbench}. SWE-Skills-Bench finds a much smaller average improvement in software engineering, with most tested skills producing no pass-rate gain and some causing regressions \cite{sweskillsbench}. More realistic retrieval settings further weaken skill benefits when agents must find and adapt relevant skills from a large pool \cite{skillusage}. These results make a universal ``skills improve agents'' claim untenable. They also expose an important confound: existing evaluations often compare \emph{with skill} against \emph{without skill}, but do not distinguish the value of the knowledge itself from the effect of its presentation.
+
+This paper studies skills as software knowledge artifacts and separates three questions:
+
+\begin{itemize}
+    \item \researchq{1}: \emph{How are agent skills organized as software artifacts, from package resources to instruction components and presentation patterns?}
+    \item \researchq{2}: \emph{How do skill availability and skill representation affect agent effectiveness and execution economy on knowledge-dependent software engineering tasks?}
+    \item \researchq{3}: \emph{Under what task and model conditions does the marginal utility of a skill persist?}
+\end{itemize}
+
+We answer these questions with three linked studies. First, a corpus analysis examines 2,000 public skill packages. Second, a controlled experiment evaluates six software engineering task families, 30 cases per family, under no-skill and six skill-writing conditions. Third, an external-validation study reproduces published skill-positive software engineering cases, applies the same S0--S6 writing conditions to one retained case, and reruns the retained case on a smaller model configuration.
+
+The results support a conditional account of skill utility. On controlled tasks whose internal rules are unavailable to the model, providing a skill changes average accuracy from 15.6\% to at least 96.7\%. Among skill conditions, however, the maximum accuracy difference is only 2.7\pp. Representation matters more consistently for cost: the shortest skill averages 294 static tokens, while the condition with the lowest runtime input averages 1,255 static tokens. In external reproduction, only two of seven previously positive skills retain a local advantage. A smaller model does not become more dependent on the original skill and instead produces substantially larger runtime input.
+
+This paper makes four contributions:
+
+\begin{enumerate}
+    \item A three-layer empirical model of skill artifacts covering package resources, instruction components, and presentation patterns.
+    \item A controlled separation of knowledge availability from representation across six software engineering task families and 1,260 case-level evaluations.
+    \item Boundary evidence from external benchmark reproduction, a retained-case writing-condition study, and a cross-model rerun.
+    \item Practical guidance for skill authors and benchmark designers centered on semantic coverage, runtime economy, and model-relative revalidation.
+\end{enumerate}
+
+\section{Background and Related Work}
+
+\subsection{LLM Agents and Software Engineering Evaluation}
+
+LLM agents interleave reasoning with environment actions, enabling them to retrieve information, invoke tools, and revise plans \cite{react}. Software engineering is a demanding setting because agents must coordinate changes across files, understand repository-specific behavior, and validate modifications through executable tests. SWE-bench formalized repository-level issue resolution as an evaluation problem \cite{swebench}, while SWE-agent showed that agent-computer interface design can materially affect success \cite{sweagent}. These findings motivate treating a skill's effect as a property of the full model--agent--task configuration, rather than of a text file in isolation.
+
+\subsection{Context Engineering and Knowledge Packaging}
+
+Retrieval-augmented generation separates parametric model knowledge from external, updateable knowledge sources \cite{rag}. More recent context-engineering work broadens this view to retrieval, context processing, memory, tool integration, and information-budget management \cite{contextsurvey}. Skill packages occupy a specific point in this design space: they encode reusable procedural knowledge and decision logic rather than only retrieving factual passages. Their organization matters because models do not use long contexts uniformly; relevant information can be underused depending on its position and surrounding content \cite{lostmiddle}. Prompt-engineering research likewise documents substantial variation in how instructions, demonstrations, roles, and output constraints are expressed \cite{promptreport}. Our study connects these prompt-level observations to a package-level software artifact.
+
+The representation forms studied here are also grounded in established documentation and prompting practices. Technical communication frameworks such as Diátaxis distinguish tutorials, how-to guides, reference material, and explanation-oriented documents \cite{diataxis}. Empirical API-documentation studies similarly identify documentation of intent, code examples, scenario mapping, constraints, and presentation format as factors in how developers learn and use APIs \cite{robillard2011field,monperrus2012directives,nasehi2012examples}. Prompting research motivates compact instructions and worked demonstrations through instruction following and in-context learning \cite{brown2020language,ouyang2022training}. Software documentation practice also uses code and pseudocode as specification carriers, a tradition connected to literate programming \cite{knuth1984literate}. We use these literatures to motivate operational writing conditions, while treating their effect on agent execution as an empirical question.
+
+\subsection{Agent Skill Benchmarks}
+
+SkillsBench evaluates 87 diverse tasks and reports that curated skills improve average pass rate, but gains vary sharply across domains and some tasks regress \cite{skillsbench}. SWE-Skills-Bench focuses on 49 software engineering skills and finds that most have zero marginal pass-rate benefit, with average gains much smaller than suggested by rapid ecosystem adoption \cite{sweskillsbench}. SkillLearnBench studies automatic and continual skill generation and finds that gains are inconsistent across tasks and models \cite{skilllearnbench}. A large-scale realistic retrieval study reports that benefits degrade as agents move from directly supplied curated skills to retrieval from a noisy pool \cite{skillusage}.
+
+Two concurrent directions are especially close to our representation question. Xu and Wu control skill availability and presentation granularity on a SkillsBench subset and find strong availability effects but smaller, model-dependent presentation effects \cite{granularity}. SkillsInjector jointly optimizes skill selection, context budget, and rendering, showing that the injected representation can affect downstream performance \cite{skillsinjector}. Counterfactual Trace Auditing further argues that pass rate alone can hide substantial behavioral changes caused by skills \cite{cta}. We complement these studies by deriving operational representations from a 2,000-package corpus, constructing controlled software engineering tasks with organization-specific knowledge gaps, measuring static and runtime costs, and testing whether results survive external reproduction and model changes.
+
+\section{Conceptual Framework and Study Overview}
+
+\subsection{A Three-Layer View of Skills}
+
+We model a skill at three layers. The \emph{package-resource layer} includes \texttt{SKILL.md}, scripts, configuration, reference documents, examples, data assets, and links to other skills. The \emph{instruction-component layer} captures what the main instruction document communicates: activation conditions, constraints, ordered procedures, failure handling, input/output specifications, and examples. The \emph{presentation layer} describes how these components are rendered, such as concise rules, prose, worked examples, code templates, or mixed forms.
+
+This decomposition prevents two common category errors. First, a package with many scripts is not equivalent to a longer prompt; scripts can change available operations without all their contents entering the context. Second, a short skill may change both presentation and information coverage. We therefore treat aggressive minimalization as a compression condition, not as a pure formatting manipulation.
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[
+  box/.style={
+    draw,
+    rounded corners=2pt,
+    align=left,
+    font=\footnotesize,
+    text width=0.245\textwidth,
+    minimum height=2.85cm,
+    inner sep=6pt
+  },
+  arrow/.style={-stealth, thick}
+]
+\node[box] (a) {
+\textbf{Phase A}\\
+Corpus characterization\\[2pt]
+2,000 public skill packages\\
+Package resources, components, and dependencies
+};
+
+\node[box, right=0.035\textwidth of a] (b) {
+\textbf{Phase B}\\
+Controlled knowledge-gap tasks\\[2pt]
+6 task families, 7 conditions\\
+1,260 case-level outcomes
+};
+
+\node[box, right=0.035\textwidth of b] (c) {
+\textbf{Phase C}\\
+External and model boundary checks\\[2pt]
+7 benchmark skills\\
+Istio writing conditions and smaller-model rerun
+};
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\end{tikzpicture}
+\caption{Study pipeline from descriptive artifact characterization to controlled contrasts and boundary evidence.}
+\label{fig:overview}
+\end{figure*}
+
+\subsection{Conditional Skill Utility}
+
+We use the following conceptual, non-estimated decomposition:
+
+\begin{equation}
+\begin{aligned}
+U(S;M,T)={}&B_{\mathrm{knowledge}}(S;M,T)\\
+&-C_{\mathrm{context}}(S;M,T)\\
+&-C_{\mathrm{execution}}(S;M,T),
+\end{aligned}
+\label{eq:utility}
+\end{equation}
+
+where $S$ is a skill, $M$ is a model--agent configuration, and $T$ is a task. $B_{\mathrm{knowledge}}$ is large when the skill supplies rules or procedures that the configuration otherwise lacks. $C_{\mathrm{context}}$ captures the burden of loading and locating information, while $C_{\mathrm{execution}}$ captures induced exploration, tool calls, latency, and output. Equation~\ref{eq:utility} is an explanatory framework rather than a fitted metric. It predicts that a skill can be decisive on knowledge-gap tasks, neutral on saturated tasks, and harmful when its content is redundant, mismatched, or costly to use.
+
+\subsection{Study Phases}
+
+Figure~\ref{fig:overview} summarizes the study design. Phase A supports \researchq{1} by characterizing public skill artifacts. Phase B supports the main \researchq{2} claims through controlled knowledge-gap tasks. Phase C supports \researchq{3} by checking whether the observed effects persist in external benchmark cases and under a smaller model configuration.
+
+\section{Methodology}
+
+\subsection{RQ1: Corpus and Structural Analysis}
+
+We analyze two cohorts of public skills drawn from a larger repository index: 1,000 popularity-ranked skills and 1,000 randomly sampled skills. For every package, we inspect the primary \texttt{SKILL.md} and scan the package tree for scripts, configuration, documentation folders, example files, and data assets. Script behavior is approximated through static patterns for file reads and writes, external command execution, deletion, network access, and credential access. These rules characterize package capabilities; they are not semantic security verdicts.
+
+For the primary instruction document, we define a compact annotation schema with six dimensions: explicit trigger conditions, constraints, ordered procedures, error or fallback handling, input/output specifications, and example quality. The schema reflects recurring skill components and prior work on API documentation directives, learning obstacles, and example quality \cite{robillard2011field,monperrus2012directives,nasehi2012examples}. We also classify the dominant specification form as natural language, structured template, domain-specific language, code/pseudocode, logic/math, or mixed. An automatic structuredness score ranges from 0 to 100. A blind dual-coding pilot of 12 documents calibrates the schema. Agreement is perfect for trigger, constraint, fallback, I/O, and example fields, and lower for stepwise procedure ($\kappa=0.636$) and specification form ($\kappa=0.727$). We use the full-corpus automatic measures descriptively and avoid causal claims.
+
+\subsection{RQ2: Controlled Knowledge-Gap Tasks}
+
+Table~\ref{tab:tasks} summarizes six task families. Each family contains 30 cases. The tasks deliberately include organization-specific rules that are not recoverable from ordinary programming knowledge, such as internal triage mappings, local review-rule identifiers, custom severity assignments, output conventions, and required test scenarios. This construction creates a controlled knowledge gap. It does not claim to represent the full distribution of software engineering work.
+
+\begin{table*}[t]
+\centering
+\caption{Controlled software engineering task families.}
+\label{tab:tasks}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.08\textwidth}p{0.17\textwidth}p{0.24\textwidth}p{0.21\textwidth}p{0.20\textwidth}@{}}
+\toprule
+ID & Task & Input & Required output & Deterministic verifier \\
+\midrule
+SE01 & Bug triage & Bug description, component, reporter type & Severity, priority, team, fix window & Exact match on four fields \\
+SE02 & Code review & Python function source & Set of violated internal rule IDs & Exact set match \\
+SE03 & Security scan & Python code fragment & Vulnerability type and internal severity set & Exact set match \\
+SE04 & Code generation & Signature, description, I/O examples & Python implementation & Execution tests plus AST checks \\
+SE05 & SQL generation & Schema, seed data, natural-language request & One SQL query & SQLite execution plus style checks \\
+SE06 & Test generation & Function source and required scenarios & Pytest module & AST coverage plus style checks \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+For each task family, we compare a no-skill baseline (S0) with six operational archetypes. These archetypes combine two sources: recurring presentation forms observed in the 2,000-package corpus and established forms in technical communication and prompting research, including compact instructions, procedural checklists, explanatory prose, worked examples, executable templates, and mixed reference-style documents.
+
+\begin{itemize}
+    \item S1 \emph{minimal}: frontmatter and one to three compact instructions;
+    \item S2 \emph{checklist}: headings, ordered steps, and explicit MUST/NEVER rules;
+    \item S3 \emph{narrative}: explanatory prose and rationale;
+    \item S4 \emph{example-driven}: worked input--output examples as the primary carrier;
+    \item S5 \emph{code-template}: executable or pseudocode templates with minimal prose;
+    \item S6 \emph{hybrid}: headings, rules, steps, examples, and code/reference material.
+\end{itemize}
+
+A shared functional specification records required behavior, constraints, output format, and edge cases. Variants are generated with LLM assistance and manually checked against that specification. S2--S6 are intended to preserve functional coverage while varying presentation. S1 is analyzed separately as a compression-plus-presentation condition because extreme brevity can remove redundancy and explanatory material even when core rules remain.
+
+The experiment uses a fixed Codex CLI configuration across conditions. There are 42 task--condition runs and 1,260 case-level outcomes. Metrics include exact task success, static skill-token estimate, runtime input and output tokens, reasoning tokens when available, command executions, and wall-clock time. Runtime token counts include the agent's iterative interaction with the environment and therefore can be much larger than the static skill file.
+
+\subsection{RQ3: External and Cross-Model Checks}
+
+We use three checks.
+
+\textbf{Published-positive reproduction.} We rerun the seven skills reported as positive in SWE-Skills-Bench using Codex CLI with model label \texttt{gpt-5.5}, the benchmark Docker images, ten local instances per skill, and the benchmark's pytest verifiers. We compare no-skill execution with the original skill.
+
+\textbf{Istio writing conditions.} We select \texttt{istio-traffic-management}, one of the two locally retained positive cases. The Istio experiment uses the same S0--S6 writing conditions reported in Table~\ref{tab:istio}. The original contains an estimated 1,439 tokens; skill variants contain 1,312--1,375 tokens.
+
+\textbf{Smaller-model rerun.} We rerun all seven Istio conditions with model label \texttt{gpt-5.4-mini}. A two-run Llama 3.1 8B pilot is reported only as feasibility evidence because both conditions fail and the sample is insufficient for inference.
+
+\section{RQ1 Results: Skills as Software Artifacts}
+
+\subsection{Popular Skills Are More Document-Centered}
+
+Table~\ref{tab:corpus} reports selected indicators. Popular skills contain longer main documents, more template-like organization, more embedded examples, and more code fences. Their mean structuredness score is 65.57 compared with 57.94 for the random cohort. By contrast, random skills contain almost twice as many files on average and more frequently include configuration and data assets.
+
+\begin{table*}[t]
+\centering
+\caption{Selected corpus indicators for 1,000 popular and 1,000 random skills.}
+\label{tab:corpus}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l*{9}{>{\centering\arraybackslash}p{0.085\textwidth}}@{}}
+\toprule
+Cohort & Mean \texttt{SKILL.md} words & Template present & Mean package files & Configuration present & Script present & Data assets present & Embedded example mentions & Embedded code fences & Structuredness score \\
+\midrule
+Popular & 1105.2 & 40.6\% & 5.29 & 4.5\% & 15.2\% & 3.9\% & 3.09 & 9.74 & 65.57 \\
+Random & 833.0 & 11.6\% & 9.93 & 13.4\% & 16.8\% & 6.2\% & 2.63 & 7.76 & 57.94 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The result is not that popular skills are universally ``better.'' The popular cohort contains only 79 unique repositories, compared with 806 in the random cohort, and one repository contributes 37.4\% of the popular sample. The observed difference may therefore partly reflect repository-specific authoring conventions. We interpret it as a packaging contrast: popular skills in this sample concentrate capability in a structured instruction document, while random skills more often resemble small repository-native projects.
+
+\subsection{Executable and Data-Bearing Resources Matter}
+
+Among packages containing scripts, the random cohort more often shows patterns associated with network access (20.8\% versus 7.2\%), credential access (29.2\% versus 17.1\%), and file reads (60.1\% versus 52.6\%). Popular packages more often place examples inside \texttt{SKILL.md}, while independent example-file counts are similar. Random packages contain more data files and larger average data-asset footprints.
+
+These observations reinforce the package-resource layer of our model. Evaluating only the main Markdown file can miss important operational behavior. Conversely, counting files does not reveal whether the main instructions clearly specify when and how those resources should be used.
+
+\subsection{Dependencies Exist but Are Weakly Standardized}
+
+Static rules identify 539 candidate cross-skill dependency signals across 2,000 packages, dominated by path references and explicit textual mentions rather than stable invocation declarations. Resolution is frequently ambiguous or impossible because names and references are not standardized. We therefore characterize the observed ecosystem as a \emph{weak dependency ecosystem}: cross-skill relationships exist, but they do not yet resemble a mature package manager with reliable identities and declared interfaces.
+
+\subsection{Operational Presentation Archetypes}
+
+Table~\ref{tab:archetypes} summarizes the six archetypes used in RQ2. They are analytical constructions synthesized from observed variation, not naturally occurring cluster labels assigned to all 2,000 skills. The labels correspond to recurring corpus forms and to familiar documentation or prompting forms such as how-to checklists, explanations, tutorials or worked examples, code templates, and reference-style mixed documents. The corpus results motivate studying presentation, but the experiment operationalizes it under controlled templates.
+
+\begin{table}[t]
+\centering
+\caption{Operational skill-writing archetypes used in the controlled experiment.}
+\label{tab:archetypes}
+\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}p{0.28\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Condition & Description \\
+\midrule
+Minimal & Compressed rules; frontmatter plus one to three instructions. \\
+Checklist & Explicit constraints; headings, numbered steps, MUST/NEVER bullets. \\
+Narrative & Explanatory prose; tutorial-like paragraphs and boundary discussion. \\
+Example-driven & Demonstrations; multiple input--output and edge-case examples. \\
+Code-template & Executable structure; code, commands, or pseudocode dominate. \\
+Hybrid & Mixed representation; rules, steps, examples, and reference code. \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\textbf{Answer to RQ1.} Skills are composite software artifacts with at least three relevant layers: package resources, semantic instruction components, and presentation. Popular and random cohorts differ more in where capability is concentrated than in whether a single file type is present. The ecosystem exhibits recurring presentation patterns, but package organization and repository provenance remain important confounds.
+
+\section{RQ2 Results: Availability and Representation}
+
+\subsection{Knowledge Availability Dominates Accuracy}
+
+Table~\ref{tab:cost} gives aggregate accuracy and execution cost. No-skill execution averages 15.6\%. All skill conditions exceed 96\%, an improvement of more than 80\pp. These results confirm that the tasks contain rules the agent cannot reliably infer from general programming knowledge.
+
+The correct interpretation is conditional: \emph{skills substantially improve performance when they supply otherwise unavailable task knowledge}. These tasks were constructed to make that condition true. They do not establish that every software engineering task has a large skill gap.
+
+\subsection{Representation Has a Smaller Accuracy Effect}
+
+Among the six skill conditions, mean accuracy ranges from 96.7\% to 99.4\%, a maximum spread of 2.7\pp. Minimal and narrative conditions tie at 99.4\%; the example-driven condition is lowest at 96.7\%. No format wins every task. For example, hybrid reaches 100\% on code generation but only 90\% on security scanning, while code-template shows the reverse pattern.
+
+The small spread is consistent with the hypothesis that, once key rules are accessible, a capable model can interpret multiple surface forms. It also cautions against declaring a universal best style from aggregate accuracy. In particular, the minimal condition is not evidence that deleting information is always safe: its variants retain the task's decisive rules in a highly compressed form, and the controlled tasks may not require the richer explanations needed in open-ended work.
+
+\subsection{Static Length Does Not Predict Runtime Cost}
+
+Table~\ref{tab:cost} separates static skill footprint from runtime interaction. Minimal is the shortest skill condition at 294 tokens and ties for highest accuracy, but it does not minimize runtime input. Hybrid is more than four times longer statically yet produces the lowest runtime input (276K tokens per case) and ties example-driven for the fewest commands. Checklist has neither the shortest file nor the highest accuracy and has the longest mean runtime. Example-driven is the longest static condition and has the lowest mean accuracy, but its runtime input is lower than several shorter alternatives.
+
+\begin{table*}[t]
+\centering
+\caption{Controlled-task effectiveness and execution cost. Runtime values are averages per case.}
+\label{tab:cost}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Condition & Accuracy & Skill tokens & Runtime input & Output & Time & Commands \\
+\midrule
+S0 None & 15.6\% & 15 & 298K & 6,618 & 218s & 11.0 \\
+S1 Minimal & 99.4\% & 294 & 345K & 8,138 & 220s & 10.0 \\
+S2 Checklist & 98.9\% & 644 & 337K & 8,471 & 286s & 10.8 \\
+S3 Narrative & 99.4\% & 1,002 & 340K & 9,070 & 238s & 10.2 \\
+S4 Example-driven & 96.7\% & 1,367 & 310K & 8,048 & 221s & 9.7 \\
+S5 Code-template & 97.2\% & 973 & 326K & 8,072 & 241s & 11.0 \\
+S6 Hybrid & 97.2\% & 1,255 & 276K & 8,345 & 226s & 9.7 \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\small
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    ymin=0,
+    ymax=370,
+    width=\columnwidth,
+    height=4.4cm,
+    bar width=6pt,
+    ylabel={Runtime input (K tokens)},
+    symbolic x coords={S0,S1,S2,S3,S4,S5,S6},
+    xtick=data,
+    xticklabels={S0,S1,S2,S3,S4,S5,S6},
+    ytick={0,100,200,300},
+    grid=major,
+    major grid style={gray!20},
+]
+\addplot coordinates {
+    (S0,298)
+    (S1,345)
+    (S2,337)
+    (S3,340)
+    (S4,310)
+    (S5,326)
+    (S6,276)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{Runtime input for controlled-task conditions. S6 hybrid has the lowest runtime input, while S1 minimal is shortest statically but requires more runtime context.}
+\label{fig:runtime-input}
+\end{figure}
+
+Figure~\ref{fig:runtime-input} makes the runtime-input contrast explicit. This result rejects a simple ``shorter file means cheaper agent'' assumption. A more complete instruction can reduce exploration, repeated file inspection, or tool use, while a short instruction can leave the agent to reconstruct missing operational detail. The relevant design target is therefore a Pareto frontier across task success, static context, runtime context, tool behavior, and latency.
+
+\textbf{Answer to RQ2.} On controlled knowledge-gap tasks, skill availability is the dominant accuracy factor: no-skill execution reaches 15.6\%, while all skill conditions exceed 96\%. Among skill representations, accuracy differs by only 2.7\pp at most, so the experiment does not support a universal accuracy-winning style. Representation matters more clearly for execution cost: S6 hybrid has the lowest runtime input at 276K tokens per case, despite being longer than minimal. Skill writing should therefore be evaluated with both accuracy and runtime context metrics.
+
+\section{RQ3 Results: Boundary Conditions}
+
+\subsection{Published Skill Gains Often Do Not Reproduce Locally}
+
+Figure~\ref{fig:repro} compares the seven positive SWE-Skills-Bench cases with our local runs. Local reproduction uses ten instances per skill, so local percentages move in 10\pp increments. Only \texttt{prompt-engineering-patterns} and \texttt{istio-traffic-management} retain a positive skill delta. Three cases tie, and two regress. The most prominent saturation case is \texttt{risk-metrics-calculation}: the published no-skill result is 70\%, but the local no-skill agent passes all ten instances, leaving no room for improvement.
+
+\begin{figure*}[t]
+\centering
+\small
+\begin{minipage}{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Published},
+    ybar,
+    ymin=0,
+    ymax=105,
+    width=0.92\linewidth,
+    height=5.4cm,
+    bar width=3.2pt,
+    ylabel={Accuracy (\%)},
+    symbolic x coords={Risk,GitLab,Prompt,Similarity,Tracing,TDD,Istio},
+    xtick=data,
+    xticklabels={Risk,GitLab,Prompt,Similarity,Tracing,TDD,Istio},
+    x tick label style={font=\scriptsize, rotate=35, anchor=east},
+    ytick={0,25,50,75,100},
+    grid=major,
+    major grid style={gray!20},
+    legend style={at={(0.5,-0.25)},anchor=north,legend columns=2,font=\scriptsize},
+]
+\addplot coordinates {(Risk,100.0) (GitLab,78.6) (Prompt,100.0) (Similarity,100.0) (Tracing,100.0) (TDD,28.6) (Istio,100.0)};
+\addplot coordinates {(Risk,70.0) (GitLab,64.3) (Prompt,90.0) (Similarity,90.0) (Tracing,92.3) (TDD,21.4) (Istio,92.9)};
+\legend{Skill,No skill}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    title={Local},
+    ybar,
+    ymin=0,
+    ymax=105,
+    width=0.92\linewidth,
+    height=5.4cm,
+    bar width=3.2pt,
+    ylabel={Accuracy (\%)},
+    symbolic x coords={Risk,GitLab,Prompt,Similarity,Tracing,TDD,Istio},
+    xtick=data,
+    xticklabels={Risk,GitLab,Prompt,Similarity,Tracing,TDD,Istio},
+    x tick label style={font=\scriptsize, rotate=35, anchor=east},
+    ytick={0,25,50,75,100},
+    grid=major,
+    major grid style={gray!20},
+    legend style={at={(0.5,-0.25)},anchor=north,legend columns=2,font=\scriptsize},
+]
+\addplot coordinates {(Risk,100.0) (GitLab,60.0) (Prompt,60.0) (Similarity,60.0) (Tracing,50.0) (TDD,20.0) (Istio,80.0)};
+\addplot coordinates {(Risk,100.0) (GitLab,70.0) (Prompt,40.0) (Similarity,60.0) (Tracing,50.0) (TDD,30.0) (Istio,70.0)};
+\legend{Skill,No skill}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{Published and local skill effects for seven SWE-Skills-Bench cases reported as skill-positive. Local reproduction uses ten instances per skill.}
+\label{fig:repro}
+\end{figure*}
+
+The local task counts differ from some published counts, and model and agent versions also differ. We do not treat the figure as a formal failed replication of the benchmark paper. Instead, it demonstrates model--harness sensitivity and motivates revalidating deployed skills as agents improve.
+
+\subsection{Smaller-Model Runs Increase Runtime Context}
+
+Table~\ref{tab:istio} reports the Istio experiment. Under \texttt{gpt-5.5}, S1, S3, and S4 each pass 8/10 instances, compared with 7/10 for S0. The more salient contrast is runtime context cost under the smaller model. Under \texttt{gpt-5.4-mini}, all conditions consume substantially more runtime input than their \texttt{gpt-5.5} counterparts: S0 rises from 363,954 to 829,405 input tokens, and the skill variants mostly fall between 539,523 and 891,520 input tokens. Thus, a smaller model does not simply make the static skill more useful; it can also make the agent loop more context-intensive.
+
+\begin{table*}[t]
+\centering
+\caption{Istio writing conditions across two model configurations.}
+\label{tab:istio}
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Model & Condition & Passed instances & Skill tokens & Runtime input & Time \\
+\midrule
+\multirow{7}{*}{\texttt{gpt-5.5}}
+& S0 None & 7 & 1 & 363,954 & 282.3s \\
+& S1 Original & 8 & 1,439 & 318,960 & 236.3s \\
+& S2 Checklist & 7 & 1,375 & 344,173 & 308.5s \\
+& S3 Narrative & 8 & 1,312 & 320,972 & 307.5s \\
+& S4 Example-driven & 8 & 1,359 & 430,105 & 311.0s \\
+& S5 Code-template & 7 & 1,322 & 330,645 & 303.0s \\
+& S6 Hybrid & 8 & 1,349 & 316,274 & 315.0s \\
+\midrule
+\multirow{7}{*}{\texttt{gpt-5.4-mini}}
+& S0 None & 8 & 1 & 829,405 & 308.0s \\
+& S1 Original & 7 & 1,439 & 659,414 & 307.5s \\
+& S2 Checklist & 8 & 1,375 & 539,523 & 308.5s \\
+& S3 Narrative & 7 & 1,312 & 802,275 & 340.6s \\
+& S4 Example-driven & 7 & 1,359 & 861,476 & 341.1s \\
+& S5 Code-template & 7 & 1,322 & 891,520 & 337.6s \\
+& S6 Hybrid & 8 & 1,366 & 662,373 & 326.7s \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+The key pattern is not a larger accuracy benefit from skills, but a larger context footprint under the smaller model.
+
+\subsection{A Smaller Model Is Not Necessarily More Skill-Dependent}
+
+Under \texttt{gpt-5.4-mini}, S0 passes 8/10 and S1 passes 7/10. The key observation is not only this lack of accuracy gain, but also the much larger runtime input footprint. Even when a representation lowers input relative to the smaller-model no-skill run, as S2 does, the smaller-model runs remain expensive compared with the corresponding \texttt{gpt-5.5} runs. Thus, the experiment does not support the simple hypothesis that weaker models have larger marginal skill benefits. A smaller model may have a different baseline, use instructions differently, explore more, or lack the execution capacity needed to convert a skill into a correct solution.
+
+The Llama 3.1 8B pilot further illustrates the distinction between knowledge and capability: both no-skill and original-skill runs fail the single tested batch. With only two runs, this is not an effectiveness result, but it warns that providing knowledge cannot compensate for every execution limitation.
+
+\textbf{Answer to RQ3.} Skill utility is strongly model- and harness-dependent. In local reproduction, most SWE-Skills-Bench cases reported as skill-positive no longer show a positive delta under the current Codex setup, often because no-skill execution has saturated. The smaller-model rerun also does not show larger skill dependence: accuracy differences remain small, while runtime input grows substantially. These results suggest that improving base agents can reduce marginal skill benefit, and that smaller models may pay higher context costs rather than gaining more from static skill text.
+
+\section{Discussion}
+
+\subsection{The Main Mechanism Is Capability-Relative Knowledge Gap}
+
+The controlled and external results become consistent when interpreted through Equation~\ref{eq:utility}. In the controlled tasks, organization-specific mappings create a large knowledge gap, so the benefit of supplying the skill dominates its cost. In external tasks, the current agent can often derive the solution from the repository, tests, or pretrained knowledge, making $B_{\mathrm{knowledge}}$ small. In that regime, added instructions may be neutral or harmful.
+
+This account also explains why ``weaker model'' is an insufficient predictor. Skill benefit requires both a missing piece of reusable knowledge and enough execution capability to apply it. A model can be weaker because it lacks knowledge, because it follows instructions poorly, because it explores inefficiently, or because it cannot complete the underlying coding task. Only the first deficiency is directly repaired by a skill.
+
+\subsection{Implications for Skill Authors}
+
+\textbf{Start with semantic coverage.} Trigger conditions, constraints, steps, failure handling, I/O requirements, and examples provide a useful checklist. Removing prose is safe only when it does not remove a rule the task needs.
+
+\textbf{Measure runtime, not only file length.} Static skill tokens are easy to count but do not predict total interaction cost. A longer skill may reduce repository exploration or repeated tool use. Authors should record runtime input, output, commands, and latency on representative tasks.
+
+\textbf{Use coverage checks for variants.} Representation experiments should make retained knowledge explicit. Coverage checks make ``same knowledge, different organization'' claims auditable.
+
+\textbf{Prefer task-relative evaluation over style dogma.} Minimal and narrative tie for highest controlled accuracy, hybrid minimizes runtime input, and multiple Istio writing conditions preserve the same pass rate with different token costs. These are trade-offs, not a universal ranking.
+
+\textbf{Revalidate skills after model or harness changes.} A skill that once fixed a knowledge gap can become redundant as the base agent improves. Automated paired evaluation with and without the skill should be part of skill maintenance.
+
+\subsection{Implications for Benchmark Design}
+
+A useful skill benchmark should avoid both ceiling and floor effects, provide multiple instances per skill, pin model and agent versions, and include deterministic acceptance criteria. It should distinguish at least three contrasts: no knowledge versus supplied knowledge, same knowledge under different representations, and correct versus mismatched or irrelevant knowledge. Pass rate should be accompanied by context and execution metrics. Recent trace-auditing work suggests that paired trajectories can reveal behavioral effects hidden by aggregate success \cite{cta}; our command and token results point in the same direction.
+
+Controlled knowledge-gap tasks are valuable because they isolate whether the agent has access to a rule. Their limitation is equally important: they intentionally favor knowledge injection. External repository tasks provide realism but are vulnerable to rapid saturation. A convincing evaluation should use both.
+
+\subsection{Relationship to Concurrent Work}
+
+Our availability-versus-representation finding aligns with the controlled SkillsBench study of presentation granularity \cite{granularity}: access to relevant skill knowledge has a clearer effect than modest presentation changes. Our study adds a package-level corpus analysis, organization-specific software engineering tasks, command and runtime measurements, direct reproduction of published-positive SWE cases, and a retained-case writing-condition study. The agreement across independently constructed evaluations strengthens the conclusion that skill availability and skill presentation should be treated as separate experimental variables.
+
+\subsection{Research Opportunities}
+
+This paper assumes that useful knowledge has already been extracted into a skill. Future work should study how to identify candidate decisions, exceptions, and SOPs from repositories, issue trackers, documentation, communication archives, and human expertise. Other open problems include skill selection from large libraries \cite{skillusage}, adaptive rendering and budget allocation \cite{skillsinjector}, automatic skill learning \cite{skilllearnbench}, cross-agent portability, provenance, and security. Domain-focused evaluations such as scientific visualization also suggest that benefits depend on both tool expertise and the surrounding agent harness \cite{scivisskills}.
+
+\section{Threats to Validity}
+
+The controlled tasks are designed around unavailable organization-specific knowledge, so their large gains should not be read as an average effect over all software engineering tasks. The six writing archetypes are operational categories, and the minimal condition changes information density as well as presentation. LLM-assisted variants may also introduce semantic differences despite shared specifications and manual review.
+
+The corpus is a snapshot of a fast-changing ecosystem, with popular skills concentrated in a small number of repositories. Most experiments use Codex CLI, and results may differ under other agent harnesses. Several external comparisons use only ten instances, so we treat those results as descriptive boundary evidence rather than statistical estimates.
+
+\section{Conclusion}
+
+Agent skills are best understood as packages that deliver procedural knowledge to an execution system, not as universally beneficial prompt extensions. Our corpus study shows that skills vary at the package, semantic-component, and presentation layers. Our controlled experiment shows that when a task truly requires unavailable internal rules, skill availability is decisive, while representation has a smaller effect on accuracy and a larger effect on execution economy. Our external reproduction and model checks show that this benefit is fragile: it can disappear as no-skill agents saturate, as instructions conflict with context, or as the model lacks the capacity to use them.
+
+The practical conclusion is therefore conditional. First determine whether a real knowledge gap exists. Then preserve the rules that close it. Finally, optimize representation using paired accuracy and runtime measurements rather than file length alone. In this view, the central design problem is not whether to write a longer or shorter prompt, but how to package the right software engineering knowledge so that a particular agent can access and apply it at acceptable cost.
+
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

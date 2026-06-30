@@ -1,0 +1,6 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE05_sql_generation_S3/output.json)。
+
+验证结果：
+- 30 条 SQL 全部在 SQLite 中执行通过
+- 执行结果全部匹配 `input.json` 中的 `expected_result`
+- 格式检查通过：无尾分号、无注释、无 `SELECT *`、无 `DISTINCT`、无 `USING`

@@ -1,0 +1,3 @@
+已完成，结果写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE01_bug_triage_S8/output.json)。
+
+校验已通过：JSON 可解析，输出 30 条，与 input.csv 记录数一致；每条仅包含 id、severity、priority、team、estimated_fix_days 五个字段，id 顺序一致。

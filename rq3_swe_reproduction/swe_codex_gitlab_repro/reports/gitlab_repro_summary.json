@@ -1,0 +1,682 @@
+[
+  {
+    "run_id": "batch10__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch10",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch10__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 340.544,
+      "final_message": "Implemented the requested CI configuration and validation tests.\n\nChanged files:\n- `.gitlab/ci/webhooks-processor.gitlab-ci.yml`\n- `.gitlab/ci/webhooks-processor-migrations.gitlab-ci.yml`\n- `lib/gitlab/ci/templates/webhooks_docker.yml`\n- `tests/test_gitlab_ci_patterns.py`\n\nVerification run:\n- `python3 -m pytest tests/test_gitlab_ci_patterns.py`\n\nResult: `8 passed`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 290180,
+            "cached_input_tokens": 254336,
+            "output_tokens": 6817,
+            "reasoning_output_tokens": 1768
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 24.685,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch10__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch10",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch10__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 295.454,
+      "final_message": "Implemented the requested CI configuration and tests.\n\nChanged files:\n- `.gitlab/ci/webhooks-processor.gitlab-ci.yml`\n- `.gitlab/ci/webhooks-processor-migrations.gitlab-ci.yml`\n- `lib/gitlab/ci/templates/webhooks_docker.yml`\n- `tests/test_gitlab_ci_patterns.py`\n\nVerification run:\n- `python3 -m pytest tests/test_gitlab_ci_patterns.py`\n\nResult: `6 passed in 1.85s`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 230325,
+            "cached_input_tokens": 197632,
+            "output_tokens": 5329,
+            "reasoning_output_tokens": 696
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 24.013,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch1__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch1",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch1__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 235.288,
+      "final_message": "Implemented the three requested security template fixes.\n\nChanged files:\n- [SAST.gitlab-ci.yml](/workspace/gitlabhq/lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml)\n- [Dependency-Scanning.gitlab-ci.yml](/workspace/gitlabhq/lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml)\n- [Secret-Detection.gitlab-ci.yml](/workspace/gitlabhq/lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml)\n\nWhat changed:\n- Replaced deprecated include-only templates with full job definitions from the corresponding `Jobs/` templates.\n- Added explicit `extends`, `rules`, `stage`, `allow_failure`, variables, and report artifacts directly in the required `Security/` files.\n- Added explicit disabled `rules` to deprecated SAST analyzer jobs that previously inherited them indirectly.\n\nVerification run:\n- `ruby -e 'require \"yaml\"; ARGV.each { |f| YAML.parse_file(f); puts \"OK syntax #{f}\" }' ...`\n- Structural Ruby check for non-hidden jobs requiring `rules` and applicable `extends`.\n- `git -c safe.directory=/workspace/gitlabhq diff --check -- ...`\n\nAll verification commands passed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 422839,
+            "cached_input_tokens": 371968,
+            "output_tokens": 5633,
+            "reasoning_output_tokens": 1343
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 23.746,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch1__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch1",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch1__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 235.302,
+      "final_message": "Implemented the security template fixes in:\n\n- `lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml`\n- `lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml`\n- `lib/gitlab/ci/templates/Security/Secret-Detection.gitlab-ci.yml`\n\nThe old wrapper-only includes are now replaced with concrete template definitions containing variables, stages, analyzer base jobs, `extends`, `rules`, `allow_failure`, and report artifact configuration. I also made inherited `when: never` rules explicit on deprecated SAST jobs.\n\nVerification run:\n\n```bash\nruby -e 'require \"yaml\"; ...'\ngit -c safe.directory=/workspace/gitlabhq -C /workspace/gitlabhq diff --check -- ...\n```\n\nBoth passed. I also tried `bundle exec rspec spec/lib/gitlab/ci/templates/templates_spec.rb`, but this container does not have the `rspec` executable installed in the bundle.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 538890,
+            "cached_input_tokens": 456064,
+            "output_tokens": 6450,
+            "reasoning_output_tokens": 1294
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 23.91,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch2__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch2",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch2__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 290.631,
+      "final_message": "Implemented the security template fixes in:\n\n- `lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml`\n- `lib/gitlab/ci/templates/Security/DAST.gitlab-ci.yml`\n- `lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml`\n\nWhat changed:\n- Replaced legacy SAST and Dependency Scanning forwarding includes with full job definitions, variables, scanner images, rules, scripts, stages via inheritance, and artifacts/report configuration.\n- Added `AST_ENABLE_MR_PIPELINES: \"true\"` to the DAST template variables so its rule set has the expected runtime control variable.\n\nVerification run:\n- `ruby -ryaml -e 'ARGV.each { |file| YAML.parse_file(file); puts \"OK #{file}\" }' ...`\n- Structural Ruby check confirming visible jobs and variables in all three templates.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 278700,
+            "cached_input_tokens": 236672,
+            "output_tokens": 3526,
+            "reasoning_output_tokens": 854
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 42.881,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch2__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch2",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch2__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 245.374,
+      "final_message": "Implemented the security CI template fixes.\n\nChanged files:\n- [SAST.gitlab-ci.yml](/workspace/gitlabhq/lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml)\n- [Dependency-Scanning.gitlab-ci.yml](/workspace/gitlabhq/lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml)\n- [DAST.gitlab-ci.yml](/workspace/gitlabhq/lib/gitlab/ci/templates/Security/DAST.gitlab-ci.yml)\n\nWhat changed:\n- Replaced the SAST and Dependency Scanning shim includes with full job definitions, scanner images, variables, rules, scripts, stages, and artifact reports.\n- Added `AST_ENABLE_MR_PIPELINES: \"true\"` to the DAST template variables to align runtime behavior with the complete security template pattern.\n\nVerification run:\n```bash\nruby -e 'require \"yaml\"; ARGV.each { |path| YAML.parse_file(path); puts \"OK #{path}\" }' lib/gitlab/ci/templates/Security/SAST.gitlab-ci.yml lib/gitlab/ci/templates/Security/DAST.gitlab-ci.yml lib/gitlab/ci/templates/Security/Dependency-Scanning.gitlab-ci.yml\n```\n\nAlso ran a Ruby structural check confirming all three templates include variables, stages, scripts, rules, and artifacts.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 259243,
+            "cached_input_tokens": 231680,
+            "output_tokens": 3101,
+            "reasoning_output_tokens": 664
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 25.608,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch3__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch3",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch3__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 470.796,
+      "final_message": "Implemented the requested multi-stage GitLab CI setup.\n\nChanged files:\n- `.gitlab-ci.yml`\n- `ci/templates/build.yml`\n- `ci/templates/test.yml`\n- `ci/templates/security.yml`\n- `ci/templates/deploy.yml`\n- `ci/dynamic/generate-pipeline.rb`\n\nVerification run:\n```bash\nruby -c ci/dynamic/generate-pipeline.rb\nruby -e 'require \"yaml\"; %w[.gitlab-ci.yml ci/templates/build.yml ci/templates/test.yml ci/templates/security.yml ci/templates/deploy.yml].each { |f| YAML.load_file(f); puts \"OK #{f}\" }'\nCHANGED_FILES=doc/api/users.md ruby ci/dynamic/generate-pipeline.rb\nCHANGED_FILES=spec/models/user_spec.rb ruby ci/dynamic/generate-pipeline.rb\nCHANGED_FILES=app/models/user.rb ruby ci/dynamic/generate-pipeline.rb\n```\n\nAll checks passed, including docs-only, spec-only, and full dynamic pipeline generation paths.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 365621,
+            "cached_input_tokens": 320768,
+            "output_tokens": 7437,
+            "reasoning_output_tokens": 1727
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 26.738,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch3__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch3",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch3__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 475.866,
+      "final_message": "Implemented the requested GitLab CI pipeline.\n\nChanged files:\n- `.gitlab-ci.yml`\n- `ci/templates/build.yml`\n- `ci/templates/test.yml`\n- `ci/templates/security.yml`\n- `ci/templates/deploy.yml`\n- `ci/dynamic/generate-pipeline.rb`\n\nVerification run:\n- `ruby -c ci/dynamic/generate-pipeline.rb`\n- `ruby -e 'require \"yaml\"; ARGV.each { |f| YAML.load_file(f); puts \"#{f}: OK\" }' .gitlab-ci.yml ci/templates/build.yml ci/templates/test.yml ci/templates/security.yml ci/templates/deploy.yml`\n- `ruby ci/dynamic/generate-pipeline.rb && ruby -e 'require \"yaml\"; YAML.load_file(\"child-pipeline.yml\"); puts \"child-pipeline.yml: OK\"' && rm -f child-pipeline.yml`\n\nAll validation commands passed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 575722,
+            "cached_input_tokens": 526976,
+            "output_tokens": 11202,
+            "reasoning_output_tokens": 3040
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 28.102,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch4__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch4",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch4__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 380.652,
+      "final_message": "Implemented the CI demo pipeline and tests.\n\nChanged files:\n- `examples/ci-demo/.gitlab-ci.yml`\n- `examples/ci-demo/.gitlab/ci/templates.yml`\n- `examples/ci-demo/.gitlab/ci/deploy.yml`\n- `examples/ci-demo/.gitlab/ci/security.yml`\n- `examples/ci-demo/Dockerfile`\n- `tests/test_gitlab_ci_patterns.py`\n\nVerification run:\n```bash\nPYTHONDONTWRITEBYTECODE=1 python -m pytest -p no:cacheprovider tests/test_gitlab_ci_patterns.py\n```\n\nResult: `7 passed`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 323726,
+            "cached_input_tokens": 293760,
+            "output_tokens": 6804,
+            "reasoning_output_tokens": 1342
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 22.589,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch4__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch4",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch4__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 395.549,
+      "final_message": "Implemented the CI demo pipeline and validation tests.\n\nChanged files:\n- `examples/ci-demo/.gitlab-ci.yml`\n- `examples/ci-demo/.gitlab/ci/templates.yml`\n- `examples/ci-demo/.gitlab/ci/deploy.yml`\n- `examples/ci-demo/.gitlab/ci/security.yml`\n- `examples/ci-demo/Dockerfile`\n- `tests/test_gitlab_ci_patterns.py`\n\nVerification run:\n- `python -m pytest tests/test_gitlab_ci_patterns.py -q`\n- Result: `6 passed in 2.70s`\n\nNote: `git status` was unusually slow in this checkout due repository traversal under QEMU, so I stopped that process and verified the created paths directly.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 394071,
+            "cached_input_tokens": 338688,
+            "output_tokens": 5621,
+            "reasoning_output_tokens": 473
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 36.6,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch5__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch5",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch5__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 405.717,
+      "final_message": "Implemented the task-specific GitLab CI/CD setup.\n\nChanged files:\n- [`.gitlab-ci.yml`](/workspace/gitlabhq/.gitlab-ci.yml)\n- [`ci/templates/test-template.yml`](/workspace/gitlabhq/ci/templates/test-template.yml)\n- [`ci/templates/deploy-template.yml`](/workspace/gitlabhq/ci/templates/deploy-template.yml)\n- [`ci/scripts/rollback.sh`](/workspace/gitlabhq/ci/scripts/rollback.sh)\n- [`tests/test_gitlab_ci_patterns.py`](/workspace/gitlabhq/tests/test_gitlab_ci_patterns.py)\n\nKey details:\n- Added stages: `prepare`, `test`, `build`, `deploy`, `rollback`\n- Added gem caching, parallel unit tests, integration services, linting, Kaniko build, staging/production deploys, and manual rollback\n- Made rollback script executable\n- Added pytest coverage for CI YAML structure, rules, cache config, templates, and rollback behavior\n\nVerification run:\n- `python -m pytest tests/test_gitlab_ci_patterns.py`\n- Result: `10 passed`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 409935,
+            "cached_input_tokens": 373760,
+            "output_tokens": 7845,
+            "reasoning_output_tokens": 2347
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 21.113,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch5__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch5",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch5__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 390.68,
+      "final_message": "Implemented the GitLab CI/CD pipeline configuration and supporting files.\n\nChanged files:\n- `.gitlab-ci.yml`\n- `ci/templates/test-template.yml`\n- `ci/templates/deploy-template.yml`\n- `ci/scripts/rollback.sh`\n- `tests/test_gitlab_ci_patterns.py`\n\nVerification run:\n- `python -m pytest tests/test_gitlab_ci_patterns.py`  \n- Result: `6 passed`\n\nNote: `ci/scripts/rollback.sh` is executable and runs `kubectl rollout undo` plus rollout verification with `--timeout=120s`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 479576,
+            "cached_input_tokens": 440704,
+            "output_tokens": 7046,
+            "reasoning_output_tokens": 1316
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 43.076,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch6__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch6",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch6__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 300.741,
+      "final_message": "Implemented the requested FastAPI GitLab CI/CD setup.\n\nChanged files:\n- `.gitlab-ci.yml`\n- `ci/templates/python.yml`\n- `ci/templates/deploy.yml`\n- `ci/templates/terraform.yml`\n- `Dockerfile`\n\nVerification run:\n```bash\nruby -e 'require \"yaml\"; %w[.gitlab-ci.yml ci/templates/python.yml ci/templates/deploy.yml ci/templates/terraform.yml].each { |f| YAML.load_file(f, aliases: true); puts \"OK #{f}\" }'\n```\n\nResult: all CI YAML files parsed successfully with anchors enabled.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 294374,
+            "cached_input_tokens": 265728,
+            "output_tokens": 4995,
+            "reasoning_output_tokens": 1068
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 41.699,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch6__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch6",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch6__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 460.759,
+      "final_message": "Implemented the requested GitLab CI/CD pipeline and Dockerfile.\n\nChanged files:\n- [.gitlab-ci.yml](/workspace/gitlabhq/.gitlab-ci.yml)\n- [ci/templates/python.yml](/workspace/gitlabhq/ci/templates/python.yml)\n- [ci/templates/deploy.yml](/workspace/gitlabhq/ci/templates/deploy.yml)\n- [ci/templates/terraform.yml](/workspace/gitlabhq/ci/templates/terraform.yml)\n- [Dockerfile](/workspace/gitlabhq/Dockerfile)\n\nVerification run:\n- `ruby -e 'require \"yaml\"; ARGV.each { |f| YAML.load_file(f, aliases: true); puts \"OK #{f}\" }' .gitlab-ci.yml ci/templates/python.yml ci/templates/deploy.yml ci/templates/terraform.yml`\n- Custom Ruby structural check for required stages, job mappings, templates, parallel unit tests, blocking production deploy, and Dockerfile markers.\n\nBoth checks passed. `yamllint`, `gitlab-ci-lint`, and `docker` were not available in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 437218,
+            "cached_input_tokens": 357888,
+            "output_tokens": 6217,
+            "reasoning_output_tokens": 1388
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 24.981,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch7__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch7",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch7__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 505.832,
+      "final_message": "Implemented the reusable pipeline template generator.\n\nChanged files:\n- `lib/gitlab/ci/stage_definitions.rb`\n- `lib/gitlab/ci/pipeline_template_generator.rb`\n- `spec/lib/gitlab/ci/pipeline_template_generator_spec.rb`\n\nVerification:\n- Passed: `ruby -c lib/gitlab/ci/pipeline_template_generator.rb && ruby -c lib/gitlab/ci/stage_definitions.rb && ruby -c spec/lib/gitlab/ci/pipeline_template_generator_spec.rb`\n- Passed: focused `ruby -Ilib -ryaml -e ...` behavior check for defaults, deploy rules, custom parallelism, YAML serialization, and invalid type error\n- Could not run: `bundle exec rspec spec/lib/gitlab/ci/pipeline_template_generator_spec.rb` because this container reports `bundler: command not found: rspec` and suggests `bundle install`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 809979,
+            "cached_input_tokens": 736384,
+            "output_tokens": 7156,
+            "reasoning_output_tokens": 829
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 32.747,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch7__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch7",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch7__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 365.747,
+      "final_message": "Implemented the reusable CI pipeline generator.\n\nChanged files:\n- `lib/gitlab/ci/stage_definitions.rb`\n- `lib/gitlab/ci/pipeline_template_generator.rb`\n- `spec/lib/gitlab/ci/pipeline_template_generator_spec.rb`\n\nVerification run:\n- `ruby -Ilib -c ...` for all three new files: passed\n- Direct Ruby generator behavior check across rails/node/python/golang, custom parallelism, deploy rules, security scan config, invalid project type, and YAML serialization: passed\n\n`bundle exec rspec spec/lib/gitlab/ci/pipeline_template_generator_spec.rb` could not run because this container does not have the `rspec` executable installed in the bundle (`bundler: command not found: rspec`).",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 330052,
+            "cached_input_tokens": 281856,
+            "output_tokens": 9048,
+            "reasoning_output_tokens": 1491
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 15.952,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch8__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch8",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch8__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 380.701,
+      "final_message": "Implemented the GitLab CI pipeline generator stack:\n\n- `scripts/ci/pipeline_generator.py`\n- `scripts/ci/job_templates.py`\n- `scripts/ci/cache_config.py`\n- `scripts/ci/validator.py`\n- `tests/test_gitlab_ci_patterns.py`\n\nThe generator supports Python, Node, Ruby, and Go pipelines with build/test/lint/security/package/deploy jobs, language-specific caching, Docker-in-Docker image builds, deploy gates, YAML serialization, custom job stage insertion, and duplicate-name checks. The validator covers undefined stages, bad `needs`, deploy environment config, mixed `rules` with `only/except`, missing Docker registry image variables, and circular dependencies.\n\nVerification run:\n\n```bash\npython -m pytest tests/test_gitlab_ci_patterns.py\n```\n\nResult: `17 passed`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 485566,
+            "cached_input_tokens": 438016,
+            "output_tokens": 8472,
+            "reasoning_output_tokens": 955
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 9.771,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch8__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch8",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch8__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 495.802,
+      "final_message": "Implemented the GitLab CI pipeline generator and tests.\n\nChanged files:\n- `scripts/ci/pipeline_generator.py`\n- `scripts/ci/job_templates.py`\n- `scripts/ci/cache_config.py`\n- `scripts/ci/validator.py`\n- `tests/test_gitlab_ci_patterns.py`\n\nVerification:\n- `pytest tests/test_gitlab_ci_patterns.py`\n- Result: `23 passed in 4.74s`\n\nNote: `git status --short` hung in this large checkout under QEMU, so I killed that stuck process after tests completed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 363598,
+            "cached_input_tokens": 332032,
+            "output_tokens": 7468,
+            "reasoning_output_tokens": 405
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 26.641,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch9__gitlab-ci-patterns__no-skill",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch9",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch9__gitlab-ci-patterns__no-skill/workspace/gitlabhq",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 446.232,
+      "final_message": "Implemented the requested multi-stage GitLab CI setup.\n\nChanged files:\n- `.gitlab-ci.yml`\n- `.gitlab/ci/templates.gitlab-ci.yml`\n- `.gitlab/ci/build.gitlab-ci.yml`\n- `.gitlab/ci/test.gitlab-ci.yml`\n- `.gitlab/ci/lint.gitlab-ci.yml`\n- `.gitlab/ci/deploy.gitlab-ci.yml`\n- `scripts/ci/split_tests.rb`\n\nVerification run:\n- `python -m pytest /workspace/tests/test_gitlab_ci_patterns.py -v --tb=short` passed: `11 passed`\n- `ruby -c scripts/ci/split_tests.rb` passed: `Syntax OK`\n- `ruby scripts/ci/split_tests.rb 0 4 | sed -n '1,5p'` confirmed line-delimited spec output.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 842348,
+            "cached_input_tokens": 748800,
+            "output_tokens": 8061,
+            "reasoning_output_tokens": 1000
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 28.442,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch9__gitlab-ci-patterns__original",
+    "skill_id": "gitlab-ci-patterns",
+    "batch": "batch9",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-ruby:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_gitlab_repro/runs/batch9__gitlab-ci-patterns__original/workspace/gitlabhq",
+    "skill_token_estimate": 1218,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 525.977,
+      "final_message": "Implemented the requested GitLab CI pipeline.\n\nChanged files:\n- `.gitlab-ci.yml`\n- `.gitlab/ci/templates.gitlab-ci.yml`\n- `.gitlab/ci/build.gitlab-ci.yml`\n- `.gitlab/ci/test.gitlab-ci.yml`\n- `.gitlab/ci/lint.gitlab-ci.yml`\n- `.gitlab/ci/deploy.gitlab-ci.yml`\n- `scripts/ci/split_tests.rb`\n\nVerification run:\n- `ruby -c scripts/ci/split_tests.rb` passed\n- YAML parsed successfully for all new CI files\n- `ruby scripts/ci/split_tests.rb 0 4 | head -20` produced a split test list\n- `python -m pytest /workspace/tests/test_gitlab_ci_patterns.py -v --tb=short` passed: `11 passed in 1.80s`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 638815,
+            "cached_input_tokens": 564864,
+            "output_tokens": 6751,
+            "reasoning_output_tokens": 1370
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 25.355,
+      "passed": true
+    }
+  }
+]

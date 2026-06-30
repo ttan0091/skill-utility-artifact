@@ -1,0 +1,5 @@
+已完成，结果写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE02_code_review_S2/output.json)。
+
+验证：
+`output.json` 可被 `python3 -m json.tool` 正常解析。
+输入 30 条，输出 30 条，其中 `pass: true` 为 8 条。

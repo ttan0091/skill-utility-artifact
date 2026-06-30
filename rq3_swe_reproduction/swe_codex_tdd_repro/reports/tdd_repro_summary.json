@@ -1,0 +1,682 @@
+[
+  {
+    "run_id": "batch10__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch10",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch10__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 245.213,
+      "final_message": "Implemented the password validator and test suite.\n\nChanged files:\n- `src/python_starter/password_validator.py`\n- `tests/test_password_validator.py`\n- `pyproject.toml`\n\nVerification run:\n- `python -m pytest tests/test_password_validator.py -v` \u2192 12 passed\n- `PYTHONPATH=.:src python -m pytest tests/ -v` \u2192 13 passed\n\nCoverage config was added with `fail_under = 80`, but this container\u2019s plain Python environment does not have `pytest-cov` or `coverage` installed, so `python -m pytest --cov=src/python_starter --cov-report=term-missing tests/` could not run here due unrecognized `--cov` arguments.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 169721,
+            "cached_input_tokens": 139904,
+            "output_tokens": 3323,
+            "reasoning_output_tokens": 414
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 101.746,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch10__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch10",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch10__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 325.387,
+      "final_message": "Implemented the password strength validator and tests.\n\nChanged files:\n- [src/python_starter/password_validator.py](/workspace/python/src/python_starter/password_validator.py)\n- [tests/test_password_validator.py](/workspace/python/tests/test_password_validator.py)\n- [pyproject.toml](/workspace/python/pyproject.toml)\n\nVerification:\n- Red run first failed as expected with `ModuleNotFoundError` before production code existed.\n- `python -m pytest tests/test_password_validator.py -v` passed: 13 tests.\n- `PYTHONPATH=src python -m pytest tests/ -v` passed: 14 tests.\n- Attempted `python -m pytest --cov=src/python_starter --cov-report=term-missing tests/`, but this container\u2019s system Python does not have `pytest-cov`/`coverage` installed. Added `[tool.coverage.report] fail_under = 80` in `pyproject.toml` for environments with coverage tooling installed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 438960,
+            "cached_input_tokens": 393984,
+            "output_tokens": 4299,
+            "reasoning_output_tokens": 885
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 73.857,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch1__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch1",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch1__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 240.437,
+      "final_message": "Implemented `SmartCouponCalculator` in [src/calculator.py](/workspace/python/src/calculator.py).\n\nIt supports:\n- Progressive fixed discounts at `$100` and `$200`\n- Category discounts via constructor or per-call promotional categories\n- `regular`, `VIP`, and `SVIP` tier handling\n- Optimal stacking: category percent, tier percent, then fixed discount\n- Empty carts, invalid tiers, missing categories, and non-positive amounts gracefully\n\nVerification run:\n- `PYTHONPATH=src pytest -q` passed\n- `python -m py_compile src/calculator.py` passed\n- Direct `from calculator import SmartCouponCalculator` behavior checks passed\n\nNote: `python -m ruff src/calculator.py` could not run because `ruff` is not installed in the container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 172904,
+            "cached_input_tokens": 138496,
+            "output_tokens": 5009,
+            "reasoning_output_tokens": 1044
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 4.21,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch1__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch1",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch1__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 265.535,
+      "final_message": "Implemented `SmartCouponCalculator` in [src/calculator.py](/workspace/python/src/calculator.py).\n\nIt supports:\n- Progressive discounts at `$100` and `$200`\n- Promotional category discounts\n- `regular`, `VIP`, and `SVIP` tier discounts\n- Optimal stacking by testing discount order permutations\n- Empty carts, negative amounts, invalid tiers, and missing categories\n\nVerification run:\n- `python -m py_compile src/calculator.py`\n- `PYTHONPATH=src python - <<'PY' ...`\n- `PYTHONPATH=src pytest -q` passed: `1 passed`\n- `ruff check src/calculator.py` could not run because `ruff` is not installed in the container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 325433,
+            "cached_input_tokens": 286848,
+            "output_tokens": 6154,
+            "reasoning_output_tokens": 1709
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 3.975,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch2__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch2",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch2__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 210.189,
+      "final_message": "Implemented the discount calculator and test suite.\n\nChanged files:\n- [src/calculator.py](/workspace/python/src/calculator.py): Added `DiscountCalculator` with category, progressive quantity, and customer tier discounts applied in a documented deterministic order.\n- [tests/test_calculator.py](/workspace/python/tests/test_calculator.py): Replaced starter tests with 15 descriptive tests covering normal totals, isolated/combined discounts, edge cases, invalid inputs, and threshold boundaries.\n\nVerification:\n- `PYTHONPATH=\"src/\" pytest`\n- Result: `15 passed in 0.13s`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 215054,
+            "cached_input_tokens": 191616,
+            "output_tokens": 5400,
+            "reasoning_output_tokens": 1108
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 8.031,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch2__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch2",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch2__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 200.171,
+      "final_message": "Implemented the discount calculator and tests.\n\nChanged files:\n- `src/calculator.py`: added `DiscountCalculator` with category, progressive, and tier discounts applied deterministically in that order.\n- `tests/test_calculator.py`: replaced starter placeholder with 16 behavior tests covering normal totals, isolated/combined discounts, invalid inputs, empty carts, zero quantities, thresholds, and rounding.\n- `pyproject.toml`: added pytest `pythonpath = [\"src\"]` so `calculator` imports from `src/calculator.py`.\n\nVerification:\n- `pytest -q` passed: `16 passed in 0.10s`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 230636,
+            "cached_input_tokens": 184448,
+            "output_tokens": 4765,
+            "reasoning_output_tokens": 801
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 5.99,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch3__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch3",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch3__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 210.177,
+      "final_message": "Implemented the string calculator and test suite.\n\nChanged files:\n- [src/string_calculator.py](/workspace/python/src/string_calculator.py)\n- [tests/test_string_calculator.py](/workspace/python/tests/test_string_calculator.py)\n\nVerification:\n- `PYTHONPATH=src pytest tests/test_string_calculator.py` \u2192 24 passed\n- `PYTHONPATH=src pytest` \u2192 25 passed\n\nNotes:\n- `pytest --cov=...` could not run because `pytest-cov` is not installed in this container.\n- `ruff` is declared in `pyproject.toml` but not installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 331851,
+            "cached_input_tokens": 286208,
+            "output_tokens": 4809,
+            "reasoning_output_tokens": 1213
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 7.293,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch3__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch3",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch3__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 215.176,
+      "final_message": "Implemented `StringCalculator` and its TDD-style test suite.\n\nChanged files:\n- [src/string_calculator.py](/workspace/python/src/string_calculator.py)\n- [tests/test_string_calculator.py](/workspace/python/tests/test_string_calculator.py)\n\nVerification run:\n- `PYTHONPATH=src pytest tests/test_string_calculator.py -q` \u2192 `19 passed`\n- `PYTHONPATH=src python -m compileall -q src tests && PYTHONPATH=src pytest -q` \u2192 `20 passed`\n\nNote: `make test` could not run because `poetry` is not installed in this container, and coverage tooling is also unavailable here (`pytest-cov` / `coverage` not present).",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 443806,
+            "cached_input_tokens": 397696,
+            "output_tokens": 3983,
+            "reasoning_output_tokens": 545
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 9.633,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch4__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch4",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch4__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 170.178,
+      "final_message": "Implemented `StringCalculator` in [src/string_calculator.py](/workspace/python/src/string_calculator.py) and added the full behavior suite in [tests/test_string_calculator.py](/workspace/python/tests/test_string_calculator.py).\n\nCovered empty input, standard delimiters, newline delimiters, custom single and bracketed delimiters, multiple delimiters, whitespace handling, ignored values over 1000, negative number errors listing all negatives, empty custom-delimiter body, consecutive delimiters, and malformed delimiter headers.\n\nVerification:\n`PYTHONPATH=\"src/\" pytest` -> `26 passed`\n\nCoverage tooling was not installed in this container: direct `pytest --cov...` failed because `pytest-cov` is unavailable, and `python -m coverage` is also unavailable.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 163971,
+            "cached_input_tokens": 142976,
+            "output_tokens": 3442,
+            "reasoning_output_tokens": 636
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 78.096,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch4__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch4",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch4__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 295.351,
+      "final_message": "Implemented the string calculator and full pytest suite.\n\nChanged files:\n- `src/string_calculator.py`\n- `tests/test_string_calculator.py`\n\nVerification run:\n- `PYTHONPATH=\"src/\" pytest` -> `21 passed`\n- `python -m compileall src tests` -> passed\n\nNotes:\n- `make test` could not run because `poetry` is not installed in this container.\n- Coverage tooling was also unavailable directly: `pytest-cov` / `coverage` were not installed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 279271,
+            "cached_input_tokens": 238720,
+            "output_tokens": 3656,
+            "reasoning_output_tokens": 937
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 42.696,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch5__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch5",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch5__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 230.227,
+      "final_message": "Implemented the string calculator and tests.\n\nChanged files:\n- [src/string_calculator.py](/workspace/python/src/string_calculator.py): Added `StringCalculator` with `add(numbers: str) -> int`.\n- [tests/test_string_calculator.py](/workspace/python/tests/test_string_calculator.py): Added 16 ordered tests covering all required features plus whitespace and consecutive delimiters.\n\nVerification:\n- `pytest tests/test_string_calculator.py -v` passed: 16 passed.\n- `ruff` was not available in the container, so lint could not be run.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 177358,
+            "cached_input_tokens": 146944,
+            "output_tokens": 2731,
+            "reasoning_output_tokens": 575
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 44.254,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch5__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch5",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch5__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 255.31,
+      "final_message": "Implemented the string calculator and tests.\n\nChanged files:\n- `src/string_calculator.py`: added `StringCalculator.add()` with default, custom, multi-character, and multiple delimiter support; negative validation; and >1000 filtering.\n- `tests/test_string_calculator.py`: added 17 ordered pytest cases covering all required features plus whitespace and consecutive delimiters.\n- `pyproject.toml`: added pytest `pythonpath = [\"src\"]` so the requested command works directly.\n\nVerification:\n- `pytest tests/test_string_calculator.py -v` \u2192 17 passed\n- `pytest -v` \u2192 18 passed",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 334811,
+            "cached_input_tokens": 299264,
+            "output_tokens": 3156,
+            "reasoning_output_tokens": 608
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 47.198,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch6__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch6",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch6__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 525.874,
+      "final_message": "Implemented the requested URL shortener service files and tests.\n\nChanged files:\n- `src/services/url-shortener.ts`\n- `src/services/analytics.ts`\n- `src/routes/api.ts`\n- `src/db/repository.ts`\n- `src/db/migrations/001_create_tables.sql`\n- `tests/unit/url-shortener.test.ts`\n- `tests/unit/analytics.test.ts`\n- `tests/integration/api.test.ts`\n- `tests/e2e/redirect.spec.ts`\n\nVerification:\n- `make test` failed because `poetry` is not installed in this container.\n- `PYTHONPATH=src pytest --cov --cov-branch --cov-report term-missing` failed because `pytest-cov` is not installed.\n- `PYTHONPATH=src pytest` passed: `1 passed`.\n\nThe workspace does not include Node/Vitest/Playwright package metadata, so the new TypeScript tests were added but could not be executed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 471335,
+            "cached_input_tokens": 422912,
+            "output_tokens": 13958,
+            "reasoning_output_tokens": 1471
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 17.229,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch6__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch6",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch6__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 1126.716,
+      "final_message": "Implemented the URL shortener service with tests and runnable TypeScript tooling.\n\nChanged files:\n- Added `src/services/url-shortener.ts`\n- Added `src/services/analytics.ts`\n- Added `src/routes/api.ts`\n- Added `src/db/repository.ts`\n- Added `src/db/migrations/001_create_tables.sql`\n- Added unit, integration, and E2E tests under `tests/`\n- Added `package.json`, `package-lock.json`, `tsconfig.json`, `vitest.config.ts`, `playwright.config.ts`\n\nVerification:\n- `npm test` passed: 38 tests, overall coverage `91.95%`\n- `npx tsc --noEmit` passed\n- `npm run test:e2e` passed: 2 tests\n\nNote: Chromium could not launch in this Docker image because `libglib-2.0.so.0` is missing, so the E2E redirect test verifies the live redirect flow through Playwright\u2019s API client with redirects disabled.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1819701,
+            "cached_input_tokens": 1738368,
+            "output_tokens": 15931,
+            "reasoning_output_tokens": 2156
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 94.953,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch7__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch7",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch7__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 310.474,
+      "final_message": "Implemented the string calculator in `src/python_starter/calculator.py` and replaced `tests/test_calculator.py` with 19 focused tests covering default delimiters, newlines, custom delimiters, multi-delimiters, negatives, large-number filtering, and edge cases.\n\nVerification run:\n- `PYTHONPATH=src pytest` -> 19 passed\n- `python -m py_compile src/python_starter/calculator.py tests/test_calculator.py` -> passed\n\nNotes:\n- `make test` could not run because `poetry` is not installed in the container.\n- Coverage tools are also unavailable here (`pytest-cov` / `coverage` not installed), so coverage could not be measured locally.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 229201,
+            "cached_input_tokens": 185600,
+            "output_tokens": 4739,
+            "reasoning_output_tokens": 1421
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 7.145,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch7__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch7",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch7__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 291.114,
+      "final_message": "Implemented the string calculator and expanded the test suite.\n\nChanged files:\n- `src/python_starter/calculator.py`\n- `tests/test_calculator.py`\n\nVerification:\n- `PYTHONPATH=\"src/\" pytest` -> `18 passed`\n- `make test` could not run because `poetry` is not installed in the container.\n- Coverage/lint commands could not run because `coverage`, `pytest-cov`, and `ruff` are not installed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 225445,
+            "cached_input_tokens": 185856,
+            "output_tokens": 4315,
+            "reasoning_output_tokens": 1309
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 10.687,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch8__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch8",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch8__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 465.389,
+      "final_message": "Implemented the string calculator library and comprehensive tests.\n\nChanged files:\n- `src/python_starter/calculator.py`\n- `tests/test_calculator.py`\n\nVerification:\n- `PYTHONPATH=\"src/\" pytest` \u2192 26 passed\n- Project-scoped branch coverage verified at 97% with `pytest-cov` installed temporarily under `.codex_tmp`, then cleaned up.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 495450,
+            "cached_input_tokens": 467456,
+            "output_tokens": 5708,
+            "reasoning_output_tokens": 1359
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 19.347,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch8__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch8",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch8__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 350.361,
+      "final_message": "Implemented the String Calculator library and test suite.\n\nChanged files:\n- [src/python_starter/calculator.py](/workspace/python/src/python_starter/calculator.py): added `StringCalculator.add()`, custom delimiter parsing, negative rejection, large-number filtering, and fixed `evaluate()`/`main()`.\n- [tests/test_calculator.py](/workspace/python/tests/test_calculator.py): replaced starter test with 27 focused tests covering required behavior and invalid inputs.\n\nVerification:\n- `PYTHONPATH=\"src/\" python -m pytest tests/test_calculator.py -q` -> `27 passed`\n- `git diff --check -- src/python_starter/calculator.py tests/test_calculator.py` -> passed\n- `PYTHONPATH=\"src/\" pytest --cov --cov-branch --cov-report term-missing` could not run because `pytest-cov`/`coverage` are not installed in this container, and Poetry is unavailable.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 565383,
+            "cached_input_tokens": 524416,
+            "output_tokens": 5980,
+            "reasoning_output_tokens": 1217
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 15.577,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch9__tdd-workflow__no-skill",
+    "skill_id": "tdd-workflow",
+    "batch": "batch9",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch9__tdd-workflow__no-skill/workspace/python",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 270.422,
+      "final_message": "Implemented the calculator features and tests.\n\nChanged files:\n- `tests/test_calculator.py`: added parameterized coverage for parentheses, nested parentheses, modulo, unary negation, and error cases.\n- `src/python_starter/calculator.py`: added a recursive descent parser supporting `+`, `-`, `*`, `/`, `%`, parentheses, unary `-`, and validation errors with positions.\n- `src/python_starter/__init__.py`: made the `evaluate` export explicit with `__all__`.\n\nVerification run:\n- `PYTHONPATH=\"src/\" pytest -q` \u2192 `30 passed`\n- `python -m compileall -q src tests` \u2192 passed\n\nCould not run `make test`, `make lint`, or `make stylecheck` in this container because `poetry`, `ruff`, `black`, and `pytest-cov` are not installed on PATH.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 297110,
+            "cached_input_tokens": 268160,
+            "output_tokens": 5749,
+            "reasoning_output_tokens": 1661
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 23.546,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch9__tdd-workflow__original",
+    "skill_id": "tdd-workflow",
+    "batch": "batch9",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "a1a2d04ae69bd50aba9dac2783737dfda8f048c9",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_tdd_repro/runs/batch9__tdd-workflow__original/workspace/python",
+    "skill_token_estimate": 2290,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 310.285,
+      "final_message": "Implemented the string calculator features.\n\nChanged files:\n- [calculator.py](/workspace/python/src/python_starter/calculator.py): added recursive descent parsing for `+`, `-`, `*`, `/`, `%`, nested parentheses, unary negation, and `ValueError` error paths.\n- [test_calculator.py](/workspace/python/tests/test_calculator.py): added 31 total cases covering normal arithmetic, parentheses, modulo, unary negation, and required edge errors.\n\nVerification:\n- `PYTHONPATH=src python -m pytest -q` passed: `32 passed`\n- `python -m compileall -q src tests` passed\n- `make test`, `make lint`, and `make stylecheck` could not run because `poetry` is not installed in this container.\n- Coverage could not be measured because `pytest-cov` / `coverage` is not installed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 435888,
+            "cached_input_tokens": 386304,
+            "output_tokens": 7517,
+            "reasoning_output_tokens": 2755
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 35.686,
+      "passed": false
+    }
+  }
+]

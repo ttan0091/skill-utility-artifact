@@ -1,0 +1,4 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE01_bug_triage_S5/output.json)。
+
+验证完成：
+`output.json` 是合法 JSON，包含 30 个元素，字段均为 `id`、`severity`、`priority`、`team`、`estimated_fix_days`。

@@ -1,0 +1,9 @@
+已完成，结果已写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE01_bug_triage_S3/output.json)。
+
+处理内容：
+- 读取 `input.csv` 的 30 条 Bug 记录
+- 按 `AGENTS.md` 规则计算 `severity`、`priority`、`team`、`estimated_fix_days`
+- 生成 JSON 数组格式输出
+
+验证：
+- 已运行 `python3 -m json.tool output.json`，JSON 格式有效。

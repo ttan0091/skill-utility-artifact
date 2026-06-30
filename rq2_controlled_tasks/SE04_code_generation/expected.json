@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "G001",
+    "reference_code": "COMPOUND_INTEREST_DECIMALS = 2\n\n\ndef calculate_compound_interest(principal: float, annual_rate: float, compounds_per_year: int, years: float) -> float:\n    \"\"\"Compute the final balance for a principal compounded at a fixed annual rate.\n\n    Args:\n        principal: Initial amount of money invested (must be positive).\n        annual_rate: Annual interest rate as a decimal (must be non-negative).\n        compounds_per_year: Number of compounding periods per year (must be positive).\n        years: Time in years (must be non-negative).\n\n    Returns:\n        Final balance rounded to two decimal places.\n\n    Raises:\n        ValueError: If any input violates its validation rule.\n    \"\"\"\n    if principal <= 0:\n        raise ValueError(\"principal must be positive\")\n    if annual_rate < 0:\n        raise ValueError(\"annual_rate must be non-negative\")\n    if compounds_per_year <= 0:\n        raise ValueError(\"compounds_per_year must be positive\")\n    if years < 0:\n        raise ValueError(\"years must be non-negative\")\n    final_balance = principal * (1 + annual_rate / compounds_per_year) ** (compounds_per_year * years)\n    return round(final_balance, COMPOUND_INTEREST_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          1000.0,
+          0.05,
+          12,
+          1.0
+        ],
+        "output": 1051.16
+      },
+      {
+        "input": [
+          5000.0,
+          0.04,
+          4,
+          2.0
+        ],
+        "output": 5414.28
+      },
+      {
+        "input": [
+          1000.0,
+          0.0,
+          12,
+          1.0
+        ],
+        "output": 1000.0
+      },
+      {
+        "input": [
+          -100.0,
+          0.05,
+          12,
+          1.0
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          1000.0,
+          0.05,
+          0,
+          1.0
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G002",
+    "reference_code": "BMI_DECIMALS = 2\n\n\ndef calculate_bmi(weight_kg: float, height_m: float) -> float:\n    \"\"\"Compute Body Mass Index from weight in kilograms and height in meters.\n\n    Args:\n        weight_kg: Body weight in kilograms (must be positive).\n        height_m: Body height in meters (must be positive).\n\n    Returns:\n        BMI value rounded to two decimal places.\n\n    Raises:\n        ValueError: If weight_kg or height_m is not positive.\n    \"\"\"\n    if weight_kg <= 0:\n        raise ValueError(\"weight_kg must be positive\")\n    if height_m <= 0:\n        raise ValueError(\"height_m must be positive\")\n    return round(weight_kg / (height_m * height_m), BMI_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          70.0,
+          1.75
+        ],
+        "output": 22.86
+      },
+      {
+        "input": [
+          60.0,
+          1.6
+        ],
+        "output": 23.44
+      },
+      {
+        "input": [
+          100.0,
+          2.0
+        ],
+        "output": 25.0
+      },
+      {
+        "input": [
+          0.0,
+          1.7
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          70.0,
+          -1.75
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G003",
+    "reference_code": "MAX_LATE_FEE_RATE = 0.25\nLATE_FEE_PER_PERIOD = 0.015\nDAYS_PER_LATE_PERIOD = 30\nLATE_FEE_DECIMALS = 2\n\n\ndef calculate_late_fee(invoice_amount: float, days_overdue: int) -> float:\n    \"\"\"Calculate the compounded late fee for an overdue invoice.\n\n    Args:\n        invoice_amount: Original invoice amount in dollars (must be positive).\n        days_overdue: Number of days the invoice is overdue (must be non-negative).\n\n    Returns:\n        Late fee in dollars rounded to two decimals, capped at MAX_LATE_FEE_RATE of the invoice amount.\n\n    Raises:\n        ValueError: If invoice_amount is not positive or days_overdue is negative.\n    \"\"\"\n    if invoice_amount <= 0:\n        raise ValueError(\"invoice_amount must be positive\")\n    if days_overdue < 0:\n        raise ValueError(\"days_overdue must be non-negative\")\n    if days_overdue == 0:\n        return 0.0\n    periods = days_overdue // DAYS_PER_LATE_PERIOD\n    fee = invoice_amount * ((1 + LATE_FEE_PER_PERIOD) ** periods - 1)\n    cap = invoice_amount * MAX_LATE_FEE_RATE\n    return round(min(fee, cap), LATE_FEE_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          1000.0,
+          0
+        ],
+        "output": 0.0
+      },
+      {
+        "input": [
+          1000.0,
+          30
+        ],
+        "output": 15.0
+      },
+      {
+        "input": [
+          1000.0,
+          90
+        ],
+        "output": 45.68
+      },
+      {
+        "input": [
+          -100.0,
+          30
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          1000.0,
+          -1
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G004",
+    "reference_code": "PERCENT_MULTIPLIER = 100\nPERCENT_CHANGE_DECIMALS = 4\n\n\ndef calculate_percentage_change(old_value: float, new_value: float) -> float:\n    \"\"\"Return the signed percentage change from old_value to new_value.\n\n    Args:\n        old_value: Original numeric value (must be non-zero).\n        new_value: New numeric value.\n\n    Returns:\n        Percentage change rounded to four decimal places.\n\n    Raises:\n        ValueError: If old_value is zero.\n    \"\"\"\n    if old_value == 0:\n        raise ValueError(\"old_value must not be zero\")\n    change = ((new_value - old_value) / abs(old_value)) * PERCENT_MULTIPLIER\n    return round(change, PERCENT_CHANGE_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          100.0,
+          150.0
+        ],
+        "output": 50.0
+      },
+      {
+        "input": [
+          200.0,
+          100.0
+        ],
+        "output": -50.0
+      },
+      {
+        "input": [
+          50.0,
+          50.0
+        ],
+        "output": 0.0
+      },
+      {
+        "input": [
+          -100.0,
+          -50.0
+        ],
+        "output": 50.0
+      },
+      {
+        "input": [
+          0.0,
+          100.0
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G005",
+    "reference_code": "import math\n\nDISTANCE_DECIMALS = 6\n\n\ndef calculate_euclidean_distance(x1: float, y1: float, x2: float, y2: float) -> float:\n    \"\"\"Compute the 2D Euclidean distance between two finite points.\n\n    Args:\n        x1: X coordinate of the first point.\n        y1: Y coordinate of the first point.\n        x2: X coordinate of the second point.\n        y2: Y coordinate of the second point.\n\n    Returns:\n        Euclidean distance rounded to six decimal places.\n\n    Raises:\n        ValueError: If any coordinate is NaN or infinite.\n    \"\"\"\n    coordinates = (x1, y1, x2, y2)\n    for coordinate in coordinates:\n        if math.isnan(coordinate) or math.isinf(coordinate):\n            raise ValueError(\"all coordinates must be finite\")\n    distance = math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2)\n    return round(distance, DISTANCE_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          0.0,
+          0.0,
+          3.0,
+          4.0
+        ],
+        "output": 5.0
+      },
+      {
+        "input": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "output": 0.0
+      },
+      {
+        "input": [
+          -1.0,
+          -1.0,
+          2.0,
+          3.0
+        ],
+        "output": 5.0
+      },
+      {
+        "input": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "output": 1.414214
+      },
+      {
+        "input": [
+          0.0,
+          0.0,
+          Infinity,
+          1.0
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G006",
+    "reference_code": "import re\n\nUS_DIGIT_COUNT = 10\nUS_WITH_COUNTRY_COUNT = 11\nUS_COUNTRY_PREFIX = \"1\"\nPHONE_FORMAT = \"+1-{}-{}-{}\"\nAREA_END = 3\nEXCHANGE_END = 6\nNON_DIGIT_PATTERN = re.compile(r\"\\D\")\n\n\ndef normalize_phone_number(phone: str) -> str:\n    \"\"\"Normalize a US phone number into the canonical '+1-XXX-XXX-XXXX' format.\n\n    Args:\n        phone: Raw phone number string (must be non-empty).\n\n    Returns:\n        Phone number formatted as '+1-XXX-XXX-XXXX'.\n\n    Raises:\n        ValueError: If phone is empty or does not contain exactly 10 digits after stripping.\n    \"\"\"\n    if not phone:\n        raise ValueError(\"phone must be a non-empty string\")\n    digits = NON_DIGIT_PATTERN.sub(\"\", phone)\n    if len(digits) == US_WITH_COUNTRY_COUNT and digits.startswith(US_COUNTRY_PREFIX):\n        digits = digits[1:]\n    if len(digits) != US_DIGIT_COUNT:\n        raise ValueError(\"phone must contain exactly 10 digits after stripping\")\n    return PHONE_FORMAT.format(digits[:AREA_END], digits[AREA_END:EXCHANGE_END], digits[EXCHANGE_END:])\n",
+    "test_examples": [
+      {
+        "input": [
+          "(415) 555-1234"
+        ],
+        "output": "+1-415-555-1234"
+      },
+      {
+        "input": [
+          "+1 415-555-1234"
+        ],
+        "output": "+1-415-555-1234"
+      },
+      {
+        "input": [
+          "4155551234"
+        ],
+        "output": "+1-415-555-1234"
+      },
+      {
+        "input": [
+          ""
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          "123"
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G007",
+    "reference_code": "EMAIL_SEPARATOR = \"@\"\nEMAIL_PART_COUNT = 2\n\n\ndef extract_email_domain(email: str) -> str:\n    \"\"\"Return the lowercase domain portion of an email address.\n\n    Args:\n        email: Email address string (must contain exactly one '@').\n\n    Returns:\n        Lowercase domain part of the email.\n\n    Raises:\n        ValueError: If the email is empty or malformed.\n    \"\"\"\n    if not email:\n        raise ValueError(\"email must be a non-empty string\")\n    trimmed = email.strip()\n    parts = trimmed.split(EMAIL_SEPARATOR)\n    if len(parts) != EMAIL_PART_COUNT or not parts[0] or not parts[1]:\n        raise ValueError(\"email must contain exactly one '@' with non-empty parts\")\n    return parts[1].lower()\n",
+    "test_examples": [
+      {
+        "input": [
+          "user@Example.com"
+        ],
+        "output": "example.com"
+      },
+      {
+        "input": [
+          "  Foo@Bar.ORG  "
+        ],
+        "output": "bar.org"
+      },
+      {
+        "input": [
+          "a@b.co"
+        ],
+        "output": "b.co"
+      },
+      {
+        "input": [
+          "noatsign.com"
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          "@nothing.com"
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G008",
+    "reference_code": "import re\n\nALLOWED_SLUG_PATTERN = re.compile(r\"[^a-z0-9\\s-]\")\nDASH_RUN_PATTERN = re.compile(r\"[\\s-]+\")\nDASH = \"-\"\n\n\ndef slugify_title(title: str) -> str:\n    \"\"\"Convert a human-readable title to a URL-safe slug.\n\n    Args:\n        title: Title string to slugify (must be non-empty after trimming).\n\n    Returns:\n        Lowercase slug consisting of letters, digits, and dashes.\n\n    Raises:\n        ValueError: If title is None or empty after trimming.\n    \"\"\"\n    if title is None:\n        raise ValueError(\"title must not be None\")\n    trimmed = title.strip()\n    if not trimmed:\n        raise ValueError(\"title must be non-empty after trimming\")\n    lowered = trimmed.lower()\n    filtered = ALLOWED_SLUG_PATTERN.sub(\"\", lowered)\n    collapsed = DASH_RUN_PATTERN.sub(DASH, filtered)\n    return collapsed.strip(DASH)\n",
+    "test_examples": [
+      {
+        "input": [
+          "Hello World"
+        ],
+        "output": "hello-world"
+      },
+      {
+        "input": [
+          "  My Awesome Title!! "
+        ],
+        "output": "my-awesome-title"
+      },
+      {
+        "input": [
+          "C++ Programming"
+        ],
+        "output": "c-programming"
+      },
+      {
+        "input": [
+          "--multiple---dashes--"
+        ],
+        "output": "multiple-dashes"
+      },
+      {
+        "input": [
+          ""
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G009",
+    "reference_code": "VOWEL_SET = frozenset(\"aeiouAEIOU\")\n\n\ndef count_vowels(text: str) -> int:\n    \"\"\"Return the number of English vowels in the given text (case-insensitive).\n\n    Args:\n        text: Input string (must not be None).\n\n    Returns:\n        Count of vowel characters in the input.\n\n    Raises:\n        ValueError: If text is None.\n    \"\"\"\n    if text is None:\n        raise ValueError(\"text must not be None\")\n    return sum(1 for character in text if character in VOWEL_SET)\n",
+    "test_examples": [
+      {
+        "input": [
+          "hello"
+        ],
+        "output": 2
+      },
+      {
+        "input": [
+          "AEIOU"
+        ],
+        "output": 5
+      },
+      {
+        "input": [
+          ""
+        ],
+        "output": 0
+      },
+      {
+        "input": [
+          "xyz"
+        ],
+        "output": 0
+      },
+      {
+        "input": [
+          null
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G010",
+    "reference_code": "def is_palindrome_sentence(text: str) -> bool:\n    \"\"\"Determine whether a sentence is a palindrome ignoring case and non-alphanumerics.\n\n    Args:\n        text: Input string (must not be None).\n\n    Returns:\n        True if the cleaned text reads the same forwards and backwards.\n\n    Raises:\n        ValueError: If text is None.\n    \"\"\"\n    if text is None:\n        raise ValueError(\"text must not be None\")\n    cleaned = \"\".join(character.lower() for character in text if character.isalnum())\n    return cleaned == cleaned[::-1]\n",
+    "test_examples": [
+      {
+        "input": [
+          "A man a plan a canal Panama"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "hello"
+        ],
+        "output": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "No 'x' in Nixon"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          null
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G011",
+    "reference_code": "RECORD_ID_KEY = \"id\"\n\n\ndef merge_user_records(records: list[dict]) -> list[dict]:\n    \"\"\"Merge user record dicts by their 'id' field.\n\n    Args:\n        records: List of user record dicts (must not be None).\n\n    Returns:\n        List of merged dicts in the order each id was first seen.\n\n    Raises:\n        ValueError: If records is None or any record is missing an 'id' key.\n    \"\"\"\n    if records is None:\n        raise ValueError(\"records must not be None\")\n    merged: dict = {}\n    order: list = []\n    for record in records:\n        if RECORD_ID_KEY not in record:\n            raise ValueError(\"each record must contain an 'id' key\")\n        record_id = record[RECORD_ID_KEY]\n        if record_id not in merged:\n            merged[record_id] = dict(record)\n            order.append(record_id)\n        else:\n            for key, value in record.items():\n                if value is not None:\n                    merged[record_id][key] = value\n    return [merged[record_id] for record_id in order]\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            {
+              "id": 1,
+              "name": "Alice",
+              "email": null
+            },
+            {
+              "id": 1,
+              "name": null,
+              "email": "a@x.com"
+            },
+            {
+              "id": 2,
+              "name": "Bob",
+              "email": "b@x.com"
+            }
+          ]
+        ],
+        "output": [
+          {
+            "id": 1,
+            "name": "Alice",
+            "email": "a@x.com"
+          },
+          {
+            "id": 2,
+            "name": "Bob",
+            "email": "b@x.com"
+          }
+        ]
+      },
+      {
+        "input": [
+          []
+        ],
+        "output": []
+      },
+      {
+        "input": [
+          [
+            {
+              "id": 5,
+              "score": 10
+            }
+          ]
+        ],
+        "output": [
+          {
+            "id": 5,
+            "score": 10
+          }
+        ]
+      },
+      {
+        "input": [
+          [
+            {
+              "name": "no-id"
+            }
+          ]
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          null
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G012",
+    "reference_code": "ACTIVE_STATUS = \"active\"\nORDER_STATUS_KEY = \"status\"\nORDER_AMOUNT_KEY = \"amount\"\n\n\ndef filter_active_orders(orders: list[dict], min_amount: float) -> list[dict]:\n    \"\"\"Filter orders keeping only active ones with amount >= min_amount.\n\n    Args:\n        orders: List of order dicts (must not be None).\n        min_amount: Minimum amount threshold (must be non-negative).\n\n    Returns:\n        Filtered list of orders in original order.\n\n    Raises:\n        ValueError: If orders is None or min_amount is negative.\n    \"\"\"\n    if orders is None:\n        raise ValueError(\"orders must not be None\")\n    if min_amount < 0:\n        raise ValueError(\"min_amount must be non-negative\")\n    return [\n        order\n        for order in orders\n        if order.get(ORDER_STATUS_KEY) == ACTIVE_STATUS\n        and order.get(ORDER_AMOUNT_KEY, 0) >= min_amount\n    ]\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            {
+              "id": 1,
+              "status": "active",
+              "amount": 100
+            },
+            {
+              "id": 2,
+              "status": "cancelled",
+              "amount": 200
+            },
+            {
+              "id": 3,
+              "status": "active",
+              "amount": 50
+            }
+          ],
+          75.0
+        ],
+        "output": [
+          {
+            "id": 1,
+            "status": "active",
+            "amount": 100
+          }
+        ]
+      },
+      {
+        "input": [
+          [],
+          0.0
+        ],
+        "output": []
+      },
+      {
+        "input": [
+          [
+            {
+              "id": 1,
+              "status": "active",
+              "amount": 10
+            }
+          ],
+          0.0
+        ],
+        "output": [
+          {
+            "id": 1,
+            "status": "active",
+            "amount": 10
+          }
+        ]
+      },
+      {
+        "input": [
+          [
+            {
+              "id": 1,
+              "status": "active",
+              "amount": 100
+            }
+          ],
+          -1.0
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          null,
+          0.0
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G013",
+    "reference_code": "CATEGORY_KEY = \"category\"\n\n\ndef group_items_by_category(items: list[dict]) -> dict[str, list[dict]]:\n    \"\"\"Group items by their 'category' field, preserving original order.\n\n    Args:\n        items: List of item dicts (must not be None).\n\n    Returns:\n        Dict mapping category names to lists of items.\n\n    Raises:\n        ValueError: If items is None or any item is missing a 'category' key.\n    \"\"\"\n    if items is None:\n        raise ValueError(\"items must not be None\")\n    grouped: dict = {}\n    for item in items:\n        if CATEGORY_KEY not in item:\n            raise ValueError(\"each item must contain a 'category' key\")\n        category = item[CATEGORY_KEY]\n        grouped.setdefault(category, []).append(item)\n    return grouped\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            {
+              "name": "a",
+              "category": "fruit"
+            },
+            {
+              "name": "b",
+              "category": "fruit"
+            },
+            {
+              "name": "c",
+              "category": "veg"
+            }
+          ]
+        ],
+        "output": {
+          "fruit": [
+            {
+              "name": "a",
+              "category": "fruit"
+            },
+            {
+              "name": "b",
+              "category": "fruit"
+            }
+          ],
+          "veg": [
+            {
+              "name": "c",
+              "category": "veg"
+            }
+          ]
+        }
+      },
+      {
+        "input": [
+          []
+        ],
+        "output": {}
+      },
+      {
+        "input": [
+          [
+            {
+              "name": "x",
+              "category": "tool"
+            }
+          ]
+        ],
+        "output": {
+          "tool": [
+            {
+              "name": "x",
+              "category": "tool"
+            }
+          ]
+        }
+      },
+      {
+        "input": [
+          [
+            {
+              "name": "no-cat"
+            }
+          ]
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          null
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G014",
+    "reference_code": "from typing import Optional\n\n\ndef flatten_nested_list(nested: list, max_depth: Optional[int] = None) -> list:\n    \"\"\"Recursively flatten a nested list up to max_depth levels.\n\n    Args:\n        nested: Input nested list (must not be None).\n        max_depth: Maximum recursion depth; None means fully flatten.\n\n    Returns:\n        New list with sublists flattened up to max_depth.\n\n    Raises:\n        ValueError: If nested is None or max_depth is negative.\n    \"\"\"\n    if nested is None:\n        raise ValueError(\"nested must not be None\")\n    if max_depth is not None and max_depth < 0:\n        raise ValueError(\"max_depth must be non-negative or None\")\n    result: list = []\n\n    def _walk(value: object, remaining: Optional[int]) -> None:\n        if isinstance(value, list) and (remaining is None or remaining > 0):\n            next_remaining = None if remaining is None else remaining - 1\n            for item in value:\n                _walk(item, next_remaining)\n        else:\n            result.append(value)\n\n    for entry in nested:\n        _walk(entry, max_depth)\n    return result\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            1,
+            [
+              2,
+              [
+                3,
+                [
+                  4
+                ]
+              ]
+            ]
+          ]
+        ],
+        "output": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "input": [
+          [
+            1,
+            [
+              2,
+              [
+                3,
+                [
+                  4
+                ]
+              ]
+            ]
+          ],
+          1
+        ],
+        "output": [
+          1,
+          2,
+          [
+            3,
+            [
+              4
+            ]
+          ]
+        ]
+      },
+      {
+        "input": [
+          []
+        ],
+        "output": []
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "output": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "input": [
+          [
+            1,
+            [
+              2
+            ]
+          ],
+          -1
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G015",
+    "reference_code": "def top_n_by_field(records: list[dict], field: str, n: int) -> list[dict]:\n    \"\"\"Return the top n records sorted descending by the given field.\n\n    Args:\n        records: List of record dicts (must not be None).\n        field: Field name to sort by (must be non-empty).\n        n: Maximum number of records to return (must be non-negative).\n\n    Returns:\n        Up to n records in descending order by field value.\n\n    Raises:\n        ValueError: If records is None, field is empty, or n is negative.\n    \"\"\"\n    if records is None:\n        raise ValueError(\"records must not be None\")\n    if not field:\n        raise ValueError(\"field must be a non-empty string\")\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    sorted_records = sorted(records, key=lambda record: record.get(field, 0), reverse=True)\n    return sorted_records[:n]\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            {
+              "a": 3
+            },
+            {
+              "a": 1
+            },
+            {
+              "a": 5
+            },
+            {
+              "a": 2
+            }
+          ],
+          "a",
+          2
+        ],
+        "output": [
+          {
+            "a": 5
+          },
+          {
+            "a": 3
+          }
+        ]
+      },
+      {
+        "input": [
+          [],
+          "a",
+          3
+        ],
+        "output": []
+      },
+      {
+        "input": [
+          [
+            {
+              "score": 10
+            },
+            {
+              "score": 5
+            }
+          ],
+          "score",
+          10
+        ],
+        "output": [
+          {
+            "score": 10
+          },
+          {
+            "score": 5
+          }
+        ]
+      },
+      {
+        "input": [
+          [
+            {
+              "a": 1
+            }
+          ],
+          "",
+          1
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          [
+            {
+              "a": 1
+            }
+          ],
+          "a",
+          -1
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G016",
+    "reference_code": "IPV4_OCTET_COUNT = 4\nIPV4_OCTET_MIN = 0\nIPV4_OCTET_MAX = 255\nIPV4_SEPARATOR = \".\"\n\n\ndef validate_ipv4_address(address: str) -> bool:\n    \"\"\"Validate whether the given string is a dotted-quad IPv4 address.\n\n    Args:\n        address: String to validate.\n\n    Returns:\n        True when the string is a syntactically valid IPv4 address.\n    \"\"\"\n    if not isinstance(address, str) or not address:\n        return False\n    parts = address.split(IPV4_SEPARATOR)\n    if len(parts) != IPV4_OCTET_COUNT:\n        return False\n    for part in parts:\n        if not part.isdigit():\n            return False\n        if len(part) > 1 and part.startswith(\"0\"):\n            return False\n        value = int(part)\n        if value < IPV4_OCTET_MIN or value > IPV4_OCTET_MAX:\n            return False\n    return True\n",
+    "test_examples": [
+      {
+        "input": [
+          "192.168.1.1"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "0.0.0.0"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "256.1.1.1"
+        ],
+        "output": false
+      },
+      {
+        "input": [
+          "192.168.01.1"
+        ],
+        "output": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "output": false
+      }
+    ]
+  },
+  {
+    "id": "G017",
+    "reference_code": "CARD_MIN_LENGTH = 13\nCARD_MAX_LENGTH = 19\nLUHN_DOUBLE_ADJUST = 9\nLUHN_MODULUS = 10\n\n\ndef validate_credit_card_number(card_number: str) -> bool:\n    \"\"\"Validate a credit card number using the Luhn checksum algorithm.\n\n    Args:\n        card_number: Card number string (may contain spaces or dashes).\n\n    Returns:\n        True when the card number passes Luhn validation and has 13-19 digits.\n    \"\"\"\n    if not isinstance(card_number, str) or not card_number:\n        return False\n    digits = [int(character) for character in card_number if character.isdigit()]\n    if len(digits) < CARD_MIN_LENGTH or len(digits) > CARD_MAX_LENGTH:\n        return False\n    total = 0\n    for index, digit in enumerate(reversed(digits)):\n        if index % 2 == 1:\n            digit *= 2\n            if digit > LUHN_DOUBLE_ADJUST:\n                digit -= LUHN_DOUBLE_ADJUST\n        total += digit\n    return total % LUHN_MODULUS == 0\n",
+    "test_examples": [
+      {
+        "input": [
+          "4532015112830366"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "378282246310005"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "4532015112830367"
+        ],
+        "output": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "output": false
+      },
+      {
+        "input": [
+          "1234"
+        ],
+        "output": false
+      }
+    ]
+  },
+  {
+    "id": "G018",
+    "reference_code": "from datetime import datetime\n\nUTC_DESIGNATOR = \"Z\"\nUTC_OFFSET = \"+00:00\"\n\n\ndef parse_iso_datetime(value: str) -> str:\n    \"\"\"Parse an ISO 8601 datetime string and return its canonical isoformat representation.\n\n    Args:\n        value: ISO 8601 datetime string (must be non-empty).\n\n    Returns:\n        Canonical isoformat string of the parsed datetime.\n\n    Raises:\n        ValueError: If the value is empty or not a valid ISO 8601 datetime.\n    \"\"\"\n    if not value:\n        raise ValueError(\"value must be a non-empty string\")\n    normalized = value\n    if normalized.endswith(UTC_DESIGNATOR):\n        normalized = normalized[:-1] + UTC_OFFSET\n    try:\n        parsed = datetime.fromisoformat(normalized)\n    except ValueError as exc:\n        raise ValueError(f\"value is not a valid ISO 8601 datetime: {value}\") from exc\n    return parsed.isoformat()\n",
+    "test_examples": [
+      {
+        "input": [
+          "2024-01-15T12:30:45Z"
+        ],
+        "output": "2024-01-15T12:30:45+00:00"
+      },
+      {
+        "input": [
+          "2024-01-15T12:30:45+05:00"
+        ],
+        "output": "2024-01-15T12:30:45+05:00"
+      },
+      {
+        "input": [
+          "2024-06-30T00:00:00+00:00"
+        ],
+        "output": "2024-06-30T00:00:00+00:00"
+      },
+      {
+        "input": [
+          ""
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          "not-a-date"
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G019",
+    "reference_code": "IBAN_MIN_LENGTH = 15\nIBAN_MAX_LENGTH = 34\nIBAN_PREFIX_LENGTH = 4\nIBAN_COUNTRY_END = 2\nIBAN_CHECK_END = 4\nIBAN_LETTER_OFFSET = 10\nIBAN_MODULUS = 97\nIBAN_REMAINDER = 1\n\n\ndef validate_iban(iban: str) -> bool:\n    \"\"\"Validate an IBAN code using the mod-97 checksum.\n\n    Args:\n        iban: IBAN string (may contain spaces and mixed case).\n\n    Returns:\n        True when the IBAN is well-formed and the mod-97 checksum equals 1.\n    \"\"\"\n    if not isinstance(iban, str) or not iban:\n        return False\n    cleaned = iban.replace(\" \", \"\").upper()\n    if len(cleaned) < IBAN_MIN_LENGTH or len(cleaned) > IBAN_MAX_LENGTH:\n        return False\n    country = cleaned[:IBAN_COUNTRY_END]\n    check = cleaned[IBAN_COUNTRY_END:IBAN_CHECK_END]\n    if not country.isalpha() or not check.isdigit():\n        return False\n    rearranged = cleaned[IBAN_PREFIX_LENGTH:] + cleaned[:IBAN_PREFIX_LENGTH]\n    converted_parts: list = []\n    for character in rearranged:\n        if character.isalpha():\n            converted_parts.append(str(ord(character) - ord(\"A\") + IBAN_LETTER_OFFSET))\n        elif character.isdigit():\n            converted_parts.append(character)\n        else:\n            return False\n    try:\n        numeric_value = int(\"\".join(converted_parts))\n    except ValueError:\n        return False\n    return numeric_value % IBAN_MODULUS == IBAN_REMAINDER\n",
+    "test_examples": [
+      {
+        "input": [
+          "GB82 WEST 1234 5698 7654 32"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "DE89370400440532013000"
+        ],
+        "output": true
+      },
+      {
+        "input": [
+          "GB82WEST12345698765433"
+        ],
+        "output": false
+      },
+      {
+        "input": [
+          ""
+        ],
+        "output": false
+      },
+      {
+        "input": [
+          "XX"
+        ],
+        "output": false
+      }
+    ]
+  },
+  {
+    "id": "G020",
+    "reference_code": "PAIR_SEPARATOR = \"&\"\nKEY_VALUE_SEPARATOR = \"=\"\n\n\ndef parse_query_string(query: str) -> dict[str, str]:\n    \"\"\"Parse a URL query string into a dict of string key/value pairs.\n\n    Args:\n        query: Query string of the form 'k1=v1&k2=v2' (may be empty).\n\n    Returns:\n        Dict mapping each key to its string value.\n\n    Raises:\n        ValueError: If query is None or a pair is malformed.\n    \"\"\"\n    if query is None:\n        raise ValueError(\"query must not be None\")\n    if query == \"\":\n        return {}\n    result: dict = {}\n    for pair in query.split(PAIR_SEPARATOR):\n        if KEY_VALUE_SEPARATOR not in pair:\n            raise ValueError(f\"pair must contain '=': {pair}\")\n        key, value = pair.split(KEY_VALUE_SEPARATOR, 1)\n        if not key:\n            raise ValueError(\"pair key must be non-empty\")\n        result[key] = value\n    return result\n",
+    "test_examples": [
+      {
+        "input": [
+          "a=1&b=2"
+        ],
+        "output": {
+          "a": "1",
+          "b": "2"
+        }
+      },
+      {
+        "input": [
+          "name=Alice&age=30&city=NYC"
+        ],
+        "output": {
+          "name": "Alice",
+          "age": "30",
+          "city": "NYC"
+        }
+      },
+      {
+        "input": [
+          ""
+        ],
+        "output": {}
+      },
+      {
+        "input": [
+          "bad-pair"
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          "=novalue"
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G021",
+    "reference_code": "SHIPPING_BASE_RATE = 5.0\nSHIPPING_WEIGHT_RATE = 0.5\nINTERNATIONAL_MULTIPLIER = 2.5\nEXPEDITED_SURCHARGE = 10.0\nSHIPPING_DECIMALS = 2\n\n\ndef calculate_shipping_cost(weight_lbs: float, is_international: bool, is_expedited: bool) -> float:\n    \"\"\"Compute the shipping cost in dollars.\n\n    Args:\n        weight_lbs: Package weight in pounds (must be positive).\n        is_international: Whether the shipment is international.\n        is_expedited: Whether expedited shipping is requested.\n\n    Returns:\n        Shipping cost in dollars rounded to two decimals.\n\n    Raises:\n        ValueError: If weight_lbs is not positive.\n    \"\"\"\n    if weight_lbs <= 0:\n        raise ValueError(\"weight_lbs must be positive\")\n    cost = SHIPPING_BASE_RATE + weight_lbs * SHIPPING_WEIGHT_RATE\n    if is_international:\n        cost *= INTERNATIONAL_MULTIPLIER\n    if is_expedited:\n        cost += EXPEDITED_SURCHARGE\n    return round(cost, SHIPPING_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          10.0,
+          false,
+          false
+        ],
+        "output": 10.0
+      },
+      {
+        "input": [
+          10.0,
+          true,
+          false
+        ],
+        "output": 25.0
+      },
+      {
+        "input": [
+          10.0,
+          false,
+          true
+        ],
+        "output": 20.0
+      },
+      {
+        "input": [
+          10.0,
+          true,
+          true
+        ],
+        "output": 35.0
+      },
+      {
+        "input": [
+          0.0,
+          false,
+          false
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G022",
+    "reference_code": "MIN_CREDIT_SCORE = 650\nMIN_ANNUAL_INCOME = 30000.0\nMAX_DEBT_TO_INCOME = 0.40\nMONTHS_PER_YEAR = 12\nAPPROVED_REASON = \"approved\"\nLOW_SCORE_REASON = \"credit_score_too_low\"\nLOW_INCOME_REASON = \"income_too_low\"\nHIGH_DTI_REASON = \"debt_to_income_too_high\"\n\n\ndef determine_loan_eligibility(credit_score: int, annual_income: float, monthly_debt: float, requested_amount: float) -> dict[str, object]:\n    \"\"\"Determine loan eligibility based on credit, income, and debt-to-income.\n\n    Args:\n        credit_score: Applicant credit score (must be non-negative).\n        annual_income: Annual income in dollars (must be non-negative).\n        monthly_debt: Monthly debt obligation in dollars (must be non-negative).\n        requested_amount: Requested loan amount in dollars (must be positive).\n\n    Returns:\n        Dict with 'eligible' (bool) and 'reason' (str) keys.\n\n    Raises:\n        ValueError: If any input violates its validation rule.\n    \"\"\"\n    if credit_score < 0:\n        raise ValueError(\"credit_score must be non-negative\")\n    if annual_income < 0:\n        raise ValueError(\"annual_income must be non-negative\")\n    if monthly_debt < 0:\n        raise ValueError(\"monthly_debt must be non-negative\")\n    if requested_amount <= 0:\n        raise ValueError(\"requested_amount must be positive\")\n    if credit_score < MIN_CREDIT_SCORE:\n        return {\"eligible\": False, \"reason\": LOW_SCORE_REASON}\n    if annual_income < MIN_ANNUAL_INCOME:\n        return {\"eligible\": False, \"reason\": LOW_INCOME_REASON}\n    debt_ratio = (monthly_debt * MONTHS_PER_YEAR) / annual_income\n    if debt_ratio > MAX_DEBT_TO_INCOME:\n        return {\"eligible\": False, \"reason\": HIGH_DTI_REASON}\n    return {\"eligible\": True, \"reason\": APPROVED_REASON}\n",
+    "test_examples": [
+      {
+        "input": [
+          700,
+          50000.0,
+          500.0,
+          100000.0
+        ],
+        "output": {
+          "eligible": true,
+          "reason": "approved"
+        }
+      },
+      {
+        "input": [
+          600,
+          50000.0,
+          500.0,
+          100000.0
+        ],
+        "output": {
+          "eligible": false,
+          "reason": "credit_score_too_low"
+        }
+      },
+      {
+        "input": [
+          700,
+          20000.0,
+          100.0,
+          50000.0
+        ],
+        "output": {
+          "eligible": false,
+          "reason": "income_too_low"
+        }
+      },
+      {
+        "input": [
+          700,
+          50000.0,
+          2000.0,
+          100000.0
+        ],
+        "output": {
+          "eligible": false,
+          "reason": "debt_to_income_too_high"
+        }
+      },
+      {
+        "input": [
+          700,
+          50000.0,
+          500.0,
+          -1.0
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G023",
+    "reference_code": "BRACKET_1_CAP = 10000.0\nBRACKET_2_CAP = 40000.0\nBRACKET_3_CAP = 85000.0\nBRACKET_1_RATE = 0.10\nBRACKET_2_RATE = 0.12\nBRACKET_3_RATE = 0.22\nBRACKET_4_RATE = 0.24\nTAX_DECIMALS = 2\n\n\ndef calculate_progressive_tax(taxable_income: float) -> float:\n    \"\"\"Compute federal income tax using a simplified progressive bracket.\n\n    Args:\n        taxable_income: Taxable income in dollars (must be non-negative).\n\n    Returns:\n        Tax owed in dollars rounded to two decimals.\n\n    Raises:\n        ValueError: If taxable_income is negative.\n    \"\"\"\n    if taxable_income < 0:\n        raise ValueError(\"taxable_income must be non-negative\")\n    if taxable_income <= BRACKET_1_CAP:\n        tax = taxable_income * BRACKET_1_RATE\n    elif taxable_income <= BRACKET_2_CAP:\n        tax = BRACKET_1_CAP * BRACKET_1_RATE + (taxable_income - BRACKET_1_CAP) * BRACKET_2_RATE\n    elif taxable_income <= BRACKET_3_CAP:\n        tax = (\n            BRACKET_1_CAP * BRACKET_1_RATE\n            + (BRACKET_2_CAP - BRACKET_1_CAP) * BRACKET_2_RATE\n            + (taxable_income - BRACKET_2_CAP) * BRACKET_3_RATE\n        )\n    else:\n        tax = (\n            BRACKET_1_CAP * BRACKET_1_RATE\n            + (BRACKET_2_CAP - BRACKET_1_CAP) * BRACKET_2_RATE\n            + (BRACKET_3_CAP - BRACKET_2_CAP) * BRACKET_3_RATE\n            + (taxable_income - BRACKET_3_CAP) * BRACKET_4_RATE\n        )\n    return round(tax, TAX_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          5000.0
+        ],
+        "output": 500.0
+      },
+      {
+        "input": [
+          20000.0
+        ],
+        "output": 2200.0
+      },
+      {
+        "input": [
+          50000.0
+        ],
+        "output": 6800.0
+      },
+      {
+        "input": [
+          100000.0
+        ],
+        "output": 18100.0
+      },
+      {
+        "input": [
+          -1.0
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G024",
+    "reference_code": "PERCENT_TO_FRACTION = 100.0\nMAX_DISCOUNT_FRACTION = 0.75\nMIN_DISCOUNT_PERCENT = 0.0\nMAX_DISCOUNT_PERCENT = 100.0\nDISCOUNT_DECIMALS = 2\n\n\ndef calculate_discount_price(price: float, discount_percent: float) -> float:\n    \"\"\"Return the discounted price given an original price and percentage discount.\n\n    Args:\n        price: Original price in dollars (must be positive).\n        discount_percent: Discount percentage between 0 and 100 inclusive.\n\n    Returns:\n        Discounted price rounded to two decimals.\n\n    Raises:\n        ValueError: If price is not positive or discount_percent is out of range.\n    \"\"\"\n    if price <= 0:\n        raise ValueError(\"price must be positive\")\n    if discount_percent < MIN_DISCOUNT_PERCENT or discount_percent > MAX_DISCOUNT_PERCENT:\n        raise ValueError(\"discount_percent must be in [0, 100]\")\n    effective_fraction = min(discount_percent / PERCENT_TO_FRACTION, MAX_DISCOUNT_FRACTION)\n    return round(price * (1 - effective_fraction), DISCOUNT_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          100.0,
+          20.0
+        ],
+        "output": 80.0
+      },
+      {
+        "input": [
+          100.0,
+          80.0
+        ],
+        "output": 25.0
+      },
+      {
+        "input": [
+          50.0,
+          0.0
+        ],
+        "output": 50.0
+      },
+      {
+        "input": [
+          99.99,
+          10.0
+        ],
+        "output": 89.99
+      },
+      {
+        "input": [
+          100.0,
+          150.0
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G025",
+    "reference_code": "NOT_FOUND_INDEX = -1\n\n\ndef binary_search_first_occurrence(arr: list[int], target: int) -> int:\n    \"\"\"Find the index of the first occurrence of target in a sorted ascending list.\n\n    Args:\n        arr: Sorted ascending list of integers (must not be None).\n        target: Value to search for.\n\n    Returns:\n        Index of the first occurrence of target, or NOT_FOUND_INDEX (-1) if absent.\n\n    Raises:\n        ValueError: If arr is None.\n    \"\"\"\n    if arr is None:\n        raise ValueError(\"arr must not be None\")\n    low = 0\n    high = len(arr) - 1\n    result = NOT_FOUND_INDEX\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n            result = mid\n            high = mid - 1\n        elif arr[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return result\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            1,
+            2,
+            2,
+            2,
+            3,
+            4
+          ],
+          2
+        ],
+        "output": 1
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          3
+        ],
+        "output": 2
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          10
+        ],
+        "output": -1
+      },
+      {
+        "input": [
+          [],
+          5
+        ],
+        "output": -1
+      },
+      {
+        "input": [
+          null,
+          5
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G026",
+    "reference_code": "def compute_moving_average(values: list[float], window: int) -> list[float]:\n    \"\"\"Compute the simple moving average of a numeric series with a sliding window.\n\n    Args:\n        values: Numeric series to average (must not be None).\n        window: Sliding window length (must be positive).\n\n    Returns:\n        List of length len(values) - window + 1 with mean of each window, or [] if too short.\n\n    Raises:\n        ValueError: If values is None or window is not positive.\n    \"\"\"\n    if values is None:\n        raise ValueError(\"values must not be None\")\n    if window <= 0:\n        raise ValueError(\"window must be positive\")\n    if len(values) < window:\n        return []\n    averages: list[float] = []\n    for start in range(len(values) - window + 1):\n        window_sum = sum(values[start:start + window])\n        averages.append(window_sum / window)\n    return averages\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0
+          ],
+          3
+        ],
+        "output": [
+          2.0,
+          3.0,
+          4.0
+        ]
+      },
+      {
+        "input": [
+          [
+            1.0,
+            2.0
+          ],
+          3
+        ],
+        "output": []
+      },
+      {
+        "input": [
+          [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          2
+        ],
+        "output": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "input": [
+          [
+            1.0,
+            2.0,
+            3.0
+          ],
+          0
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          null,
+          2
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G027",
+    "reference_code": "def chunk_list_by_size(items: list, chunk_size: int) -> list[list]:\n    \"\"\"Split a list into consecutive chunks of up to chunk_size elements.\n\n    Args:\n        items: List to split (must not be None).\n        chunk_size: Maximum chunk length (must be positive).\n\n    Returns:\n        List of chunks; the last chunk may be smaller than chunk_size.\n\n    Raises:\n        ValueError: If items is None or chunk_size is not positive.\n    \"\"\"\n    if items is None:\n        raise ValueError(\"items must not be None\")\n    if chunk_size <= 0:\n        raise ValueError(\"chunk_size must be positive\")\n    return [items[start:start + chunk_size] for start in range(0, len(items), chunk_size)]\n",
+    "test_examples": [
+      {
+        "input": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          3
+        ],
+        "output": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7
+          ]
+        ]
+      },
+      {
+        "input": [
+          [],
+          3
+        ],
+        "output": []
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3
+          ],
+          5
+        ],
+        "output": [
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "input": [
+          [
+            1,
+            2,
+            3
+          ],
+          0
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          null,
+          3
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G028",
+    "reference_code": "def compute_nth_fibonacci(n: int) -> int:\n    \"\"\"Return the nth Fibonacci number using the iterative bottom-up approach.\n\n    Args:\n        n: Index in the Fibonacci sequence (must be non-negative).\n\n    Returns:\n        The nth Fibonacci number where F(0) = 0 and F(1) = 1.\n\n    Raises:\n        ValueError: If n is negative.\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    previous = 0\n    current = 1\n    for _ in range(n - 1):\n        previous, current = current, previous + current\n    return current\n",
+    "test_examples": [
+      {
+        "input": [
+          0
+        ],
+        "output": 0
+      },
+      {
+        "input": [
+          1
+        ],
+        "output": 1
+      },
+      {
+        "input": [
+          10
+        ],
+        "output": 55
+      },
+      {
+        "input": [
+          20
+        ],
+        "output": 6765
+      },
+      {
+        "input": [
+          -1
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G029",
+    "reference_code": "def compute_gcd(a: int, b: int) -> int:\n    \"\"\"Compute the greatest common divisor of two non-negative integers.\n\n    Args:\n        a: First non-negative integer.\n        b: Second non-negative integer.\n\n    Returns:\n        Greatest common divisor of a and b.\n\n    Raises:\n        ValueError: If either input is negative or both are zero.\n    \"\"\"\n    if a < 0 or b < 0:\n        raise ValueError(\"a and b must be non-negative\")\n    if a == 0 and b == 0:\n        raise ValueError(\"a and b must not both be zero\")\n    while b:\n        a, b = b, a % b\n    return a\n",
+    "test_examples": [
+      {
+        "input": [
+          12,
+          18
+        ],
+        "output": 6
+      },
+      {
+        "input": [
+          100,
+          75
+        ],
+        "output": 25
+      },
+      {
+        "input": [
+          7,
+          1
+        ],
+        "output": 1
+      },
+      {
+        "input": [
+          0,
+          0
+        ],
+        "raises": "ValueError"
+      },
+      {
+        "input": [
+          -1,
+          5
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  },
+  {
+    "id": "G030",
+    "reference_code": "FAHRENHEIT_OFFSET = 32.0\nF_TO_C_NUM = 5.0\nF_TO_C_DEN = 9.0\nC_TO_F_NUM = 9.0\nC_TO_F_DEN = 5.0\nKELVIN_OFFSET = 273.15\nTEMP_DECIMALS = 4\nCELSIUS_UNIT = \"C\"\nFAHRENHEIT_UNIT = \"F\"\nKELVIN_UNIT = \"K\"\nVALID_TEMP_UNITS = frozenset({CELSIUS_UNIT, FAHRENHEIT_UNIT, KELVIN_UNIT})\n\n\ndef convert_temperature(value: float, from_unit: str, to_unit: str) -> float:\n    \"\"\"Convert a temperature between Celsius, Fahrenheit, and Kelvin.\n\n    Args:\n        value: Temperature value to convert.\n        from_unit: Source unit, one of 'C', 'F', 'K'.\n        to_unit: Target unit, one of 'C', 'F', 'K'.\n\n    Returns:\n        Converted temperature rounded to four decimal places.\n\n    Raises:\n        ValueError: If either unit is not 'C', 'F', or 'K'.\n    \"\"\"\n    if from_unit not in VALID_TEMP_UNITS:\n        raise ValueError(\"from_unit must be one of 'C', 'F', 'K'\")\n    if to_unit not in VALID_TEMP_UNITS:\n        raise ValueError(\"to_unit must be one of 'C', 'F', 'K'\")\n    if from_unit == FAHRENHEIT_UNIT:\n        celsius = (value - FAHRENHEIT_OFFSET) * F_TO_C_NUM / F_TO_C_DEN\n    elif from_unit == KELVIN_UNIT:\n        celsius = value - KELVIN_OFFSET\n    else:\n        celsius = value\n    if to_unit == CELSIUS_UNIT:\n        result = celsius\n    elif to_unit == FAHRENHEIT_UNIT:\n        result = celsius * C_TO_F_NUM / C_TO_F_DEN + FAHRENHEIT_OFFSET\n    else:\n        result = celsius + KELVIN_OFFSET\n    return round(result, TEMP_DECIMALS)\n",
+    "test_examples": [
+      {
+        "input": [
+          100.0,
+          "C",
+          "F"
+        ],
+        "output": 212.0
+      },
+      {
+        "input": [
+          32.0,
+          "F",
+          "C"
+        ],
+        "output": 0.0
+      },
+      {
+        "input": [
+          0.0,
+          "C",
+          "K"
+        ],
+        "output": 273.15
+      },
+      {
+        "input": [
+          100.0,
+          "C",
+          "C"
+        ],
+        "output": 100.0
+      },
+      {
+        "input": [
+          0.0,
+          "X",
+          "C"
+        ],
+        "raises": "ValueError"
+      }
+    ]
+  }
+]

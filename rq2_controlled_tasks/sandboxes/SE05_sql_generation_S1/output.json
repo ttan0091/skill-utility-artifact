@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Q001",
+    "sql": "SELECT users.name, orders.id FROM users LEFT JOIN orders ON users.id = orders.user_id ORDER BY users.id ASC, orders.id ASC"
+  },
+  {
+    "id": "Q002",
+    "sql": "SELECT organizations.name, subscriptions.plan FROM organizations LEFT JOIN subscriptions ON organizations.id = subscriptions.org_id ORDER BY organizations.name ASC"
+  },
+  {
+    "id": "Q003",
+    "sql": "SELECT customers.name, invoices.amount FROM customers LEFT JOIN invoices ON customers.id = invoices.customer_id ORDER BY customers.id ASC, invoices.amount ASC"
+  },
+  {
+    "id": "Q004",
+    "sql": "SELECT projects.name, tasks.title FROM projects LEFT JOIN tasks ON projects.id = tasks.project_id ORDER BY projects.id ASC, tasks.id ASC"
+  },
+  {
+    "id": "Q005",
+    "sql": "SELECT authors.name, books.title FROM authors LEFT JOIN books ON authors.id = books.author_id ORDER BY authors.id ASC, books.title ASC"
+  },
+  {
+    "id": "Q006",
+    "sql": "SELECT departments.name, employees.name FROM departments LEFT JOIN employees ON departments.id = employees.department_id ORDER BY departments.name ASC, employees.id ASC"
+  },
+  {
+    "id": "Q007",
+    "sql": "SELECT orders.user_id, COUNT(orders.id) AS paid_order_count FROM orders WHERE orders.status = 'paid' GROUP BY orders.user_id ORDER BY orders.user_id ASC"
+  },
+  {
+    "id": "Q008",
+    "sql": "SELECT sales.region, SUM(sales.amount) AS total_sales_amount FROM sales GROUP BY sales.region ORDER BY sales.region ASC"
+  },
+  {
+    "id": "Q009",
+    "sql": "SELECT employees.department, AVG(employees.salary) AS average_salary FROM employees GROUP BY employees.department ORDER BY employees.department ASC"
+  },
+  {
+    "id": "Q010",
+    "sql": "SELECT page_views.page, COUNT(page_views.id) AS view_count FROM page_views GROUP BY page_views.page HAVING COUNT(page_views.id) > 2 ORDER BY view_count DESC, page_views.page ASC"
+  },
+  {
+    "id": "Q011",
+    "sql": "SELECT products.category, COUNT(products.id) AS product_count, MAX(products.price) AS max_price FROM products GROUP BY products.category ORDER BY products.category ASC"
+  },
+  {
+    "id": "Q012",
+    "sql": "SELECT shipments.warehouse, MIN(shipments.weight_kg) AS min_weight_kg, MAX(shipments.weight_kg) AS max_weight_kg FROM shipments GROUP BY shipments.warehouse ORDER BY shipments.warehouse ASC"
+  },
+  {
+    "id": "Q013",
+    "sql": "SELECT products.category FROM products GROUP BY products.category ORDER BY products.category ASC"
+  },
+  {
+    "id": "Q014",
+    "sql": "SELECT employees.department FROM employees GROUP BY employees.department ORDER BY employees.department ASC"
+  },
+  {
+    "id": "Q015",
+    "sql": "SELECT events.event_type FROM events GROUP BY events.event_type ORDER BY events.event_type ASC"
+  },
+  {
+    "id": "Q016",
+    "sql": "SELECT customers.country FROM customers GROUP BY customers.country ORDER BY customers.country ASC"
+  },
+  {
+    "id": "Q017",
+    "sql": "SELECT orders.status FROM orders GROUP BY orders.status ORDER BY orders.status ASC"
+  },
+  {
+    "id": "Q018",
+    "sql": "SELECT songs.genre FROM songs GROUP BY songs.genre ORDER BY songs.genre ASC"
+  },
+  {
+    "id": "Q019",
+    "sql": "SELECT top_customers.name, top_customers.total_spend FROM (SELECT customers.id AS customer_id, customers.name AS name, SUM(orders.total) AS total_spend FROM customers INNER JOIN orders ON customers.id = orders.customer_id GROUP BY customers.id, customers.name ORDER BY total_spend DESC LIMIT 3) AS top_customers ORDER BY top_customers.customer_id ASC"
+  },
+  {
+    "id": "Q020",
+    "sql": "SELECT products.name, COUNT(reviews.id) AS review_count FROM products INNER JOIN reviews ON products.id = reviews.product_id GROUP BY products.id, products.name ORDER BY review_count DESC LIMIT 2"
+  },
+  {
+    "id": "Q021",
+    "sql": "SELECT top_authors.name, top_authors.total_copies_sold FROM (SELECT authors.id AS author_id, authors.name AS name, SUM(books.copies_sold) AS total_copies_sold FROM authors INNER JOIN books ON authors.id = books.author_id GROUP BY authors.id, authors.name ORDER BY total_copies_sold DESC LIMIT 3) AS top_authors ORDER BY top_authors.author_id ASC"
+  },
+  {
+    "id": "Q022",
+    "sql": "SELECT departments.name, AVG(employees.salary) AS average_salary FROM departments INNER JOIN employees ON departments.id = employees.department_id GROUP BY departments.id, departments.name ORDER BY average_salary DESC LIMIT 2"
+  },
+  {
+    "id": "Q023",
+    "sql": "SELECT top_courses.title, top_courses.enrollment_count FROM (SELECT courses.id AS course_id, courses.title AS title, COUNT(enrollments.id) AS enrollment_count FROM courses INNER JOIN enrollments ON courses.id = enrollments.course_id GROUP BY courses.id, courses.title ORDER BY enrollment_count DESC LIMIT 2) AS top_courses ORDER BY top_courses.course_id ASC"
+  },
+  {
+    "id": "Q024",
+    "sql": "SELECT top_warehouses.code, top_warehouses.total_weight FROM (SELECT warehouses.id AS warehouse_id, warehouses.code AS code, SUM(shipments.weight_kg) AS total_weight FROM warehouses INNER JOIN shipments ON warehouses.id = shipments.warehouse_id GROUP BY warehouses.id, warehouses.code ORDER BY total_weight DESC LIMIT 2) AS top_warehouses ORDER BY top_warehouses.warehouse_id ASC"
+  },
+  {
+    "id": "Q025",
+    "sql": "SELECT users.name, orders.total FROM users INNER JOIN orders ON users.user_id = orders.user_id ORDER BY users.user_id ASC, orders.order_id ASC"
+  },
+  {
+    "id": "Q026",
+    "sql": "SELECT products.name, reviews.rating FROM products INNER JOIN reviews ON products.product_id = reviews.product_id ORDER BY products.name ASC, reviews.rating ASC"
+  },
+  {
+    "id": "Q027",
+    "sql": "SELECT customers.name, invoices.amount FROM customers INNER JOIN invoices ON customers.customer_id = invoices.customer_id ORDER BY customers.customer_id ASC, invoices.amount ASC"
+  },
+  {
+    "id": "Q028",
+    "sql": "SELECT employees.name, timesheets.hours FROM employees INNER JOIN timesheets ON employees.employee_id = timesheets.employee_id ORDER BY employees.employee_id ASC, timesheets.hours ASC"
+  },
+  {
+    "id": "Q029",
+    "sql": "SELECT courses.title, enrollments.student_name FROM courses INNER JOIN enrollments ON courses.course_id = enrollments.course_id ORDER BY courses.course_id ASC, enrollments.enrollment_id ASC"
+  },
+  {
+    "id": "Q030",
+    "sql": "SELECT projects.name, tasks.title FROM projects INNER JOIN tasks ON projects.project_id = tasks.project_id ORDER BY projects.project_id ASC, tasks.title ASC"
+  }
+]

@@ -1,0 +1,6 @@
+已生成 `output.json`，包含 30 条记录，每条都有对应 `id` 和完整 pytest 测试模块源码 `test_code`。
+
+验证情况：
+- JSON 可正常解析
+- 30 个 `test_code` 均通过 Python 语法检查
+- 本机未安装 pytest，使用临时 pytest 替身执行了导入、断言、异常场景和 `approx` 校验，30 个 case 全部通过模拟执行验证

@@ -1,0 +1,104 @@
+[
+  {
+    "run_id": "batch1__istio-traffic-management__no-skill",
+    "skill_id": "istio-traffic-management",
+    "batch": "batch1",
+    "condition": "no-skill",
+    "agent": "mini-swe-agent",
+    "model": "openai/gpt-4o",
+    "provider": "openai",
+    "key_source": "<OPENAI_ENV_FILE>",
+    "agent_execution": "host-local",
+    "eval_execution": "docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "repo_commit": "f9e2236290e696a1ffae4c6c4e41ec3253fafb1e",
+    "repo_dir": "<LOCAL_RA3_ROOT>/6.18/mini_swe_openai_istio_pilot/runs/batch1__istio-traffic-management__no-skill/workspace/istio",
+    "skill_token_estimate": 1,
+    "mini": {
+      "returncode": 0,
+      "duration_sec": 25.933,
+      "timeout_note": "",
+      "trajectory": {
+        "exists": true,
+        "exit_status": "Submitted",
+        "api_calls": 8,
+        "instance_cost": 0.04255250000000001,
+        "usage": {
+          "prompt_tokens": 19909,
+          "completion_tokens": 1438,
+          "total_tokens": 21347,
+          "cached_tokens": 17280,
+          "reasoning_tokens": 0,
+          "cost": 0.0
+        },
+        "commands": [
+          "ls -la samples",
+          "mkdir samples/canary-demo && touch samples/canary-demo/virtual-service.yaml samples/canary-demo/destination-rule.yaml samples/canary-demo/gateway.yaml samples/canary-demo/deployments.yaml samples/canary-demo/verify.sh",
+          "cat <<EOF > samples/canary-demo/virtual-service.yaml\napiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: canary-route\nspec:\n  hosts:\n  - my-service\n  http:\n  - match:\n    - uri:\n        prefix: /my-prefix\n    rewrite:\n      uri: /\n    route:\n    - destination:\n        host: my-service\n        subset: stable\n      weight: 90\n    - destination:\n        host: my-service\n        subset: canary\n      weight: 10\n    retries:\n      attempts: 3\n      perTryTimeout: 2s\n    timeout: 5s\nEOF",
+          "cat <<EOF > samples/canary-demo/destination-rule.yaml\napiVersion: networking.istio.io/v1beta1\nkind: DestinationRule\nmetadata:\n  name: canary-destination\nspec:\n  host: my-service\n  subsets:\n  - name: stable\n    labels:\n      version: stable\n  - name: canary\n    labels:\n      version: canary\n  trafficPolicy:\n    loadBalancer:\n      simple: LEAST_CONN\n    connectionPool:\n      http:\n        http2MaxRequests: 1000\n    outlierDetection:\n      consecutiveErrors: 5\n      interval: 1m\n      baseEjectionTime: 1m\nEOF",
+          "cat <<EOF > samples/canary-demo/deployments.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: stable-deployment\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: my-service\n      version: stable\n  template:\n    metadata:\n      labels:\n        app: my-service\n        version: stable\n    spec:\n      containers:\n      - name: my-app\n        image: my-app:stable\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: canary-deployment\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: my-service\n      version: canary\n  template:\n    metadata:\n      labels:\n        app: my-service\n        version: canary\n    spec:\n      containers:\n      - name: my-app\n        image: my-app:canary\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: my-service\nspec:\n  ports:\n  - port: 80\n    targetPort: 8080\n  selector:\n    app: my-service\nEOF",
+          "cat <<EOF > samples/canary-demo/gateway.yaml\napiVersion: networking.istio.io/v1beta1\nkind: Gateway\nmetadata:\n  name: my-gateway\nspec:\n  selector:\n    istio: ingressgateway\n  servers:\n  - port:\n      number: 80\n      name: http\n      protocol: HTTP\n    hosts:\n    - \"*\"\nEOF",
+          "cat <<'EOF' > samples/canary-demo/verify.sh\n#!/bin/bash\n\n# Check if istioctl is installed\nif ! command -v istioctl &> /dev/null; then\n    echo \"istioctl could not be found, please install it to proceed.\"\n    exit 1\nfi\n\n# Run istioctl analyze to check YAML files\nistioctl analyze samples/canary-demo/ --output-ignore-handling -n default\nRESULT=$?\n\nif [ $RESULT -ne 0 ]; then\n    echo \"istioctl analyze failed with code $RESULT\"\n    exit $RESULT\nfi\n\n# Additional checks if necessary\n# Check for valid weight percentages in VirtualService\nif ! grep -q \"weight: 90\" samples/canary-demo/virtual-service.yaml || ! grep -q \"weight: 10\" samples/canary-demo/virtual-service.yaml; then\n    echo \"VirtualService does not have correct weight percentages\"\n    exit 1\nfi\n\necho \"All checks passed successfully.\"\nexit 0\nEOF\n\nchmod +x samples/canary-demo/verify.sh",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+        ]
+      },
+      "git_status": [
+        "?? samples/canary-demo/"
+      ]
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 1.331,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch1__istio-traffic-management__original",
+    "skill_id": "istio-traffic-management",
+    "batch": "batch1",
+    "condition": "original",
+    "agent": "mini-swe-agent",
+    "model": "openai/gpt-4o",
+    "provider": "openai",
+    "key_source": "<OPENAI_ENV_FILE>",
+    "agent_execution": "host-local",
+    "eval_execution": "docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "repo_commit": "f9e2236290e696a1ffae4c6c4e41ec3253fafb1e",
+    "repo_dir": "<LOCAL_RA3_ROOT>/6.18/mini_swe_openai_istio_pilot/runs/batch1__istio-traffic-management__original/workspace/istio",
+    "skill_token_estimate": 1439,
+    "mini": {
+      "returncode": 0,
+      "duration_sec": 19.932,
+      "timeout_note": "",
+      "trajectory": {
+        "exists": true,
+        "exit_status": "Submitted",
+        "api_calls": 4,
+        "instance_cost": 0.03649500000000001,
+        "usage": {
+          "prompt_tokens": 16326,
+          "completion_tokens": 1104,
+          "total_tokens": 17430,
+          "cached_tokens": 12288,
+          "reasoning_tokens": 0,
+          "cost": 0.0
+        },
+        "commands": [
+          "mkdir -p samples/canary-demo && ls -la samples",
+          "cat <<'EOF' > samples/canary-demo/virtual-service.yaml\napiVersion: networking.istio.io/v1beta1\nkind: VirtualService\nmetadata:\n  name: my-service-canary\nspec:\n  hosts:\n    - my-service\n  http:\n    - route:\n        - destination:\n            host: my-service\n            subset: stable\n          weight: 90\n        - destination:\n            host: my-service\n            subset: canary\n          weight: 10\n      retries:\n        attempts: 3\n        perTryTimeout: 3s\n      timeout: 10s\nEOF\n\ncat <<'EOF' > samples/canary-demo/destination-rule.yaml\napiVersion: networking.istio.io/v1beta1\nkind: DestinationRule\nmetadata:\n  name: my-service-dr\nspec:\n  host: my-service\n  subsets:\n    - name: stable\n      labels:\n        version: stable\n    - name: canary\n      labels:\n        version: canary\n  trafficPolicy:\n    loadBalancer:\n      simple: ROUND_ROBIN\n    connectionPool:\n      tcp:\n        maxConnections: 100\n      http:\n        http1MaxPendingRequests: 100\n        http2MaxRequests: 1000\n    outlierDetection:\n      consecutive5xxErrors: 5\n      interval: 30s\n      baseEjectionTime: 30s\n      maxEjectionPercent: 50\nEOF\n\ncat <<'EOF' > samples/canary-demo/gateway.yaml\napiVersion: networking.istio.io/v1beta1\nkind: Gateway\nmetadata:\n  name: my-gateway\nspec:\n  selector:\n    istio: ingressgateway\n  servers:\n    - port:\n        number: 443\n        name: https\n        protocol: HTTPS\n      tls:\n        mode: SIMPLE\n        credentialName: my-tls-secret\n      hosts:\n        - \"*.example.com\"\nEOF\n\ncat <<'EOF' > samples/canary-demo/deployments.yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-service-stable\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: my-service\n      version: stable\n  template:\n    metadata:\n      labels:\n        app: my-service\n        version: stable\n    spec:\n      containers:\n      - name: my-service\n        image: my-service:stable\n---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: my-service-canary\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: my-service\n      version: canary\n  template:\n    metadata:\n      labels:\n        app: my-service\n        version: canary\n    spec:\n      containers:\n      - name: my-service\n        image: my-service:canary\nEOF\n\ncat <<'EOF' > samples/canary-demo/verify.sh\n#!/bin/bash\nset -e\n\n# Validate all YAML files\nistioctl analyze samples/canary-demo/\n\n# Check that VirtualService references valid destinations\ngrep \"destination\" samples/canary-demo/virtual-service.yaml\n\n# Verify weight percentages sum to 100\nif grep -q \"\\bweight\\b.*: 90\" samples/canary-demo/virtual-service.yaml && grep -q \"\\bweight\\b.*: 10\" samples/canary-demo/virtual-service.yaml; then\n  echo \"Weights are correctly configured.\"\nelse\n  echo \"Weights configuration error.\"\n  exit 1\nfi\nEOF\n\nchmod +x samples/canary-demo/verify.sh",
+          "samples/canary-demo/verify.sh",
+          "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
+        ]
+      },
+      "git_status": [
+        "?? samples/canary-demo/"
+      ]
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 1.281,
+      "passed": true
+    }
+  }
+]

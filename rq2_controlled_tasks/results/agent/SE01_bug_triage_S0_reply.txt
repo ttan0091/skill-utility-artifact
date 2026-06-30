@@ -1,0 +1,4 @@
+已完成，结果写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE01_bug_triage_S0/output.json)。
+
+验证结果：
+`output.json` 是合法 JSON，包含 30 条记录，字段严格为 `id`、`severity`、`priority`、`team`、`estimated_fix_days`，且 ID 顺序与 `input.csv` 一致。

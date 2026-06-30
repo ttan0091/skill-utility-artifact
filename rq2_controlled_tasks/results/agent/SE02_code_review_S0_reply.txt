@@ -1,0 +1,3 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE02_code_review_S0/output.json)，覆盖 `input.csv` 中的 R001 到 R021。
+
+验证：`python3 -m json.tool output.json` 通过。`python` 命令本机不可用，所以使用了 `python3`。

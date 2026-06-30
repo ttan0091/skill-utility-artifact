@@ -1,0 +1,171 @@
+{
+  "core_points": [
+    [
+      "scope",
+      "Use for routing, canary/blue-green rollout, load balancing, circuit breakers, retries, timeouts, mirroring, fault injection, gateways, ServiceEntry, and progressive delivery."
+    ],
+    [
+      "resources",
+      "VirtualService routes, DestinationRule defines subsets and post-routing policy, Gateway handles edge traffic, ServiceEntry adds external services."
+    ],
+    [
+      "flow",
+      "Client -> Gateway -> VirtualService -> DestinationRule -> Service -> pods."
+    ],
+    [
+      "virtualservice",
+      "Use networking.istio.io/v1beta1, hosts, ordered match rules, route destinations, subsets, ports, weights, timeout, retries."
+    ],
+    [
+      "weights",
+      "Weights in the same route destination array must sum to 100."
+    ],
+    [
+      "headers_uri",
+      "Header exact matches and URI prefix/exact/regex matches should be placed before defaults."
+    ],
+    [
+      "destinationrule",
+      "Host must match service destination; define all referenced subsets with labels."
+    ],
+    [
+      "traffic_policy",
+      "Include loadBalancer, connectionPool tcp/http, and outlierDetection fields for resilience."
+    ],
+    [
+      "load_balancer",
+      "Use requested LB mode such as ROUND_ROBIN, LEAST_CONN, LEAST_REQUEST, RANDOM, or PASSTHROUGH."
+    ],
+    [
+      "fault",
+      "Fault injection supports delay and abort with percentage values and duration/status fields."
+    ],
+    [
+      "mirror",
+      "Traffic mirroring keeps primary route and adds mirror plus mirrorPercentage."
+    ],
+    [
+      "gateway",
+      "Gateway uses istio ingressgateway selector, HTTP/HTTPS ports, TLS mode, credentialName, and hosts."
+    ],
+    [
+      "validation",
+      "Validate YAML parse, apiVersion/kind, subset references, weight sums, percentages, timeout formats, TLS credentials, and resource names."
+    ],
+    [
+      "debugging",
+      "Use istioctl analyze and proxy-config routes/endpoints/log when available."
+    ],
+    [
+      "practices",
+      "Start simple, set timeouts, limit retries, enable circuit breakers, monitor, avoid over-retry and unsafe mirroring."
+    ]
+  ],
+  "coverage": {
+    "scope": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "resources": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "flow": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "virtualservice": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "weights": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "headers_uri": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "destinationrule": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "traffic_policy": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "load_balancer": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "fault": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "mirror": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "gateway": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "validation": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "debugging": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    },
+    "practices": {
+      "original": "yes",
+      "reference-card": "yes",
+      "task-workflow": "yes",
+      "schema-first": "yes",
+      "debug-playbook": "yes"
+    }
+  }
+}

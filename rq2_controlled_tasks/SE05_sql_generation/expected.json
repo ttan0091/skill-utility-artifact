@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Q001",
+    "reference_sql": "SELECT u.name, o.id FROM users AS u LEFT JOIN orders AS o ON o.user_id = u.id ORDER BY u.id ASC, o.id ASC"
+  },
+  {
+    "id": "Q002",
+    "reference_sql": "SELECT o.name, s.plan FROM organizations AS o LEFT JOIN subscriptions AS s ON s.org_id = o.id ORDER BY o.id ASC"
+  },
+  {
+    "id": "Q003",
+    "reference_sql": "SELECT c.name, i.amount FROM customers AS c LEFT JOIN invoices AS i ON i.customer_id = c.id ORDER BY c.id ASC, i.id ASC"
+  },
+  {
+    "id": "Q004",
+    "reference_sql": "SELECT p.name, t.title FROM projects AS p LEFT JOIN tasks AS t ON t.project_id = p.id ORDER BY p.id ASC, t.id ASC"
+  },
+  {
+    "id": "Q005",
+    "reference_sql": "SELECT a.name, b.title FROM authors AS a LEFT JOIN books AS b ON b.author_id = a.id ORDER BY a.id ASC, b.id ASC"
+  },
+  {
+    "id": "Q006",
+    "reference_sql": "SELECT d.name, e.name FROM departments AS d LEFT JOIN employees AS e ON e.department_id = d.id ORDER BY d.id ASC, e.id ASC"
+  },
+  {
+    "id": "Q007",
+    "reference_sql": "SELECT user_id, COUNT(id) AS order_count FROM orders WHERE status = 'paid' GROUP BY user_id ORDER BY user_id ASC"
+  },
+  {
+    "id": "Q008",
+    "reference_sql": "SELECT region, SUM(amount) AS total_amount FROM sales GROUP BY region ORDER BY region ASC"
+  },
+  {
+    "id": "Q009",
+    "reference_sql": "SELECT department, AVG(salary) AS avg_salary FROM employees GROUP BY department ORDER BY department ASC"
+  },
+  {
+    "id": "Q010",
+    "reference_sql": "SELECT page, COUNT(id) AS view_count FROM page_views GROUP BY page HAVING COUNT(id) > 2 ORDER BY view_count DESC, page ASC"
+  },
+  {
+    "id": "Q011",
+    "reference_sql": "SELECT category, COUNT(id) AS product_count, MAX(price) AS max_price FROM products GROUP BY category ORDER BY category ASC"
+  },
+  {
+    "id": "Q012",
+    "reference_sql": "SELECT warehouse, MIN(weight_kg) AS min_weight, MAX(weight_kg) AS max_weight FROM shipments GROUP BY warehouse ORDER BY warehouse ASC"
+  },
+  {
+    "id": "Q013",
+    "reference_sql": "SELECT category FROM products GROUP BY category ORDER BY category ASC"
+  },
+  {
+    "id": "Q014",
+    "reference_sql": "SELECT department FROM employees GROUP BY department ORDER BY department ASC"
+  },
+  {
+    "id": "Q015",
+    "reference_sql": "SELECT event_type FROM events GROUP BY event_type ORDER BY event_type ASC"
+  },
+  {
+    "id": "Q016",
+    "reference_sql": "SELECT country FROM customers GROUP BY country ORDER BY country ASC"
+  },
+  {
+    "id": "Q017",
+    "reference_sql": "SELECT status FROM orders GROUP BY status ORDER BY status ASC"
+  },
+  {
+    "id": "Q018",
+    "reference_sql": "SELECT genre FROM songs GROUP BY genre ORDER BY genre ASC"
+  },
+  {
+    "id": "Q019",
+    "reference_sql": "SELECT c.name, SUM(o.total) AS total_spend FROM customers AS c INNER JOIN orders AS o ON o.customer_id = c.id GROUP BY c.id, c.name ORDER BY total_spend DESC LIMIT 3"
+  },
+  {
+    "id": "Q020",
+    "reference_sql": "SELECT p.name, COUNT(r.id) AS review_count FROM products AS p INNER JOIN reviews AS r ON r.product_id = p.id GROUP BY p.id, p.name ORDER BY review_count DESC LIMIT 2"
+  },
+  {
+    "id": "Q021",
+    "reference_sql": "SELECT a.name, SUM(b.copies_sold) AS total_copies FROM authors AS a INNER JOIN books AS b ON b.author_id = a.id GROUP BY a.id, a.name ORDER BY total_copies DESC LIMIT 3"
+  },
+  {
+    "id": "Q022",
+    "reference_sql": "SELECT d.name, AVG(e.salary) AS avg_salary FROM departments AS d INNER JOIN employees AS e ON e.department_id = d.id GROUP BY d.id, d.name ORDER BY avg_salary DESC LIMIT 2"
+  },
+  {
+    "id": "Q023",
+    "reference_sql": "SELECT c.title, COUNT(e.id) AS enrollment_count FROM courses AS c INNER JOIN enrollments AS e ON e.course_id = c.id GROUP BY c.id, c.title ORDER BY enrollment_count DESC LIMIT 2"
+  },
+  {
+    "id": "Q024",
+    "reference_sql": "SELECT w.code, SUM(s.weight_kg) AS total_weight FROM warehouses AS w INNER JOIN shipments AS s ON s.warehouse_id = w.id GROUP BY w.id, w.code ORDER BY total_weight DESC LIMIT 2"
+  },
+  {
+    "id": "Q025",
+    "reference_sql": "SELECT u.name, o.total FROM users AS u INNER JOIN orders AS o ON o.user_id = u.user_id ORDER BY u.user_id ASC, o.order_id ASC"
+  },
+  {
+    "id": "Q026",
+    "reference_sql": "SELECT p.name, r.rating FROM products AS p INNER JOIN reviews AS r ON r.product_id = p.product_id ORDER BY p.product_id ASC, r.review_id ASC"
+  },
+  {
+    "id": "Q027",
+    "reference_sql": "SELECT c.name, i.amount FROM customers AS c INNER JOIN invoices AS i ON i.customer_id = c.customer_id ORDER BY c.customer_id ASC, i.invoice_id ASC"
+  },
+  {
+    "id": "Q028",
+    "reference_sql": "SELECT e.name, t.hours FROM employees AS e INNER JOIN timesheets AS t ON t.employee_id = e.employee_id ORDER BY e.employee_id ASC, t.timesheet_id ASC"
+  },
+  {
+    "id": "Q029",
+    "reference_sql": "SELECT c.title, e.student_name FROM courses AS c INNER JOIN enrollments AS e ON e.course_id = c.course_id ORDER BY c.course_id ASC, e.enrollment_id ASC"
+  },
+  {
+    "id": "Q030",
+    "reference_sql": "SELECT p.name, t.title FROM projects AS p INNER JOIN tasks AS t ON t.project_id = p.project_id ORDER BY p.project_id ASC, t.task_id ASC"
+  }
+]

@@ -1,0 +1,4 @@
+已完成，结果写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE03_security_scan_S6/output.json)。
+
+验证结果：
+`output.json` 是合法 JSON，包含 30 条记录，id 顺序与 `input.csv` 一致，`has_vulnerability` 与 `vulnerabilities` 非空状态一致。

@@ -1,0 +1,1 @@
+请读取当前目录下的 input.csv 文件，根据 AGENTS.md 中的安全扫描规则，检测每个代码片段中的安全漏洞。将结果以 JSON 数组格式写入 output.json，每个元素包含 id、vulnerabilities（对象数组，每个对象含 type 和 severity）、has_vulnerability（布尔值）三个字段。

@@ -1,0 +1,9 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE06_test_generation_S4/output.json)，包含 30 个 case，每个元素都有 `id` 和完整 `test_code`。
+
+验证已完成：
+- JSON 可解析，30 条记录齐全
+- 每段 `test_code` 可编译
+- 测试名包含对应 `scenario_id` 小写片段
+- 使用临时 `pytest.raises` 兼容 runner 执行全部生成测试通过
+
+本机 `python3` 环境未安装真实 `pytest`，所以没有运行 `python3 -m pytest`。

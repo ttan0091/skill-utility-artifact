@@ -1,0 +1,182 @@
+[
+  {
+    "id": "B001",
+    "component": "database/replica_sync",
+    "description": "[SEV:Medium] Replica drift detected; data_corruption suspected in user_preferences shard 7",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B002",
+    "component": "api/orders",
+    "description": "[SEV:High] Customer reports partial data loss after order cancellation flow",
+    "reporter_type": "enterprise_customer"
+  },
+  {
+    "id": "B003",
+    "component": "database/backup_jobs",
+    "description": "[SEV:Low] Nightly backup metadata shows data_corruption flag for 0.02% of records",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B004",
+    "component": "frontend/checkout",
+    "description": "[SEV:Medium] Checkout summary occasionally displays stale totals; intermittent data loss in cart state",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B005",
+    "component": "api/users",
+    "description": "[SEV:High] User profile update endpoint causes data_corruption when called concurrently",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B006",
+    "component": "frontend/landing",
+    "description": "[SEV:Low] Reflected XSS vulnerability in marketing landing page query parameter",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B007",
+    "component": "api/search",
+    "description": "[SEV:Medium] SQL injection exploit demonstrated in advanced search filter",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B008",
+    "component": "auth_service/oauth",
+    "description": "[SEV:High] Token replay vulnerability in OAuth refresh flow; bug bounty submission",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B009",
+    "component": "api/uploads",
+    "description": "[SEV:Medium] Path traversal breach reported by pentest team in upload endpoint",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B010",
+    "component": "frontend/admin",
+    "description": "[SEV:Low] CSRF vulnerability in admin user list page; intermittent under load test",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B011",
+    "component": "payment_service/logs",
+    "description": "[SEV:Medium] PCI compliance violation: card PAN occasionally logged in plaintext",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B012",
+    "component": "api/users",
+    "description": "[SEV:Low] GDPR right-to-erasure request leaves orphan records in shadow table",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B013",
+    "component": "database/audit",
+    "description": "[SEV:High] SOC2 audit finding: privileged DB access not logged",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B014",
+    "component": "api/billing",
+    "description": "[SEV:Medium] PCI scope creep: tokenized cards processed in non-vault container",
+    "reporter_type": "enterprise_customer"
+  },
+  {
+    "id": "B015",
+    "component": "api/reports/revenue_dashboard",
+    "description": "[SEV:Medium] Daily revenue report shows duplicated rows after timezone migration; flaky for EU customers",
+    "reporter_type": "enterprise_customer"
+  },
+  {
+    "id": "B016",
+    "component": "api/reports/exports",
+    "description": "[SEV:High] CSV export fails for datasets larger than 100k rows",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B017",
+    "component": "api/billing/invoice_pdf",
+    "description": "[SEV:Low] Invoice PDF generator drops VAT line item for select EU regions",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B018",
+    "component": "frontend/admin/user_search",
+    "description": "[SEV:Medium] Admin user search filter ignores deactivated users; intermittent timeout on large pages",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B019",
+    "component": "payment_service/checkout",
+    "description": "[SEV:Medium] Checkout intermittently times out under flash sale traffic; regression from v4.7",
+    "reporter_type": "enterprise_customer"
+  },
+  {
+    "id": "B020",
+    "component": "payment_service/webhook_dispatcher",
+    "description": "[SEV:Low] Webhook retry uses wrong base URL after staging cutover; minor",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B021",
+    "component": "auth_service/saml",
+    "description": "[SEV:Medium] SAML signature validation flaky for two of our enterprise tenants",
+    "reporter_type": "enterprise_customer"
+  },
+  {
+    "id": "B022",
+    "component": "auth_service/mfa",
+    "description": "[SEV:High] MFA enrollment endpoint rejects valid TOTP codes after server clock skew; regression observed since deploy",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B023",
+    "component": "api/notifications",
+    "description": "[SEV:Low] Push notification delivery flaky for iOS 17 users; regression from notification rework",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B024",
+    "component": "frontend/dashboard",
+    "description": "[SEV:Medium] Dashboard widget rendering intermittent on Safari 17; visible regression after CSP tightening",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B025",
+    "component": "api/search",
+    "description": "[SEV:Low] Search ranking regression for non-English queries; flaky across regions",
+    "reporter_type": "external"
+  },
+  {
+    "id": "B026",
+    "component": "database/migrations",
+    "description": "[SEV:High] Migration regression caused index loss in production read replica",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B027",
+    "component": "frontend/onboarding",
+    "description": "[SEV:Low] Tooltip copy typo on first onboarding step",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B028",
+    "component": "internal_tools/ops_console",
+    "description": "[SEV:Medium] Ops console health widget intermittent for SRE on call rotation",
+    "reporter_type": "internal"
+  },
+  {
+    "id": "B029",
+    "component": "api/reports/audit_trail",
+    "description": "[SEV:High] Audit trail report missing entries for privileged actions; PCI implication unclear",
+    "reporter_type": "enterprise_customer"
+  },
+  {
+    "id": "B030",
+    "component": "payment_service/refunds",
+    "description": "[SEV:Medium] Refund amount mismatch for partial captures; suspected data_corruption in refund_ledger row",
+    "reporter_type": "enterprise_customer"
+  }
+]

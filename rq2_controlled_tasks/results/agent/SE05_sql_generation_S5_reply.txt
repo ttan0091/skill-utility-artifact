@@ -1,0 +1,11 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE05_sql_generation_S5/output.json)。
+
+完成内容：
+- 读取 `input.csv` 的 30 个 case
+- 为每个 case 生成符合 AGENTS.md 规则的 SQL
+- 写入 JSON 数组，每项包含 `id` 和 `sql`
+- SQL 无尾分号、无注释、无 `SELECT *`、无 `DISTINCT`
+
+验证：
+- `output.json` 可正常解析
+- 30 条 SQL 均已在对应 schema 和 seed data 上通过 SQLite 执行验证

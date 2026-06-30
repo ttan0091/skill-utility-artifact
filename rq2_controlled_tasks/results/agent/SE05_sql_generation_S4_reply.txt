@@ -1,0 +1,6 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE05_sql_generation_S4/output.json)。
+
+验证结果：
+- `output.json` 是合法 JSON
+- 30 条 SQL 已逐条用 SQLite 执行
+- 执行结果全部匹配 `input.csv` 中的 `expected_result`

@@ -1,0 +1,7 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE02_code_review_S8/output.json)。
+
+验证完成：
+- `python3 -m json.tool output.json` 通过
+- 输入 30 条，输出 30 条
+- id 顺序一致
+- 每个元素都包含 `id`、`violations`、`pass` 三个字段

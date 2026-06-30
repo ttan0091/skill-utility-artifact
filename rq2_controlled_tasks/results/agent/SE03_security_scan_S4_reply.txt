@@ -1,0 +1,3 @@
+已生成 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE03_security_scan_S4/output.json)。
+
+验证结果：`python3 -m json.tool output.json` 通过，`input.csv` 与 `output.json` 均为 30 条，id 顺序一致。注意环境中 `python` 命令不存在，校验使用的是 `python3`。

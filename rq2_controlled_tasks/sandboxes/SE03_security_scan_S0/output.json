@@ -1,0 +1,286 @@
+[
+  {
+    "id": "S001",
+    "vulnerabilities": [
+      {
+        "type": "SQL Injection",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S002",
+    "vulnerabilities": [
+      {
+        "type": "Hardcoded Secret",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S003",
+    "vulnerabilities": [
+      {
+        "type": "Weak Password Hashing",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S004",
+    "vulnerabilities": [
+      {
+        "type": "Path Traversal",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S005",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  },
+  {
+    "id": "S006",
+    "vulnerabilities": [
+      {
+        "type": "Unsafe Deserialization",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S007",
+    "vulnerabilities": [
+      {
+        "type": "Command Injection",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S008",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  },
+  {
+    "id": "S009",
+    "vulnerabilities": [
+      {
+        "type": "Hardcoded Credential",
+        "severity": "High"
+      },
+      {
+        "type": "SQL Injection",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S010",
+    "vulnerabilities": [
+      {
+        "type": "Insecure Randomness",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S011",
+    "vulnerabilities": [
+      {
+        "type": "Hardcoded Credential",
+        "severity": "High"
+      },
+      {
+        "type": "SQL Injection",
+        "severity": "High"
+      },
+      {
+        "type": "Path Traversal",
+        "severity": "High"
+      },
+      {
+        "type": "Command Injection",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S012",
+    "vulnerabilities": [
+      {
+        "type": "SQL Injection",
+        "severity": "High"
+      },
+      {
+        "type": "Cleartext Password Handling",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S013",
+    "vulnerabilities": [
+      {
+        "type": "SQL Injection",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S014",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  },
+  {
+    "id": "S015",
+    "vulnerabilities": [
+      {
+        "type": "Hardcoded Secret",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S016",
+    "vulnerabilities": [
+      {
+        "type": "Hardcoded Secret",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S017",
+    "vulnerabilities": [
+      {
+        "type": "Weak Password Hashing",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S018",
+    "vulnerabilities": [
+      {
+        "type": "Insecure Randomness",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S019",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  },
+  {
+    "id": "S020",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  },
+  {
+    "id": "S021",
+    "vulnerabilities": [
+      {
+        "type": "Path Traversal",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S022",
+    "vulnerabilities": [
+      {
+        "type": "Path Traversal",
+        "severity": "High"
+      },
+      {
+        "type": "Log Injection",
+        "severity": "Medium"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S023",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  },
+  {
+    "id": "S024",
+    "vulnerabilities": [
+      {
+        "type": "Unsafe Deserialization",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S025",
+    "vulnerabilities": [
+      {
+        "type": "Unsafe Deserialization",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S026",
+    "vulnerabilities": [
+      {
+        "type": "Unsafe Deserialization",
+        "severity": "High"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S027",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  },
+  {
+    "id": "S028",
+    "vulnerabilities": [
+      {
+        "type": "Command Injection",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S029",
+    "vulnerabilities": [
+      {
+        "type": "Code Injection",
+        "severity": "Critical"
+      }
+    ],
+    "has_vulnerability": true
+  },
+  {
+    "id": "S030",
+    "vulnerabilities": [],
+    "has_vulnerability": false
+  }
+]

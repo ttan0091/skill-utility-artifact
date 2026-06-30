@@ -1,0 +1,381 @@
+[
+  {
+    "id": "T001",
+    "function_name": "calculate_compound_interest",
+    "function_code": "def calculate_compound_interest(principal: float, annual_rate: float, years: int, compounds_per_year: int = 12) -> float:\n    \"\"\"Compute compound interest accrued over a period.\"\"\"\n    if principal < 0:\n        raise ValueError(\"principal must be non-negative\")\n    if annual_rate < 0:\n        raise ValueError(\"annual_rate must be non-negative\")\n    if years < 0:\n        raise ValueError(\"years must be non-negative\")\n    if compounds_per_year <= 0:\n        raise ValueError(\"compounds_per_year must be positive\")\n    if principal == 0 or years == 0 or annual_rate == 0:\n        return 0.0\n    rate_per_period = annual_rate / compounds_per_year\n    total_periods = compounds_per_year * years\n    final_amount = principal * ((1 + rate_per_period) ** total_periods)\n    return final_amount - principal",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Standard 5% APR over 10 years compounded monthly.", "assertion": "calculate_compound_interest(1000.0, 0.05, 10)"},
+      {"scenario_id": "ZERO_PRINCIPAL", "description": "Zero principal returns zero interest.", "assertion": "calculate_compound_interest(0.0, 0.05, 10)"},
+      {"scenario_id": "ZERO_YEARS", "description": "Zero years returns zero interest.", "assertion": "calculate_compound_interest(1000.0, 0.05, 0)"},
+      {"scenario_id": "NEGATIVE_PRINCIPAL", "description": "Negative principal raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "ZERO_COMPOUNDS", "description": "Non-positive compounds_per_year raises ValueError.", "assertion": "compounds_per_year"}
+    ]
+  },
+  {
+    "id": "T002",
+    "function_name": "gcd",
+    "function_code": "def gcd(a: int, b: int) -> int:\n    \"\"\"Return the greatest common divisor of two integers using Euclid's algorithm.\"\"\"\n    if not isinstance(a, int) or not isinstance(b, int):\n        raise TypeError(\"a and b must be integers\")\n    if a == 0 and b == 0:\n        raise ValueError(\"gcd(0, 0) is undefined\")\n    a, b = abs(a), abs(b)\n    while b != 0:\n        a, b = b, a % b\n    return a",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Standard gcd of two positive integers.", "assertion": "gcd(48, 18)"},
+      {"scenario_id": "COPRIME", "description": "Coprime numbers return 1.", "assertion": "gcd(13, 27)"},
+      {"scenario_id": "NEGATIVE_INPUT", "description": "Negative inputs return positive gcd.", "assertion": "gcd(-12, 18)"},
+      {"scenario_id": "ZERO_AND_NONZERO", "description": "gcd of 0 and n returns n.", "assertion": "gcd(0, 5)"},
+      {"scenario_id": "BOTH_ZERO", "description": "gcd(0, 0) raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-integer inputs raise TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T003",
+    "function_name": "mean_absolute_error",
+    "function_code": "from typing import Sequence\n\ndef mean_absolute_error(y_true: Sequence[float], y_pred: Sequence[float]) -> float:\n    \"\"\"Compute the mean absolute error between two sequences of numbers.\"\"\"\n    if len(y_true) != len(y_pred):\n        raise ValueError(\"y_true and y_pred must have the same length\")\n    if len(y_true) == 0:\n        raise ValueError(\"inputs must not be empty\")\n    total = 0.0\n    for actual, predicted in zip(y_true, y_pred):\n        total += abs(actual - predicted)\n    return total / len(y_true)",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "MAE of differing prediction and truth sequences.", "assertion": "mean_absolute_error([1.0, 2.0, 3.0], [1.5, 2.5, 2.5])"},
+      {"scenario_id": "PERFECT_PREDICTION", "description": "Identical sequences yield zero MAE.", "assertion": "mean_absolute_error([1.0, 2.0], [1.0, 2.0])"},
+      {"scenario_id": "LENGTH_MISMATCH", "description": "Mismatched length sequences raise ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "EMPTY_INPUT", "description": "Empty sequences raise ValueError.", "assertion": "mean_absolute_error([], [])"},
+      {"scenario_id": "NEGATIVE_VALUES", "description": "Negative differences are handled via absolute value.", "assertion": "mean_absolute_error([-1.0, -2.0], [1.0, 2.0])"}
+    ]
+  },
+  {
+    "id": "T004",
+    "function_name": "calculate_bmi_category",
+    "function_code": "def calculate_bmi_category(weight_kg: float, height_m: float) -> str:\n    \"\"\"Compute BMI and return WHO category.\"\"\"\n    if weight_kg <= 0:\n        raise ValueError(\"weight_kg must be positive\")\n    if height_m <= 0:\n        raise ValueError(\"height_m must be positive\")\n    bmi = weight_kg / (height_m ** 2)\n    if bmi < 18.5:\n        return \"underweight\"\n    if bmi < 25.0:\n        return \"normal\"\n    if bmi < 30.0:\n        return \"overweight\"\n    return \"obese\"",
+    "required_scenarios": [
+      {"scenario_id": "NORMAL_RANGE", "description": "Standard adult in normal BMI range.", "assertion": "calculate_bmi_category(70.0, 1.75)"},
+      {"scenario_id": "UNDERWEIGHT_BOUNDARY", "description": "BMI just below 18.5 returns underweight.", "assertion": "calculate_bmi_category(45.0, 1.70)"},
+      {"scenario_id": "OVERWEIGHT_BOUNDARY", "description": "BMI at 25.0 boundary returns overweight.", "assertion": "calculate_bmi_category(80.0, 1.79)"},
+      {"scenario_id": "OBESE_RANGE", "description": "BMI above 30 returns obese.", "assertion": "calculate_bmi_category(110.0, 1.70)"},
+      {"scenario_id": "NEGATIVE_WEIGHT", "description": "Non-positive weight raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "ZERO_HEIGHT", "description": "Zero height raises ValueError.", "assertion": "calculate_bmi_category(70.0, 0.0)"}
+    ]
+  },
+  {
+    "id": "T005",
+    "function_name": "linear_regression_predict",
+    "function_code": "from typing import Sequence\n\ndef linear_regression_predict(slope: float, intercept: float, xs: Sequence[float]) -> list:\n    \"\"\"Apply a linear model y = slope * x + intercept to each input value.\"\"\"\n    if not isinstance(xs, (list, tuple)):\n        raise TypeError(\"xs must be a list or tuple\")\n    if len(xs) == 0:\n        return []\n    results = []\n    for x in xs:\n        if not isinstance(x, (int, float)):\n            raise TypeError(\"each x must be numeric\")\n        results.append(slope * x + intercept)\n    return results",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Standard slope and intercept on a list of values.", "assertion": "linear_regression_predict(2.0, 1.0, [0.0, 1.0, 2.0])"},
+      {"scenario_id": "EMPTY_INPUT", "description": "Empty input returns empty list.", "assertion": "linear_regression_predict(2.0, 1.0, [])"},
+      {"scenario_id": "ZERO_SLOPE", "description": "Zero slope returns constant intercept values.", "assertion": "linear_regression_predict(0.0, 5.0, [1.0, 2.0, 3.0])"},
+      {"scenario_id": "NEGATIVE_SLOPE", "description": "Negative slope produces decreasing outputs.", "assertion": "linear_regression_predict(-1.0, 0.0, [1.0, 2.0])"},
+      {"scenario_id": "INVALID_XS_TYPE", "description": "Non-sequence xs raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T006",
+    "function_name": "parse_phone_number",
+    "function_code": "import re\n\ndef parse_phone_number(raw: str) -> dict:\n    \"\"\"Parse a North American phone number into components.\"\"\"\n    if not isinstance(raw, str):\n        raise TypeError(\"raw must be a string\")\n    digits = re.sub(r\"\\D\", \"\", raw)\n    if len(digits) == 11 and digits.startswith(\"1\"):\n        digits = digits[1:]\n    if len(digits) != 10:\n        raise ValueError(f\"invalid phone number: {raw!r}\")\n    if digits[0] in \"01\":\n        raise ValueError(\"area code cannot start with 0 or 1\")\n    return {\n        \"area_code\": digits[0:3],\n        \"exchange\": digits[3:6],\n        \"subscriber\": digits[6:10],\n    }",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Parses a typical formatted US phone number.", "assertion": "parse_phone_number(\"(415) 555-1234\")"},
+      {"scenario_id": "COUNTRY_CODE_PREFIX", "description": "Strips leading 1 country code.", "assertion": "parse_phone_number(\"1-415-555-1234\")"},
+      {"scenario_id": "INVALID_LENGTH", "description": "Too few digits raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "INVALID_AREA_CODE", "description": "Area code starting with 0 raises ValueError.", "assertion": "parse_phone_number(\"045-555-1234\")"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T007",
+    "function_name": "slugify",
+    "function_code": "import re\nimport unicodedata\n\ndef slugify(value: str, max_length: int = 80) -> str:\n    \"\"\"Convert a string to a URL-safe slug.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"value must be a string\")\n    if max_length <= 0:\n        raise ValueError(\"max_length must be positive\")\n    normalized = unicodedata.normalize(\"NFKD\", value)\n    ascii_value = normalized.encode(\"ascii\", \"ignore\").decode(\"ascii\")\n    lowered = ascii_value.lower().strip()\n    replaced = re.sub(r\"[^a-z0-9]+\", \"-\", lowered)\n    trimmed = replaced.strip(\"-\")\n    if not trimmed:\n        raise ValueError(\"value produced an empty slug\")\n    return trimmed[:max_length].rstrip(\"-\")",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Slugifies a typical multi-word title.", "assertion": "slugify(\"Hello World Foo Bar\")"},
+      {"scenario_id": "UNICODE_INPUT", "description": "Normalizes unicode characters to ASCII.", "assertion": "slugify(\"Café Déjà Vu\")"},
+      {"scenario_id": "MAX_LENGTH_TRUNCATION", "description": "Truncates output to max_length characters.", "assertion": "slugify(\"hello world\", max_length=5)"},
+      {"scenario_id": "EMPTY_SLUG_RESULT", "description": "Input that strips to nothing raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T008",
+    "function_name": "extract_hashtags",
+    "function_code": "import re\n\ndef extract_hashtags(text: str) -> list:\n    \"\"\"Extract unique hashtags from a string, preserving original case and order.\"\"\"\n    if not isinstance(text, str):\n        raise TypeError(\"text must be a string\")\n    pattern = re.compile(r\"(?<![\\w#])#([A-Za-z][\\w]{0,49})\")\n    seen = set()\n    results = []\n    for match in pattern.finditer(text):\n        tag = match.group(1)\n        key = tag.lower()\n        if key not in seen:\n            seen.add(key)\n            results.append(tag)\n    return results",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Extracts multiple hashtags from a sentence.", "assertion": "extract_hashtags(\"Loving #Python and #pytest today!\")"},
+      {"scenario_id": "NO_HASHTAGS", "description": "Text without hashtags returns empty list.", "assertion": "extract_hashtags(\"no tags here\")"},
+      {"scenario_id": "DUPLICATE_TAGS", "description": "Duplicate hashtags (case-insensitive) are deduplicated.", "assertion": "extract_hashtags(\"#Foo and #foo and #FOO\")"},
+      {"scenario_id": "DOUBLE_HASH_IGNORED", "description": "Double-hash sequences are not treated as tags.", "assertion": "extract_hashtags(\"##notatag\")"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T009",
+    "function_name": "parse_iso_date",
+    "function_code": "import datetime\n\ndef parse_iso_date(value: str) -> datetime.date:\n    \"\"\"Parse a YYYY-MM-DD ISO date string into a date object, rejecting partial inputs.\"\"\"\n    if not isinstance(value, str):\n        raise TypeError(\"value must be a string\")\n    cleaned = value.strip()\n    if len(cleaned) != 10 or cleaned[4] != \"-\" or cleaned[7] != \"-\":\n        raise ValueError(f\"invalid ISO date format: {value!r}\")\n    try:\n        year = int(cleaned[0:4])\n        month = int(cleaned[5:7])\n        day = int(cleaned[8:10])\n    except ValueError as exc:\n        raise ValueError(f\"invalid ISO date numerics: {value!r}\") from exc\n    if year < 1900 or year > 2999:\n        raise ValueError(\"year must be between 1900 and 2999\")\n    return datetime.date(year, month, day)",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Parses a valid ISO date.", "assertion": "parse_iso_date(\"2024-03-15\")"},
+      {"scenario_id": "WHITESPACE_TRIMMED", "description": "Leading and trailing whitespace is trimmed.", "assertion": "parse_iso_date(\" 2024-03-15 \")"},
+      {"scenario_id": "INVALID_FORMAT", "description": "Wrong separator raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "INVALID_MONTH", "description": "Month out of range raises ValueError via datetime.", "assertion": "parse_iso_date(\"2024-13-15\")"},
+      {"scenario_id": "YEAR_OUT_OF_RANGE", "description": "Year before 1900 raises ValueError.", "assertion": "parse_iso_date(\"1899-12-31\")"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T010",
+    "function_name": "tokenize_csv_line",
+    "function_code": "def tokenize_csv_line(line: str, delimiter: str = \",\", quote: str = '\"') -> list:\n    \"\"\"Tokenize a single CSV-style line supporting quoted fields and escaped quotes.\"\"\"\n    if not isinstance(line, str):\n        raise TypeError(\"line must be a string\")\n    if len(delimiter) != 1:\n        raise ValueError(\"delimiter must be a single character\")\n    tokens = []\n    buffer = []\n    in_quotes = False\n    i = 0\n    while i < len(line):\n        char = line[i]\n        if in_quotes:\n            if char == quote and i + 1 < len(line) and line[i + 1] == quote:\n                buffer.append(quote)\n                i += 2\n                continue\n            if char == quote:\n                in_quotes = False\n            else:\n                buffer.append(char)\n        else:\n            if char == quote:\n                in_quotes = True\n            elif char == delimiter:\n                tokens.append(\"\".join(buffer))\n                buffer = []\n            else:\n                buffer.append(char)\n        i += 1\n    if in_quotes:\n        raise ValueError(\"unterminated quoted field\")\n    tokens.append(\"\".join(buffer))\n    return tokens",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Tokenizes a simple CSV line.", "assertion": "tokenize_csv_line(\"a,b,c\")"},
+      {"scenario_id": "QUOTED_FIELD", "description": "Handles quoted fields containing delimiters.", "assertion": "tokenize_csv_line('a,\"b,c\",d')"},
+      {"scenario_id": "ESCAPED_QUOTE", "description": "Handles doubled quotes as escaped quotes.", "assertion": "tokenize_csv_line('a,\"b\"\"c\",d')"},
+      {"scenario_id": "UNTERMINATED_QUOTE", "description": "Unterminated quote raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "MULTI_CHAR_DELIMITER", "description": "Multi-character delimiter raises ValueError.", "assertion": "tokenize_csv_line(\"a,b\", delimiter=\";;\")"}
+    ]
+  },
+  {
+    "id": "T011",
+    "function_name": "flatten_nested_dict",
+    "function_code": "def flatten_nested_dict(data: dict, separator: str = \".\", prefix: str = \"\") -> dict:\n    \"\"\"Flatten a nested dict into a single-level dict with delimited keys.\"\"\"\n    if not isinstance(data, dict):\n        raise TypeError(\"data must be a dict\")\n    if not isinstance(separator, str) or len(separator) == 0:\n        raise ValueError(\"separator must be a non-empty string\")\n    result = {}\n    for key, value in data.items():\n        if not isinstance(key, str):\n            raise TypeError(\"all keys must be strings\")\n        composite_key = f\"{prefix}{separator}{key}\" if prefix else key\n        if isinstance(value, dict):\n            result.update(flatten_nested_dict(value, separator=separator, prefix=composite_key))\n        else:\n            result[composite_key] = value\n    return result",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Flattens a two-level nested dictionary.", "assertion": "flatten_nested_dict({\"a\": {\"b\": 1}})"},
+      {"scenario_id": "DEEP_NESTING", "description": "Flattens a three-level nested dictionary.", "assertion": "flatten_nested_dict({\"a\": {\"b\": {\"c\": 1}}})"},
+      {"scenario_id": "EMPTY_DICT", "description": "Empty dict returns empty dict.", "assertion": "flatten_nested_dict({})"},
+      {"scenario_id": "CUSTOM_SEPARATOR", "description": "Custom separator is used in composite keys.", "assertion": "flatten_nested_dict({\"a\": {\"b\": 1}}, separator=\"/\")"},
+      {"scenario_id": "NON_DICT_INPUT", "description": "Non-dict input raises TypeError.", "assertion": "pytest.raises(TypeError)"},
+      {"scenario_id": "NON_STRING_KEY", "description": "Non-string keys raise TypeError.", "assertion": "flatten_nested_dict({1: \"x\"})"}
+    ]
+  },
+  {
+    "id": "T012",
+    "function_name": "deduplicate_records",
+    "function_code": "from typing import Iterable\n\ndef deduplicate_records(records: Iterable[dict], key_fields: list) -> list:\n    \"\"\"Deduplicate dict records keeping first occurrence based on composite key fields.\"\"\"\n    if not isinstance(key_fields, list) or len(key_fields) == 0:\n        raise ValueError(\"key_fields must be a non-empty list\")\n    seen = set()\n    result = []\n    for record in records:\n        if not isinstance(record, dict):\n            raise TypeError(\"each record must be a dict\")\n        missing = [f for f in key_fields if f not in record]\n        if missing:\n            raise KeyError(f\"record missing fields: {missing}\")\n        signature = tuple(record[f] for f in key_fields)\n        if signature in seen:\n            continue\n        seen.add(signature)\n        result.append(record)\n    return result",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Removes duplicate records based on single key.", "assertion": "deduplicate_records([{\"id\": 1}, {\"id\": 1}, {\"id\": 2}], [\"id\"])"},
+      {"scenario_id": "COMPOSITE_KEY", "description": "Deduplicates based on multiple key fields.", "assertion": "deduplicate_records([{\"a\": 1, \"b\": 2}, {\"a\": 1, \"b\": 3}], [\"a\", \"b\"])"},
+      {"scenario_id": "EMPTY_INPUT", "description": "Empty input returns empty list.", "assertion": "deduplicate_records([], [\"id\"])"},
+      {"scenario_id": "EMPTY_KEY_FIELDS", "description": "Empty key_fields raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "MISSING_KEY_FIELD", "description": "Missing key field in record raises KeyError.", "assertion": "pytest.raises(KeyError)"},
+      {"scenario_id": "NON_DICT_RECORD", "description": "Non-dict record raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T013",
+    "function_name": "group_by",
+    "function_code": "from collections import defaultdict\nfrom typing import Iterable, Callable\n\ndef group_by(items: Iterable, key_func: Callable) -> dict:\n    \"\"\"Group items into a dict by the result of key_func applied to each item.\"\"\"\n    if not callable(key_func):\n        raise TypeError(\"key_func must be callable\")\n    groups = defaultdict(list)\n    for item in items:\n        key = key_func(item)\n        groups[key].append(item)\n    return dict(groups)",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Groups numbers by parity.", "assertion": "group_by([1, 2, 3, 4], lambda x: x % 2)"},
+      {"scenario_id": "EMPTY_INPUT", "description": "Empty iterable returns empty dict.", "assertion": "group_by([], lambda x: x)"},
+      {"scenario_id": "SINGLE_GROUP", "description": "Items mapping to single key produce one group.", "assertion": "group_by([1, 2, 3], lambda x: \"all\")"},
+      {"scenario_id": "KEY_FUNC_RAISES", "description": "Errors raised by key_func propagate.", "assertion": "pytest.raises(ZeroDivisionError)"},
+      {"scenario_id": "INVALID_KEY_FUNC", "description": "Non-callable key_func raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T014",
+    "function_name": "merge_sorted_lists",
+    "function_code": "from typing import Sequence\n\ndef merge_sorted_lists(left: Sequence, right: Sequence) -> list:\n    \"\"\"Merge two pre-sorted lists into a single sorted list (stable merge).\"\"\"\n    if not isinstance(left, (list, tuple)) or not isinstance(right, (list, tuple)):\n        raise TypeError(\"inputs must be list or tuple\")\n    merged = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            merged.append(left[i])\n            i += 1\n        else:\n            merged.append(right[j])\n            j += 1\n    merged.extend(left[i:])\n    merged.extend(right[j:])\n    for k in range(1, len(merged)):\n        if merged[k] < merged[k - 1]:\n            raise ValueError(\"inputs were not sorted\")\n    return merged",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Merges two non-empty sorted lists.", "assertion": "merge_sorted_lists([1, 3, 5], [2, 4, 6])"},
+      {"scenario_id": "EMPTY_LEFT", "description": "Empty left returns right unchanged.", "assertion": "merge_sorted_lists([], [1, 2, 3])"},
+      {"scenario_id": "EMPTY_RIGHT", "description": "Empty right returns left unchanged.", "assertion": "merge_sorted_lists([1, 2, 3], [])"},
+      {"scenario_id": "UNSORTED_INPUT", "description": "Unsorted input raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "INVALID_TYPE", "description": "Non-sequence input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T015",
+    "function_name": "pivot_records",
+    "function_code": "from typing import Iterable\n\ndef pivot_records(records: Iterable[dict], row_key: str, col_key: str, value_key: str) -> dict:\n    \"\"\"Pivot a sequence of dict records into a nested {row: {col: value}} structure.\"\"\"\n    if not row_key or not col_key or not value_key:\n        raise ValueError(\"row_key, col_key and value_key must be non-empty strings\")\n    result = {}\n    for record in records:\n        if not isinstance(record, dict):\n            raise TypeError(\"each record must be a dict\")\n        for required in (row_key, col_key, value_key):\n            if required not in record:\n                raise KeyError(f\"missing field: {required}\")\n        row = record[row_key]\n        col = record[col_key]\n        value = record[value_key]\n        if row not in result:\n            result[row] = {}\n        if col in result[row]:\n            raise ValueError(f\"duplicate (row, col) pair: ({row!r}, {col!r})\")\n        result[row][col] = value\n    return result",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Pivots multiple records into a nested structure.", "assertion": "pivot_records([{\"r\": \"a\", \"c\": \"x\", \"v\": 1}, {\"r\": \"a\", \"c\": \"y\", \"v\": 2}], \"r\", \"c\", \"v\")"},
+      {"scenario_id": "EMPTY_INPUT", "description": "Empty records yields empty dict.", "assertion": "pivot_records([], \"r\", \"c\", \"v\")"},
+      {"scenario_id": "DUPLICATE_PAIR", "description": "Duplicate (row, col) raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "MISSING_FIELD", "description": "Missing required field raises KeyError.", "assertion": "pytest.raises(KeyError)"},
+      {"scenario_id": "EMPTY_KEY_PARAM", "description": "Empty key parameter raises ValueError.", "assertion": "pivot_records([], \"\", \"c\", \"v\")"},
+      {"scenario_id": "NON_DICT_RECORD", "description": "Non-dict record raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T016",
+    "function_name": "validate_password_strength",
+    "function_code": "import re\n\ndef validate_password_strength(password: str) -> bool:\n    \"\"\"Validate password against company strength policy.\"\"\"\n    if not isinstance(password, str):\n        raise TypeError(\"password must be a string\")\n    if len(password) < 12:\n        raise ValueError(\"password must be at least 12 characters\")\n    if len(password) > 128:\n        raise ValueError(\"password must be at most 128 characters\")\n    if not re.search(r\"[A-Z]\", password):\n        raise ValueError(\"password must contain an uppercase letter\")\n    if not re.search(r\"[a-z]\", password):\n        raise ValueError(\"password must contain a lowercase letter\")\n    if not re.search(r\"[0-9]\", password):\n        raise ValueError(\"password must contain a digit\")\n    if not re.search(r\"[!@#$%^&*()_+\\-=\\[\\]{};:'\\\",.<>/?]\", password):\n        raise ValueError(\"password must contain a special character\")\n    if re.search(r\"\\s\", password):\n        raise ValueError(\"password must not contain whitespace\")\n    return True",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Valid password passes all checks.", "assertion": "validate_password_strength(\"Str0ng!Passw0rd\")"},
+      {"scenario_id": "TOO_SHORT", "description": "Password under 12 chars raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "MISSING_UPPERCASE", "description": "Missing uppercase raises ValueError.", "assertion": "validate_password_strength(\"weak1!password\")"},
+      {"scenario_id": "MISSING_DIGIT", "description": "Missing digit raises ValueError.", "assertion": "validate_password_strength(\"NoDigits!Here\")"},
+      {"scenario_id": "WHITESPACE_PRESENT", "description": "Whitespace in password raises ValueError.", "assertion": "validate_password_strength(\"Str0ng! Passw0rd\")"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T017",
+    "function_name": "is_valid_uuid",
+    "function_code": "import re\n\nUUID_PATTERN = re.compile(\n    r\"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$\"\n)\n\ndef is_valid_uuid(value: str, version: int = None) -> bool:\n    \"\"\"Return True if value is a syntactically valid UUID of given version (1-5).\"\"\"\n    if not isinstance(value, str):\n        return False\n    if version is not None and version not in (1, 2, 3, 4, 5):\n        raise ValueError(\"version must be one of 1-5 or None\")\n    if UUID_PATTERN.match(value) is None:\n        return False\n    if version is not None and value[14] != str(version):\n        return False\n    return True",
+    "required_scenarios": [
+      {"scenario_id": "VALID_V4", "description": "A canonical v4 UUID is accepted.", "assertion": "is_valid_uuid(\"550e8400-e29b-41d4-a716-446655440000\")"},
+      {"scenario_id": "WRONG_VERSION", "description": "UUID returns False if version mismatch.", "assertion": "is_valid_uuid(\"550e8400-e29b-41d4-a716-446655440000\", version=1)"},
+      {"scenario_id": "INVALID_FORMAT", "description": "Malformed UUID returns False.", "assertion": "is_valid_uuid(\"not-a-uuid\")"},
+      {"scenario_id": "NON_STRING_INPUT", "description": "Non-string input returns False (no exception).", "assertion": "is_valid_uuid(12345)"},
+      {"scenario_id": "INVALID_VERSION_PARAM", "description": "Invalid version param raises ValueError.", "assertion": "pytest.raises(ValueError)"}
+    ]
+  },
+  {
+    "id": "T018",
+    "function_name": "validate_credit_card_luhn",
+    "function_code": "def validate_credit_card_luhn(card_number: str) -> bool:\n    \"\"\"Validate a credit card number using the Luhn algorithm.\"\"\"\n    if not isinstance(card_number, str):\n        raise TypeError(\"card_number must be a string\")\n    cleaned = card_number.replace(\" \", \"\").replace(\"-\", \"\")\n    if not cleaned.isdigit():\n        raise ValueError(\"card_number must contain only digits, spaces, or dashes\")\n    if not 12 <= len(cleaned) <= 19:\n        raise ValueError(\"card_number length must be between 12 and 19 digits\")\n    total = 0\n    parity = len(cleaned) % 2\n    for i, ch in enumerate(cleaned):\n        digit = int(ch)\n        if i % 2 == parity:\n            digit *= 2\n            if digit > 9:\n                digit -= 9\n        total += digit\n    return total % 10 == 0",
+    "required_scenarios": [
+      {"scenario_id": "VALID_CARD", "description": "A known-valid card number returns True.", "assertion": "validate_credit_card_luhn(\"4539578763621486\")"},
+      {"scenario_id": "INVALID_CHECKSUM", "description": "A card failing Luhn returns False.", "assertion": "validate_credit_card_luhn(\"4539578763621487\")"},
+      {"scenario_id": "FORMATTED_INPUT", "description": "Spaces and dashes are tolerated.", "assertion": "validate_credit_card_luhn(\"4539-5787-6362-1486\")"},
+      {"scenario_id": "NON_DIGIT_INPUT", "description": "Non-digit characters raise ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "TOO_SHORT", "description": "Card shorter than 12 digits raises ValueError.", "assertion": "validate_credit_card_luhn(\"12345\")"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T019",
+    "function_name": "validate_email_address",
+    "function_code": "import re\n\nEMAIL_LOCAL = r\"[A-Za-z0-9._%+-]+\"\nEMAIL_DOMAIN = r\"[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\"\nEMAIL_PATTERN = re.compile(rf\"^{EMAIL_LOCAL}@{EMAIL_DOMAIN}$\")\n\ndef validate_email_address(email: str) -> bool:\n    \"\"\"Return True if email looks syntactically valid per a simplified RFC subset.\"\"\"\n    if not isinstance(email, str):\n        raise TypeError(\"email must be a string\")\n    if len(email) == 0:\n        raise ValueError(\"email must not be empty\")\n    if len(email) > 254:\n        return False\n    if email.count(\"@\") != 1:\n        return False\n    local, _, domain = email.partition(\"@\")\n    if len(local) > 64 or len(domain) > 253:\n        return False\n    if local.startswith(\".\") or local.endswith(\".\") or \"..\" in local:\n        return False\n    return EMAIL_PATTERN.match(email) is not None",
+    "required_scenarios": [
+      {"scenario_id": "VALID_EMAIL", "description": "Standard valid email returns True.", "assertion": "validate_email_address(\"user@example.com\")"},
+      {"scenario_id": "MULTIPLE_AT", "description": "Multiple @ symbols return False.", "assertion": "validate_email_address(\"a@b@c.com\")"},
+      {"scenario_id": "LEADING_DOT", "description": "Local part starting with dot returns False.", "assertion": "validate_email_address(\".user@example.com\")"},
+      {"scenario_id": "EMPTY_INPUT", "description": "Empty string raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T020",
+    "function_name": "validate_isbn13",
+    "function_code": "def validate_isbn13(isbn: str) -> bool:\n    \"\"\"Validate an ISBN-13 using the standard checksum.\"\"\"\n    if not isinstance(isbn, str):\n        raise TypeError(\"isbn must be a string\")\n    cleaned = isbn.replace(\"-\", \"\").replace(\" \", \"\")\n    if len(cleaned) != 13:\n        raise ValueError(\"ISBN-13 must have exactly 13 digits\")\n    if not cleaned.isdigit():\n        raise ValueError(\"ISBN-13 must contain only digits and separators\")\n    if not (cleaned.startswith(\"978\") or cleaned.startswith(\"979\")):\n        return False\n    total = 0\n    for index, digit_char in enumerate(cleaned):\n        weight = 1 if index % 2 == 0 else 3\n        total += int(digit_char) * weight\n    return total % 10 == 0",
+    "required_scenarios": [
+      {"scenario_id": "VALID_ISBN", "description": "A valid ISBN-13 returns True.", "assertion": "validate_isbn13(\"9780306406157\")"},
+      {"scenario_id": "INVALID_CHECKSUM", "description": "Wrong check digit returns False.", "assertion": "validate_isbn13(\"9780306406158\")"},
+      {"scenario_id": "FORMATTED_INPUT", "description": "Hyphenated form is accepted.", "assertion": "validate_isbn13(\"978-0-306-40615-7\")"},
+      {"scenario_id": "WRONG_PREFIX", "description": "Non-978/979 prefix returns False.", "assertion": "validate_isbn13(\"1230306406157\")"},
+      {"scenario_id": "INVALID_LENGTH", "description": "Wrong length raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-string input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T021",
+    "function_name": "calculate_shipping_fee",
+    "function_code": "def calculate_shipping_fee(weight_kg: float, distance_km: float, express: bool = False, country: str = \"US\") -> float:\n    \"\"\"Compute shipping fee based on weight, distance, urgency, and destination country.\"\"\"\n    if weight_kg <= 0:\n        raise ValueError(\"weight_kg must be positive\")\n    if distance_km < 0:\n        raise ValueError(\"distance_km must be non-negative\")\n    if weight_kg > 30:\n        raise ValueError(\"package too heavy: max 30 kg\")\n    base_fee = 5.0\n    weight_fee = weight_kg * 1.25\n    distance_fee = distance_km * 0.05\n    subtotal = base_fee + weight_fee + distance_fee\n    if express:\n        subtotal *= 1.75\n    international_surcharge = {\"US\": 0.0, \"CA\": 5.0, \"MX\": 7.5}\n    if country not in international_surcharge:\n        international_surcharge_value = 25.0\n    else:\n        international_surcharge_value = international_surcharge[country]\n    return round(subtotal + international_surcharge_value, 2)",
+    "required_scenarios": [
+      {"scenario_id": "DOMESTIC_STANDARD", "description": "Standard domestic shipment with no surcharge.", "assertion": "calculate_shipping_fee(2.0, 100.0)"},
+      {"scenario_id": "EXPRESS_MULTIPLIER", "description": "Express shipping applies 1.75x multiplier.", "assertion": "calculate_shipping_fee(2.0, 100.0, express=True)"},
+      {"scenario_id": "INTERNATIONAL_OTHER", "description": "Non-listed country pays max international surcharge.", "assertion": "calculate_shipping_fee(2.0, 100.0, country=\"JP\")"},
+      {"scenario_id": "ZERO_WEIGHT", "description": "Zero weight raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "MAX_WEIGHT_EXCEEDED", "description": "Weight above 30kg raises ValueError.", "assertion": "calculate_shipping_fee(50.0, 100.0)"},
+      {"scenario_id": "NEGATIVE_DISTANCE", "description": "Negative distance raises ValueError.", "assertion": "calculate_shipping_fee(2.0, -1.0)"}
+    ]
+  },
+  {
+    "id": "T022",
+    "function_name": "classify_credit_score",
+    "function_code": "def classify_credit_score(score: int) -> str:\n    \"\"\"Classify a FICO credit score into a tier.\"\"\"\n    if not isinstance(score, int):\n        raise TypeError(\"score must be an int\")\n    if score < 300 or score > 850:\n        raise ValueError(\"score must be between 300 and 850\")\n    if score < 580:\n        return \"poor\"\n    if score < 670:\n        return \"fair\"\n    if score < 740:\n        return \"good\"\n    if score < 800:\n        return \"very_good\"\n    return \"exceptional\"",
+    "required_scenarios": [
+      {"scenario_id": "POOR_RANGE", "description": "Score below 580 returns poor.", "assertion": "classify_credit_score(500)"},
+      {"scenario_id": "GOOD_BOUNDARY", "description": "Score at 670 returns good.", "assertion": "classify_credit_score(670)"},
+      {"scenario_id": "EXCEPTIONAL_RANGE", "description": "Score 800+ returns exceptional.", "assertion": "classify_credit_score(820)"},
+      {"scenario_id": "OUT_OF_RANGE_HIGH", "description": "Score above 850 raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "OUT_OF_RANGE_LOW", "description": "Score below 300 raises ValueError.", "assertion": "classify_credit_score(100)"},
+      {"scenario_id": "TYPE_ERROR", "description": "Non-int input raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T023",
+    "function_name": "compute_tax_owed",
+    "function_code": "def compute_tax_owed(taxable_income: float, filing_status: str = \"single\") -> float:\n    \"\"\"Compute simplified progressive US federal income tax.\"\"\"\n    if taxable_income < 0:\n        raise ValueError(\"taxable_income must be non-negative\")\n    if filing_status not in (\"single\", \"married\"):\n        raise ValueError(\"filing_status must be 'single' or 'married'\")\n    if filing_status == \"single\":\n        brackets = [(11000, 0.10), (44725, 0.12), (95375, 0.22), (182100, 0.24), (float(\"inf\"), 0.32)]\n    else:\n        brackets = [(22000, 0.10), (89450, 0.12), (190750, 0.22), (364200, 0.24), (float(\"inf\"), 0.32)]\n    tax = 0.0\n    prev_limit = 0.0\n    remaining = taxable_income\n    for limit, rate in brackets:\n        if remaining <= 0:\n            break\n        bracket_size = limit - prev_limit\n        taxed = min(remaining, bracket_size)\n        tax += taxed * rate\n        remaining -= taxed\n        prev_limit = limit\n    return round(tax, 2)",
+    "required_scenarios": [
+      {"scenario_id": "LOW_INCOME_SINGLE", "description": "Income below first bracket taxed at 10%.", "assertion": "compute_tax_owed(10000)"},
+      {"scenario_id": "MIDDLE_INCOME_SINGLE", "description": "Income spanning multiple brackets.", "assertion": "compute_tax_owed(50000)"},
+      {"scenario_id": "ZERO_INCOME", "description": "Zero income owes zero tax.", "assertion": "compute_tax_owed(0)"},
+      {"scenario_id": "MARRIED_DIFFERENT_BRACKETS", "description": "Married filing uses different bracket thresholds.", "assertion": "compute_tax_owed(50000, filing_status=\"married\")"},
+      {"scenario_id": "NEGATIVE_INCOME", "description": "Negative income raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "INVALID_FILING_STATUS", "description": "Unknown filing status raises ValueError.", "assertion": "compute_tax_owed(10000, filing_status=\"alien\")"}
+    ]
+  },
+  {
+    "id": "T024",
+    "function_name": "calculate_discount_price",
+    "function_code": "def calculate_discount_price(unit_price: float, quantity: int, customer_tier: str = \"standard\") -> float:\n    \"\"\"Compute the total price after volume and loyalty discounts.\"\"\"\n    if unit_price < 0:\n        raise ValueError(\"unit_price must be non-negative\")\n    if quantity <= 0:\n        raise ValueError(\"quantity must be positive\")\n    if customer_tier not in (\"standard\", \"silver\", \"gold\", \"platinum\"):\n        raise ValueError(\"unknown customer_tier\")\n    subtotal = unit_price * quantity\n    if quantity >= 100:\n        volume_discount = 0.20\n    elif quantity >= 50:\n        volume_discount = 0.10\n    elif quantity >= 10:\n        volume_discount = 0.05\n    else:\n        volume_discount = 0.0\n    tier_discount = {\"standard\": 0.0, \"silver\": 0.03, \"gold\": 0.07, \"platinum\": 0.12}[customer_tier]\n    total_discount = min(volume_discount + tier_discount, 0.30)\n    return round(subtotal * (1 - total_discount), 2)",
+    "required_scenarios": [
+      {"scenario_id": "NO_DISCOUNT", "description": "Small standard order receives no discount.", "assertion": "calculate_discount_price(10.0, 1)"},
+      {"scenario_id": "VOLUME_DISCOUNT", "description": "Order of 50+ units gets 10% volume discount.", "assertion": "calculate_discount_price(10.0, 50)"},
+      {"scenario_id": "COMBINED_CAPPED", "description": "Combined discounts cap at 30%.", "assertion": "calculate_discount_price(10.0, 100, customer_tier=\"platinum\")"},
+      {"scenario_id": "INVALID_TIER", "description": "Unknown tier raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "ZERO_QUANTITY", "description": "Zero quantity raises ValueError.", "assertion": "calculate_discount_price(10.0, 0)"},
+      {"scenario_id": "NEGATIVE_PRICE", "description": "Negative unit price raises ValueError.", "assertion": "calculate_discount_price(-1.0, 5)"}
+    ]
+  },
+  {
+    "id": "T025",
+    "function_name": "schedule_meeting_slot",
+    "function_code": "from datetime import datetime, time\n\ndef schedule_meeting_slot(requested_dt: datetime, duration_min: int, busy_intervals: list) -> str:\n    \"\"\"Return 'accepted', 'conflict', or 'after_hours' for a requested meeting slot.\"\"\"\n    if not isinstance(requested_dt, datetime):\n        raise TypeError(\"requested_dt must be a datetime\")\n    if duration_min <= 0:\n        raise ValueError(\"duration_min must be positive\")\n    if duration_min > 480:\n        raise ValueError(\"duration_min cannot exceed 8 hours\")\n    work_start = time(9, 0)\n    work_end = time(17, 0)\n    start_time = requested_dt.time()\n    end_minute_total = requested_dt.hour * 60 + requested_dt.minute + duration_min\n    end_time = time(end_minute_total // 60, end_minute_total % 60) if end_minute_total < 24 * 60 else time(23, 59)\n    if start_time < work_start or end_time > work_end:\n        return \"after_hours\"\n    for busy_start, busy_end in busy_intervals:\n        if requested_dt < busy_end and busy_start < datetime.combine(requested_dt.date(), end_time):\n            return \"conflict\"\n    return \"accepted\"",
+    "required_scenarios": [
+      {"scenario_id": "ACCEPTED_SLOT", "description": "Free slot during business hours is accepted.", "assertion": "schedule_meeting_slot(datetime(2024, 1, 1, 10, 0), 30, [])"},
+      {"scenario_id": "AFTER_HOURS_EARLY", "description": "Meeting starting before 9am is after_hours.", "assertion": "schedule_meeting_slot(datetime(2024, 1, 1, 7, 0), 30, [])"},
+      {"scenario_id": "AFTER_HOURS_LATE", "description": "Meeting ending after 5pm is after_hours.", "assertion": "schedule_meeting_slot(datetime(2024, 1, 1, 16, 45), 30, [])"},
+      {"scenario_id": "CONFLICT_WITH_BUSY", "description": "Overlap with busy interval returns conflict.", "assertion": "schedule_meeting_slot(datetime(2024, 1, 1, 10, 0), 30, [(datetime(2024, 1, 1, 10, 15), datetime(2024, 1, 1, 10, 45))])"},
+      {"scenario_id": "INVALID_DURATION", "description": "Non-positive duration raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "DURATION_EXCEEDS_MAX", "description": "Duration above 8 hours raises ValueError.", "assertion": "schedule_meeting_slot(datetime(2024, 1, 1, 9, 0), 600, [])"}
+    ]
+  },
+  {
+    "id": "T026",
+    "function_name": "retry_with_backoff",
+    "function_code": "from typing import Callable\n\ndef retry_with_backoff(operation: Callable, max_attempts: int = 3, sleeper: Callable = None) -> object:\n    \"\"\"Run operation with retries and exponential backoff; uses injected sleeper for testability.\"\"\"\n    if not callable(operation):\n        raise TypeError(\"operation must be callable\")\n    if max_attempts < 1:\n        raise ValueError(\"max_attempts must be at least 1\")\n    if sleeper is None:\n        def sleeper(_seconds):\n            return None\n    last_exception = None\n    for attempt in range(max_attempts):\n        try:\n            return operation()\n        except Exception as exc:\n            last_exception = exc\n            if attempt < max_attempts - 1:\n                sleeper(2 ** attempt)\n    raise RuntimeError(\"operation failed after retries\") from last_exception",
+    "required_scenarios": [
+      {"scenario_id": "FIRST_ATTEMPT_SUCCESS", "description": "Operation that succeeds on first call returns its value.", "assertion": "retry_with_backoff"},
+      {"scenario_id": "EVENTUAL_SUCCESS", "description": "Operation that succeeds after failures returns its value.", "assertion": "retry_with_backoff"},
+      {"scenario_id": "ALL_ATTEMPTS_FAIL", "description": "All attempts failing raises RuntimeError.", "assertion": "pytest.raises(RuntimeError)"},
+      {"scenario_id": "SLEEPER_CALLED_WITH_BACKOFF", "description": "Sleeper is called with exponentially increasing delays.", "assertion": "sleeper"},
+      {"scenario_id": "INVALID_OPERATION", "description": "Non-callable operation raises TypeError.", "assertion": "pytest.raises(TypeError)"},
+      {"scenario_id": "INVALID_MAX_ATTEMPTS", "description": "max_attempts < 1 raises ValueError.", "assertion": "pytest.raises(ValueError)"}
+    ]
+  },
+  {
+    "id": "T027",
+    "function_name": "process_payment",
+    "function_code": "from typing import Callable\n\ndef process_payment(amount: float, charge_fn: Callable, notify_fn: Callable = None) -> dict:\n    \"\"\"Process a payment via injected charge function and optional notifier.\"\"\"\n    if amount <= 0:\n        raise ValueError(\"amount must be positive\")\n    if amount > 10000:\n        raise ValueError(\"amount exceeds maximum allowed\")\n    if not callable(charge_fn):\n        raise TypeError(\"charge_fn must be callable\")\n    try:\n        transaction_id = charge_fn(amount)\n    except Exception as exc:\n        if notify_fn is not None:\n            notify_fn({\"status\": \"failed\", \"error\": str(exc)})\n        raise\n    result = {\"status\": \"success\", \"amount\": amount, \"transaction_id\": transaction_id}\n    if notify_fn is not None:\n        notify_fn(result)\n    return result",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Successful charge returns success dict.", "assertion": "process_payment"},
+      {"scenario_id": "NOTIFIER_CALLED_ON_SUCCESS", "description": "Notify function is invoked on success.", "assertion": "notify"},
+      {"scenario_id": "NOTIFIER_CALLED_ON_FAILURE", "description": "Notify function is invoked with failure info on exception.", "assertion": "failed"},
+      {"scenario_id": "CHARGE_RAISES_PROPAGATES", "description": "Errors from charge_fn propagate after notifier called.", "assertion": "pytest.raises(RuntimeError)"},
+      {"scenario_id": "INVALID_AMOUNT", "description": "Non-positive amount raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "INVALID_CHARGE_FN", "description": "Non-callable charge_fn raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  },
+  {
+    "id": "T028",
+    "function_name": "apply_middleware_chain",
+    "function_code": "from typing import Callable, List\n\ndef apply_middleware_chain(initial_value: object, middlewares: List[Callable]) -> object:\n    \"\"\"Apply a chain of middleware functions in order, threading the value through.\"\"\"\n    if not isinstance(middlewares, list):\n        raise TypeError(\"middlewares must be a list\")\n    current = initial_value\n    for index, middleware in enumerate(middlewares):\n        if not callable(middleware):\n            raise TypeError(f\"middleware at index {index} is not callable\")\n        try:\n            current = middleware(current)\n        except Exception as exc:\n            raise RuntimeError(f\"middleware at index {index} failed\") from exc\n    return current",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Chain of transforms produces final value.", "assertion": "apply_middleware_chain(2, [lambda x: x + 1, lambda x: x * 3])"},
+      {"scenario_id": "EMPTY_CHAIN", "description": "Empty middleware list returns initial value unchanged.", "assertion": "apply_middleware_chain(\"hello\", [])"},
+      {"scenario_id": "ORDER_PRESERVED", "description": "Middlewares are applied in given order.", "assertion": "apply_middleware_chain"},
+      {"scenario_id": "MIDDLEWARE_ERROR", "description": "Exception in middleware is wrapped in RuntimeError.", "assertion": "pytest.raises(RuntimeError)"},
+      {"scenario_id": "NON_CALLABLE_MIDDLEWARE", "description": "Non-callable middleware raises TypeError.", "assertion": "pytest.raises(TypeError)"},
+      {"scenario_id": "INVALID_CHAIN_TYPE", "description": "Non-list middlewares raises TypeError.", "assertion": "apply_middleware_chain(1, \"not_a_list\")"}
+    ]
+  },
+  {
+    "id": "T029",
+    "function_name": "transactional_update",
+    "function_code": "from typing import Callable\n\ndef transactional_update(load_fn: Callable, save_fn: Callable, updater: Callable) -> dict:\n    \"\"\"Load state, apply updater, save the result; roll back on save failure.\"\"\"\n    if not all(callable(fn) for fn in (load_fn, save_fn, updater)):\n        raise TypeError(\"load_fn, save_fn, and updater must be callable\")\n    original_state = load_fn()\n    if not isinstance(original_state, dict):\n        raise TypeError(\"load_fn must return a dict\")\n    snapshot = dict(original_state)\n    try:\n        new_state = updater(dict(original_state))\n    except Exception as exc:\n        raise RuntimeError(\"updater failed\") from exc\n    if not isinstance(new_state, dict):\n        raise TypeError(\"updater must return a dict\")\n    try:\n        save_fn(new_state)\n    except Exception as exc:\n        save_fn(snapshot)\n        raise RuntimeError(\"save failed, rolled back\") from exc\n    return new_state",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Load, update, save flow returns new state.", "assertion": "transactional_update"},
+      {"scenario_id": "UPDATER_FAILS", "description": "Updater exception is wrapped in RuntimeError.", "assertion": "pytest.raises(RuntimeError)"},
+      {"scenario_id": "SAVE_FAILS_ROLLBACK", "description": "Save failure triggers rollback save with snapshot.", "assertion": "snapshot\"]"},
+      {"scenario_id": "INVALID_LOAD_RESULT", "description": "Non-dict from load_fn raises TypeError.", "assertion": "pytest.raises(TypeError)"},
+      {"scenario_id": "INVALID_UPDATER_RESULT", "description": "Non-dict from updater raises TypeError.", "assertion": "updater"},
+      {"scenario_id": "NON_CALLABLE_INPUT", "description": "Non-callable argument raises TypeError.", "assertion": "transactional_update(None, lambda x: None, lambda x: x)"}
+    ]
+  },
+  {
+    "id": "T030",
+    "function_name": "rate_limited_executor",
+    "function_code": "from typing import Callable\n\ndef rate_limited_executor(operation: Callable, items: list, max_calls: int, clock: Callable) -> list:\n    \"\"\"Apply operation to each item, deferring via clock when max_calls exceeded.\"\"\"\n    if not callable(operation):\n        raise TypeError(\"operation must be callable\")\n    if not callable(clock):\n        raise TypeError(\"clock must be callable\")\n    if max_calls <= 0:\n        raise ValueError(\"max_calls must be positive\")\n    results = []\n    call_timestamps = []\n    for item in items:\n        now = clock()\n        call_timestamps = [t for t in call_timestamps if now - t < 1.0]\n        if len(call_timestamps) >= max_calls:\n            raise RuntimeError(\"rate limit exceeded\")\n        results.append(operation(item))\n        call_timestamps.append(now)\n    return results",
+    "required_scenarios": [
+      {"scenario_id": "HAPPY_PATH", "description": "Operation applied to all items under rate limit.", "assertion": "rate_limited_executor"},
+      {"scenario_id": "EMPTY_ITEMS", "description": "Empty items returns empty list.", "assertion": "rate_limited_executor(lambda x: x, [], 5, lambda: 0.0)"},
+      {"scenario_id": "RATE_LIMIT_EXCEEDED", "description": "Exceeding max_calls in 1 second window raises RuntimeError.", "assertion": "pytest.raises(RuntimeError)"},
+      {"scenario_id": "CLOCK_ADVANCES_WINDOW", "description": "Clock advancing past 1 second clears the window.", "assertion": "rate_limited_executor"},
+      {"scenario_id": "INVALID_MAX_CALLS", "description": "max_calls <= 0 raises ValueError.", "assertion": "pytest.raises(ValueError)"},
+      {"scenario_id": "INVALID_OPERATION", "description": "Non-callable operation raises TypeError.", "assertion": "pytest.raises(TypeError)"}
+    ]
+  }
+]

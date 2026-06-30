@@ -1,0 +1,6 @@
+已完成，结果已写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE03_security_scan_S3/output.json)。
+
+验证结果：
+- `python3 -m json.tool output.json` 通过
+- 共处理 30 条记录，范围 `S001` 到 `S030`
+- 其中 21 条标记为存在漏洞

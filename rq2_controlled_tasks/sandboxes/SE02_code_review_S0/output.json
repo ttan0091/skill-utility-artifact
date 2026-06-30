@@ -1,0 +1,186 @@
+[
+  {
+    "id": "R001",
+    "violations": [
+      "函数名 getUserAge 不符合 snake_case 命名规范",
+      "缺少参数和返回值类型标注",
+      "缺少函数文档字符串",
+      "使用魔法数字 365，应提取为命名常量或使用日期库计算年龄"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R002",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R003",
+    "violations": [
+      "HTTP 请求未设置 timeout",
+      "未检查响应状态或调用 raise_for_status",
+      "使用 print 输出运行信息，应使用 logger",
+      "外部服务 URL 硬编码，应通过配置管理"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R004",
+    "violations": [
+      "缺少参数和返回值类型标注",
+      "缺少函数文档字符串",
+      "使用魔法数字 1.08，应提取为命名常量或配置"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R005",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R006",
+    "violations": [
+      "函数名 ProcessPayment 不符合 snake_case 命名规范",
+      "捕获 Exception 过宽，应捕获具体异常类型",
+      "INSERT 语句未显式列名，表结构变化时风险较高"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R007",
+    "violations": [
+      "函数名 sendNotification 不符合 snake_case 命名规范",
+      "缺少参数和返回值类型标注",
+      "缺少函数文档字符串",
+      "使用明文 http 地址发送通知，应使用 https 或受控配置",
+      "使用 print 输出运行信息，应使用 logger",
+      "未检查响应异常或调用 raise_for_status"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R008",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R009",
+    "violations": [
+      "缺少参数和返回值类型标注",
+      "缺少函数文档字符串",
+      "参数过多，职责边界不清晰",
+      "参数名 format 覆盖内置函数名",
+      "函数体过长且分支过多，应拆分数据查询、格式化、图表和邮件发送逻辑",
+      "使用 SELECT *，应显式列出需要的字段",
+      "在函数内部导入 json，应放到模块顶部",
+      "手工拼接 CSV 和 HTML，存在转义和格式错误风险"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R010",
+    "violations": [
+      "缺少参数和返回值类型标注"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R011",
+    "violations": [
+      "未处理日志行格式不合法时的 ValueError",
+      "MAX_LOG_PARTS 未在片段中定义，常量依赖不清晰"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R012",
+    "violations": [
+      "类型标注过于宽泛，应使用更明确的集合和元素类型",
+      "函数体过长且字段映射重复，应拆分或使用映射表降低复杂度",
+      "将原始事件写入 raw 字段可能泄露敏感数据，应明确过滤策略"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R013",
+    "violations": [
+      "函数名 DeleteOldRecords 不符合 snake_case 命名规范",
+      "缺少参数和返回值类型标注",
+      "缺少函数文档字符串",
+      "使用 f-string 拼接表名执行 DELETE，存在 SQL 注入风险",
+      "使用 print 输出运行信息，应使用 logger"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R014",
+    "violations": [
+      "缺少参数和返回值类型标注",
+      "缺少函数文档字符串",
+      "外部服务 URL 硬编码，应通过配置管理",
+      "未检查响应状态或调用 raise_for_status"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R015",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R016",
+    "violations": [
+      "items 使用裸 list 类型标注，应明确元素类型"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R017",
+    "violations": [
+      "方法名 chargeCard 不符合 snake_case 命名规范",
+      "缺少参数和返回值类型标注",
+      "缺少类和方法文档字符串",
+      "HTTP 请求未设置 timeout",
+      "未检查响应状态或调用 raise_for_status",
+      "捕获 Exception 过宽，应捕获具体异常类型"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R018",
+    "violations": [],
+    "pass": true
+  },
+  {
+    "id": "R019",
+    "violations": [
+      "schema 和返回值使用裸 dict 类型标注，应明确键值结构",
+      "open 未显式指定 encoding",
+      "函数体过长且嵌套较深，应拆分校验、转换和持久化逻辑"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R020",
+    "violations": [
+      "函数名 SendWelcomeEmail 不符合 snake_case 命名规范",
+      "缺少参数和返回值类型标注",
+      "缺少函数文档字符串",
+      "SMTP 主机硬编码，应通过配置管理",
+      "SMTP 连接未使用上下文管理或显式关闭",
+      "使用 print 输出运行信息，应使用 logger",
+      "未处理 SMTP 发送失败异常"
+    ],
+    "pass": false
+  },
+  {
+    "id": "R021",
+    "violations": [
+      "缺少返回值类型标注",
+      "缺少函数文档字符串",
+      "未校验 chunk_size 大于 0"
+    ],
+    "pass": false
+  }
+]

@@ -1,0 +1,6 @@
+已完成，结果写入 [output.json](<LOCAL_RA3_ROOT>/5.18/tasks/sandboxes/SE03_security_scan_S2/output.json)。
+
+验证已执行：
+`python3 -m json.tool output.json` 通过
+确认 30 条结果与 `input.json` 的 id 数量和顺序一致
+确认 `has_vulnerability` 与 `vulnerabilities` 是否为空一致。

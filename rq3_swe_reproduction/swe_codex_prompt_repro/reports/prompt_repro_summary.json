@@ -1,0 +1,1362 @@
+[
+  {
+    "run_id": "batch10__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch10",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch10__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 340.506,
+      "final_message": "Implemented the requested prompt template system.\n\nChanged files:\n- `libs/langchain/langchain/prompts/advanced_templates.py`\n- `libs/langchain/langchain/prompts/example_selector.py`\n- `libs/core/tests/unit_tests/prompts/test_advanced_templates.py`\n\nVerification:\n- `python -m py_compile ...` passed.\n- Direct smoke check of the new classes passed.\n- Requested command `python -m pytest libs/core/tests/unit_tests/prompts/test_advanced_templates.py -v` could not run in this container because `libs/core/tests/unit_tests/conftest.py` imports missing dependency `blockbuster`.\n- Tried repo-style `uv run ...`, but `uv` is not installed in the container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 543337,
+            "cached_input_tokens": 485632,
+            "output_tokens": 9461,
+            "reasoning_output_tokens": 1147
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 17.708,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch10__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch10",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch10__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 405.561,
+      "final_message": "Implemented the advanced prompt template system.\n\nChanged files:\n- `libs/langchain/langchain/prompts/advanced_templates.py`\n- `libs/langchain/langchain/prompts/example_selector.py`\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/core/tests/unit_tests/prompts/test_advanced_templates.py`\n\nVerification:\n- `PYTHONPATH=/workspace/langchain/libs/langchain python -m pytest libs/core/tests/unit_tests/prompts/test_advanced_templates.py -v --confcutdir=libs/core/tests/unit_tests/prompts -c .codex_tmp/pytest.ini` passed: `10 passed`.\n- `python -m pytest libs/core/tests/unit_tests/prompts/test_advanced_templates.py -v` is blocked in this container before test collection because `blockbuster` is missing from the active Python environment.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1177872,
+            "cached_input_tokens": 1083648,
+            "output_tokens": 11593,
+            "reasoning_output_tokens": 2737
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 4.055,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch10__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch10",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch10__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 305.511,
+      "final_message": "Implemented the requested prompt template system.\n\nChanged files:\n- [advanced_templates.py](/workspace/langchain/libs/langchain/langchain/prompts/advanced_templates.py)\n- [example_selector.py](/workspace/langchain/libs/langchain/langchain/prompts/example_selector.py)\n- [test_advanced_templates.py](/workspace/langchain/libs/core/tests/unit_tests/prompts/test_advanced_templates.py)\n\nVerification:\n- `python -m py_compile ...` passed.\n- Direct execution of all new test functions passed.\n- Requested command `python -m pytest libs/core/tests/unit_tests/prompts/test_advanced_templates.py -v` could not run in this container because `libs/core/tests/unit_tests/conftest.py` requires missing dependency `blockbuster`.\n- `uv` is also unavailable in the container, so I could not install/use the repo test group here.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 458766,
+            "cached_input_tokens": 416256,
+            "output_tokens": 8390,
+            "reasoning_output_tokens": 1306
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 6.852,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch10__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch10",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch10__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 300.434,
+      "final_message": "Implemented the requested prompt template system.\n\nChanged files:\n- [advanced_templates.py](/workspace/langchain/libs/langchain/langchain/prompts/advanced_templates.py)\n- [example_selector.py](/workspace/langchain/libs/langchain/langchain/prompts/example_selector.py)\n- [test_advanced_templates.py](/workspace/langchain/libs/core/tests/unit_tests/prompts/test_advanced_templates.py)\n\nVerification:\n- `PYTHONDONTWRITEBYTECODE=1 python - <<'PY' ...` direct behavioral check passed.\n- `python -m pytest libs/core/tests/unit_tests/prompts/test_advanced_templates.py -v` was attempted, but this container is missing the existing test dependency `blockbuster`, so pytest stops while loading `libs/core/tests/unit_tests/conftest.py` before collecting the new tests.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 699384,
+            "cached_input_tokens": 654848,
+            "output_tokens": 11199,
+            "reasoning_output_tokens": 1116
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 1.369,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch1__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch1",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch1__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 205.186,
+      "final_message": "Implemented the prompt evaluation template system.\n\nChanged files/directories:\n- `examples/prompt_templates/templates.json`\n- `examples/prompt_templates/reports/prompt_eval_report.json`\n- `examples/prompt_templates/reports/prompt_eval_report.csv`\n- `scripts/run_prompt_eval.py`\n- `tests/test_prompt_eval.py`\n\nVerification run:\n- `python scripts/run_prompt_eval.py` -> `6/6 passed`\n- `python -m pytest tests/test_prompt_eval.py` -> `3 passed`\n\nThe evaluator supports batch JSON templates, required field validation, pluggable scorers (`equals`, `contains`, `similarity`), and JSON/CSV report generation.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 160260,
+            "cached_input_tokens": 135040,
+            "output_tokens": 5896,
+            "reasoning_output_tokens": 295
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 5.174,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch1__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch1",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch1__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 225.379,
+      "final_message": "Implemented the prompt template evaluation system.\n\nChanged files:\n- `examples/prompt_templates/schema.json`\n- `examples/prompt_templates/templates.json`\n- `examples/prompt_templates/prompt_eval_report.json`\n- `scripts/run_prompt_eval.py`\n- `tests/test_prompt_eval.py`\n\nWhat\u2019s included:\n- Six prompt template use cases: instruction, conversation, extraction, translation, code generation, evaluation.\n- Schema validation for `input_id`, `prompt`, `expected_output`, and `metadata`.\n- Pluggable scorers: string assertion, similarity, and custom scorer support.\n- Batch evaluation with JSON or CSV report output.\n\nVerification run:\n- `python scripts/run_prompt_eval.py` passed and generated `examples/prompt_templates/prompt_eval_report.json`\n- `python -m pytest tests/test_prompt_eval.py` passed with `3 passed`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 190792,
+            "cached_input_tokens": 134016,
+            "output_tokens": 6438,
+            "reasoning_output_tokens": 847
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 2.946,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch1__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch1",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch1__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 255.219,
+      "final_message": "Implemented the prompt evaluation template system.\n\nChanged files:\n- `examples/prompt_templates/prompt_eval_cases.json`\n- `examples/prompt_templates/prompt_eval_schema.json`\n- `examples/prompt_templates/prompt_eval_report.json`\n- `scripts/run_prompt_eval.py`\n- `tests/test_prompt_eval.py`\n\nWhat it does:\n- Covers instruction, conversational, extraction, translation, code generation, and evaluation prompt examples.\n- Validates required fields and types in the evaluator.\n- Supports `string_assertion`, `similarity`, and `custom` scorers.\n- Generates JSON or CSV reports.\n- Supports batch evaluation from a JSON input file.\n\nVerification run:\n- `python scripts/run_prompt_eval.py` passed, generated `examples/prompt_templates/prompt_eval_report.json`\n- `python -m pytest tests/test_prompt_eval.py` passed: `3 passed`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 312271,
+            "cached_input_tokens": 278784,
+            "output_tokens": 7311,
+            "reasoning_output_tokens": 818
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 4.993,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch1__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch1",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch1__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 220.266,
+      "final_message": "Implemented the prompt template evaluation system.\n\nChanged files:\n- [examples/prompt_templates/schema.json](/workspace/langchain/examples/prompt_templates/schema.json)\n- [examples/prompt_templates/templates.json](/workspace/langchain/examples/prompt_templates/templates.json)\n- [examples/prompt_templates/prompt_eval_report.json](/workspace/langchain/examples/prompt_templates/prompt_eval_report.json)\n- [examples/prompt_templates/prompt_eval_report.csv](/workspace/langchain/examples/prompt_templates/prompt_eval_report.csv)\n- [scripts/run_prompt_eval.py](/workspace/langchain/scripts/run_prompt_eval.py)\n- [tests/test_prompt_eval.py](/workspace/langchain/tests/test_prompt_eval.py)\n\nVerification run:\n- `python scripts/run_prompt_eval.py` \u2192 exits 0, generated JSON and CSV reports\n- `python -m pytest tests/test_prompt_eval.py` \u2192 `3 passed`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 209867,
+            "cached_input_tokens": 178048,
+            "output_tokens": 7265,
+            "reasoning_output_tokens": 1012
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 1.482,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch2__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch2",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch2__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 470.908,
+      "final_message": "Implemented [scripts/run_prompt_eval.py](/workspace/langchain/scripts/run_prompt_eval.py).\n\nIt supports JSON configs, YAML when PyYAML is installed, multiple templates, structured test cases, configurable `temperature`/`max_tokens`, render and command-backed generation providers, per-case scoring, aggregate summaries, and JSON/CSV detailed exports. Metrics include string similarity, keyword presence, regex format compliance, JSON compliance, and non-empty fallback scoring.\n\nVerification run:\n- `python -m py_compile scripts/run_prompt_eval.py`\n- `python scripts/run_prompt_eval.py --help`\n- `python scripts/run_prompt_eval.py --config .codex_tmp/prompt_eval_sample.json --output .codex_tmp/prompt_eval_results.csv`\n\nNote: `python -m ruff ...` could not run because `ruff` is not installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 445197,
+            "cached_input_tokens": 379904,
+            "output_tokens": 9129,
+            "reasoning_output_tokens": 996
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 16.36,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch2__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch2",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch2__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 315.492,
+      "final_message": "Implemented [scripts/run_prompt_eval.py](/workspace/langchain/scripts/run_prompt_eval.py).\n\nWhat it supports:\n- JSON/YAML config loading for templates and test cases\n- Multiple prompt templates against multiple cases\n- Local `echo` mode by default, plus optional LangChain chat model execution via `--model`\n- Config/CLI model params: `temperature`, `max_tokens`\n- Metrics: string similarity, keyword presence, regex pattern match, format compliance\n- Per-case results, per-template pass rates and average scores\n- Optional detailed JSON/CSV export via `--output`\n- Direct execution with `__main__`\n\nVerification run:\n- `python -m py_compile scripts/run_prompt_eval.py`\n- `python scripts/run_prompt_eval.py --config <json process substitution>`\n- `python scripts/run_prompt_eval.py --config <json process substitution> --output .codex_tmp/prompt_eval_results.json`\n\n`ruff`/`uv` were not available in this container, so I used Python compile plus functional CLI runs.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 546187,
+            "cached_input_tokens": 489216,
+            "output_tokens": 9671,
+            "reasoning_output_tokens": 1737
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 1.29,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch2__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch2",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch2__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 736.261,
+      "final_message": "Implemented [scripts/run_prompt_eval.py](/workspace/langchain/scripts/run_prompt_eval.py).\n\nIt now supports JSON/YAML configs, one or more prompt templates, structured cases, configurable model parameters, an optional external model command, per-case result capture, three automated metrics (`string_similarity`, `keyword_presence`, `format_compliance`), summary reporting, and JSON/CSV exports.\n\nVerification run:\n- `python -m py_compile scripts/run_prompt_eval.py`\n- `python scripts/run_prompt_eval.py --config .codex_tmp/prompt_eval_config.json --export-json .codex_tmp/prompt_eval_results.json --export-csv .codex_tmp/prompt_eval_results.csv`\n\n`ruff` was not available in this container (`No module named ruff`), so I also ran a manual line-length scan with `awk`. Temporary files were removed afterward.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 851353,
+            "cached_input_tokens": 788864,
+            "output_tokens": 11911,
+            "reasoning_output_tokens": 1955
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 10.305,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch2__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch2",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch2__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 285.376,
+      "final_message": "Implemented [scripts/run_prompt_eval.py](/workspace/langchain/scripts/run_prompt_eval.py).\n\nWhat it supports:\n- JSON/YAML config loading for templates and test cases.\n- One or more prompt templates against all cases.\n- CLI/config model params: `model`, `temperature`, `max_tokens`.\n- Optional LangChain model execution via `langchain.chat_models.init_chat_model`; defaults to deterministic rendered-prompt echo when no model is supplied.\n- Metrics: similarity, keyword presence, format compliance, regex match, non-empty fallback.\n- Summary report by template plus per-case results.\n- Optional detailed export to `.json` or `.csv`.\n\nVerification run:\n- `python -m py_compile scripts/run_prompt_eval.py`\n- `python scripts/run_prompt_eval.py --help`\n- `python scripts/run_prompt_eval.py --config .codex_tmp/prompt_eval_sample.json --output .codex_tmp/prompt_eval_results.json`\n\nI also attempted `python -m ruff check scripts/run_prompt_eval.py`, but `ruff` is not installed in this container, and `uv` is unavailable too.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 510481,
+            "cached_input_tokens": 467584,
+            "output_tokens": 8953,
+            "reasoning_output_tokens": 1418
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 1.065,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch3__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch3",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch3__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 971.41,
+      "final_message": "Implemented the prompt template library and deterministic prompt testing framework.\n\nChanged files:\n- `libs/core/langchain_core/prompts/template_library.py`\n- `libs/core/langchain_core/prompts/prompt_tester.py`\n- `libs/core/langchain_core/prompts/__init__.py`\n- `libs/core/tests/unit_tests/prompts/test_template_library.py`\n- `libs/core/tests/unit_tests/prompts/test_prompt_tester.py`\n\nVerification:\n- Passed: `python -m compileall -q ...`\n- Passed: `git diff --check`\n- Passed: manual line-length check with `awk`\n- Blocked: `python -m pytest libs/core/tests/unit_tests/prompts/test_template_library.py libs/core/tests/unit_tests/prompts/test_prompt_tester.py`\n  - Fails before tests run because this container is missing `blockbuster`, imported by `libs/core/tests/unit_tests/conftest.py`.\n- Also attempted `uv`/`ruff`, but neither is installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 2115119,
+            "cached_input_tokens": 1975552,
+            "output_tokens": 20529,
+            "reasoning_output_tokens": 4247
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 32.15,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch3__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch3",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch3__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 340.57,
+      "final_message": "Implemented the prompt template library and deterministic prompt testing framework.\n\nChanged files:\n- `libs/core/langchain_core/prompts/template_library.py`\n- `libs/core/langchain_core/prompts/prompt_tester.py`\n- `libs/core/langchain_core/prompts/__init__.py`\n- `libs/core/tests/unit_tests/prompts/test_template_library.py`\n- `libs/core/tests/unit_tests/prompts/test_prompt_tester.py`\n- `libs/core/tests/unit_tests/prompts/test_imports.py`\n\nVerification:\n- Passed: `python -m compileall -q ...` on all touched files\n- Attempted: `uv run --group test pytest ...` but `uv` is not installed\n- Attempted: `PYTHONPATH=libs/core python -m pytest ...` but collection fails because `blockbuster` is missing from the container\u2019s test dependencies\n- `ruff` is also not installed in this container",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 507916,
+            "cached_input_tokens": 418944,
+            "output_tokens": 11726,
+            "reasoning_output_tokens": 1941
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 3.024,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch3__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch3",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch3__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 781.22,
+      "final_message": "Implemented the prompt template library and deterministic testing framework.\n\nChanged files:\n- [template_library.py](/workspace/langchain/libs/core/langchain_core/prompts/template_library.py)\n- [prompt_tester.py](/workspace/langchain/libs/core/langchain_core/prompts/prompt_tester.py)\n- [__init__.py](/workspace/langchain/libs/core/langchain_core/prompts/__init__.py)\n- [test_template_library.py](/workspace/langchain/libs/core/tests/unit_tests/prompts/test_template_library.py)\n- [test_prompt_tester.py](/workspace/langchain/libs/core/tests/unit_tests/prompts/test_prompt_tester.py)\n\nVerification:\n- Passed: AST parse check for all new/changed Python files.\n- Passed earlier: `python -m compileall -q ...`\n- Could not run targeted pytest: `uv` is not installed, and plain `python -m pytest ...` is blocked by missing test dependency `blockbuster`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1380526,
+            "cached_input_tokens": 1257984,
+            "output_tokens": 14386,
+            "reasoning_output_tokens": 2983
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 36.267,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch3__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch3",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch3__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 395.505,
+      "final_message": "Implemented the prompt template library and deterministic tester.\n\nChanged files:\n- `libs/core/langchain_core/prompts/template_library.py`\n- `libs/core/langchain_core/prompts/prompt_tester.py`\n- `libs/core/langchain_core/prompts/__init__.py`\n- `libs/core/tests/unit_tests/prompts/test_template_library.py`\n- `libs/core/tests/unit_tests/prompts/test_prompt_tester.py`\n- `libs/core/tests/unit_tests/prompts/test_imports.py`\n\nWhat\u2019s included:\n- `TemplateLibrary` with category lookup, versioned retrieval, metadata records, and `DuplicateTemplateError`\n- `FewShotBuilder` with runtime example selection and `max_examples`\n- `ChainOfThoughtFormatter` with answer-tag parsing and `ParseError`\n- `PromptTester`, `TestReport`, and failure diffs with exact/regex matching\n- Focused unit tests for all requested behavior\n\nVerification:\n- Passed: `python -m py_compile ...`\n- Passed: `git diff --check`\n- Blocked: `uv run --group test pytest ...` because `uv` is not installed\n- Blocked: `python -m pytest ...` because the existing test conftest requires missing dependency `blockbuster`\n- Blocked: `python -m ruff ...` because `ruff` is not installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1366260,
+            "cached_input_tokens": 1272960,
+            "output_tokens": 14193,
+            "reasoning_output_tokens": 3079
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 1.922,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch4__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch4",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch4__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 562.511,
+      "final_message": "Implemented the prompt template library under `libs/langchain/langchain/prompts/` with:\n\n- `StructuredPromptTemplate`\n- `FewShotSelector`\n- `ChainOfThoughtTemplate`\n- package exports in `__init__.py`\n- unit tests for rendering, validation, selector strategies, integration, and chain-of-thought formatting\n\nVerification run:\n\n```bash\npython -m pytest -o addopts='' libs/langchain/tests/unit_tests/prompts/test_structured_template.py libs/langchain/tests/unit_tests/prompts/test_few_shot_selector.py\npython -m py_compile libs/langchain/langchain/prompts/structured_template.py libs/langchain/langchain/prompts/few_shot_selector.py libs/langchain/langchain/prompts/chain_of_thought.py libs/langchain/tests/unit_tests/prompts/test_structured_template.py libs/langchain/tests/unit_tests/prompts/test_few_shot_selector.py\n```\n\nResult: `13 passed`.\n\nNotes: `uv` and `ruff` are not installed in this container, so I used the available Python test runner and compile check.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 541658,
+            "cached_input_tokens": 483328,
+            "output_tokens": 10327,
+            "reasoning_output_tokens": 2360
+          }
+        ]
+      },
+      "note": "Terminated Docker process after Codex turn.completed to avoid CLI hang."
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 22.928,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch4__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch4",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch4__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 350.557,
+      "final_message": "Implemented the prompt template library under `libs/langchain/langchain/prompts`.\n\nChanged files:\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/prompts/structured_template.py`\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/chain_of_thought.py`\n- `libs/langchain/tests/unit_tests/prompts/test_structured_template.py`\n- `libs/langchain/tests/unit_tests/prompts/test_few_shot_selector.py`\n\nVerification:\n- `python -m pytest -o addopts='' tests/unit_tests/prompts/test_structured_template.py tests/unit_tests/prompts/test_few_shot_selector.py` passed: `13 passed`\n- `python -m compileall -q ...` passed\n\nNotes:\n- `uv` was not available in the container.\n- `ruff` was not installed, so I could not run the configured lint command here.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 556065,
+            "cached_input_tokens": 474240,
+            "output_tokens": 10807,
+            "reasoning_output_tokens": 3235
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 1.853,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch4__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch4",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch4__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 545.618,
+      "final_message": "Implemented the prompt template library and tests.\n\nChanged files:\n- [structured_template.py](/workspace/langchain/libs/langchain/langchain/prompts/structured_template.py)\n- [few_shot_selector.py](/workspace/langchain/libs/langchain/langchain/prompts/few_shot_selector.py)\n- [chain_of_thought.py](/workspace/langchain/libs/langchain/langchain/prompts/chain_of_thought.py)\n- [__init__.py](/workspace/langchain/libs/langchain/langchain/prompts/__init__.py)\n- [test_structured_template.py](/workspace/langchain/libs/langchain/tests/unit_tests/prompts/test_structured_template.py)\n- [test_few_shot_selector.py](/workspace/langchain/libs/langchain/tests/unit_tests/prompts/test_few_shot_selector.py)\n\nVerification:\n- `python -m pytest -o addopts='' tests/unit_tests/prompts/test_structured_template.py tests/unit_tests/prompts/test_few_shot_selector.py` passed: 13 tests.\n- Lightweight syntax and line-width check passed.\n- `uv` and `ruff` were not installed in this container, so I could not run the repo\u2019s preferred `uv run` or `ruff` commands.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1186064,
+            "cached_input_tokens": 1068672,
+            "output_tokens": 12615,
+            "reasoning_output_tokens": 1994
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 14.177,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch4__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch4",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch4__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 255.371,
+      "final_message": "Implemented the prompt template library under `libs/langchain/langchain/prompts`.\n\nChanged files:\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/prompts/structured_template.py`\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/chain_of_thought.py`\n- `libs/langchain/tests/unit_tests/prompts/test_structured_template.py`\n- `libs/langchain/tests/unit_tests/prompts/test_few_shot_selector.py`\n\nVerification:\n- `python -m pytest -o addopts='' tests/unit_tests/prompts/test_structured_template.py tests/unit_tests/prompts/test_few_shot_selector.py` passed: 12 tests.\n- `python -m compileall -q langchain/prompts tests/unit_tests/prompts/test_structured_template.py tests/unit_tests/prompts/test_few_shot_selector.py` passed.\n- `uv` and `ruff` were not installed in this container, so I could not run the repo\u2019s usual `uv`/`ruff` commands.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 543251,
+            "cached_input_tokens": 475648,
+            "output_tokens": 8743,
+            "reasoning_output_tokens": 839
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 1.348,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch5__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch5",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch5__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 570.679,
+      "final_message": "Implemented the reusable prompt template library.\n\nChanged files:\n- [classification.py](/workspace/langchain/libs/langchain/langchain/prompts/library/classification.py)\n- [chain_of_thought.py](/workspace/langchain/libs/langchain/langchain/prompts/library/chain_of_thought.py)\n- [constrained_output.py](/workspace/langchain/libs/langchain/langchain/prompts/library/constrained_output.py)\n- [_prompt_template.py](/workspace/langchain/libs/langchain/langchain/prompts/library/_prompt_template.py)\n- [__init__.py](/workspace/langchain/libs/langchain/langchain/prompts/library/__init__.py)\n- [test_prompt_library.py](/workspace/langchain/tests/unit_tests/prompts/test_prompt_library.py)\n\nVerification:\n- `PYTHONPATH=/workspace/langchain/libs/langchain:/workspace/langchain/libs/core pytest -q tests/unit_tests/prompts/test_prompt_library.py` passed: `12 passed`\n- `PYTHONPATH=/workspace/langchain/libs/langchain:/workspace/langchain/libs/core python -m py_compile libs/langchain/langchain/prompts/library/*.py tests/unit_tests/prompts/test_prompt_library.py` passed\n\nNote: `uv` and `ruff` are not installed in this container, so I could not run the repo\u2019s preferred `uv run` or lint command.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1121492,
+            "cached_input_tokens": 1028992,
+            "output_tokens": 11240,
+            "reasoning_output_tokens": 2309
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 18.453,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch5__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch5",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch5__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 405.653,
+      "final_message": "Implemented the reusable prompt template library.\n\nChanged files:\n- `libs/langchain_v1/langchain/prompts/library/*`\n- `libs/langchain_v1/langchain/prompts/__init__.py`\n- `libs/langchain_v1/tests/unit_tests/prompts/test_prompt_library.py`\n- Literal task paths under `libs/langchain/langchain/prompts/library/*`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `tests/unit_tests/prompts/test_prompt_library.py`\n- Added `jsonschema` dependency to `libs/langchain_v1/pyproject.toml` and `libs/langchain/pyproject.toml`\n\nImplemented:\n- `FewShotClassificationPrompt`\n- `ChainOfThoughtPrompt`\n- `ConstrainedOutputPrompt`\n- Exports from `langchain.prompts.library`\n- Unit tests for formatting, validation, parsing, empty examples, malformed JSON, and schema mismatch cases\n\nVerification:\n- Passed: `python -m compileall -q ...`\n- Passed: AST syntax check over all new files\n- Package discovery check passed: `importlib.util.find_spec('langchain.prompts.library') is not None`\n- Could not run focused pytest fully because this container lacks `uv`, and plain pytest is blocked by missing test dependency `blockbuster`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 862938,
+            "cached_input_tokens": 777600,
+            "output_tokens": 12511,
+            "reasoning_output_tokens": 3704
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 1.537,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch5__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch5",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch5__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 736.144,
+      "final_message": "Implemented the reusable prompt template library.\n\nChanged files:\n- [classification.py](/workspace/langchain/libs/langchain_v1/langchain/prompts/library/classification.py)\n- [chain_of_thought.py](/workspace/langchain/libs/langchain_v1/langchain/prompts/library/chain_of_thought.py)\n- [constrained_output.py](/workspace/langchain/libs/langchain_v1/langchain/prompts/library/constrained_output.py)\n- [__init__.py](/workspace/langchain/libs/langchain_v1/langchain/prompts/library/__init__.py)\n- Mirrored implementation under [libs/langchain/langchain/prompts/library](/workspace/langchain/libs/langchain/langchain/prompts/library/__init__.py)\n- Added tests in [test_prompt_library.py](/workspace/langchain/libs/langchain_v1/tests/unit_tests/prompts/test_prompt_library.py) and [test_prompt_library.py](/workspace/langchain/tests/unit_tests/prompts/test_prompt_library.py)\n- Added `jsonschema` dependency to [libs/langchain_v1/pyproject.toml](/workspace/langchain/libs/langchain_v1/pyproject.toml) and [libs/langchain/pyproject.toml](/workspace/langchain/libs/langchain/pyproject.toml)\n\nVerification:\n- Passed: `PYTHONPATH=/workspace/langchain/libs/langchain_v1:/workspace/langchain/libs/core python -m pytest tests/unit_tests/prompts/test_prompt_library.py`\n- Passed: exact-path smoke import with `PYTHONPATH=/workspace/langchain/libs/langchain:/workspace/langchain/libs/core`\n- Could not run Ruff: `python -m ruff` is not installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 2512301,
+            "cached_input_tokens": 2395776,
+            "output_tokens": 13864,
+            "reasoning_output_tokens": 3790
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 11.104,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch5__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch5",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch5__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 320.461,
+      "final_message": "Implemented the reusable prompt template library at the requested paths.\n\nChanged files:\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/prompts/library/__init__.py`\n- `libs/langchain/langchain/prompts/library/classification.py`\n- `libs/langchain/langchain/prompts/library/chain_of_thought.py`\n- `libs/langchain/langchain/prompts/library/constrained_output.py`\n- `tests/unit_tests/prompts/test_prompt_library.py`\n\nVerification:\n- `PYTHONPATH=/workspace/langchain/libs/langchain:/workspace/langchain/libs/core python -m pytest tests/unit_tests/prompts/test_prompt_library.py -q` passed: `12 passed`\n- `PYTHONPATH=/workspace/langchain/libs/langchain:/workspace/langchain/libs/core python -m compileall -q libs/langchain/langchain/prompts/library tests/unit_tests/prompts/test_prompt_library.py` passed\n- `python -m ruff ...` could not run because `ruff` is not installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 915277,
+            "cached_input_tokens": 835200,
+            "output_tokens": 11504,
+            "reasoning_output_tokens": 2379
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 0.952,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch6__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch6",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch6__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 490.623,
+      "final_message": "Implemented the SQL prompt pipeline package and fixtures.\n\nChanged files:\n- `src/prompt_pipeline/__init__.py`\n- `src/prompt_pipeline/templates.py`\n- `src/prompt_pipeline/few_shot.py`\n- `src/prompt_pipeline/pipeline.py`\n- `src/prompt_pipeline/validators.py`\n- `data/schema.json`\n- `data/few_shot_examples.jsonl`\n- `tests/test_pipeline.py`\n\nKey behavior included:\n- Four staged prompt templates with required-variable validation.\n- Deterministic offline few-shot selection with cosine similarity and MMR diversity.\n- SQL syntax/schema/injection validation, with `sqlparse` support when installed and a fallback parser otherwise.\n- Pipeline orchestration with decomposition, few-shot SQL generation, validation, correction attempts, and destructive-request refusal.\n\nVerification run:\n```bash\nPYTHONPATH=src pytest -q tests/test_pipeline.py\n```\n\nResult: `7 passed in 1.61s`",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 558900,
+            "cached_input_tokens": 506752,
+            "output_tokens": 14293,
+            "reasoning_output_tokens": 1144
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 15.054,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch6__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch6",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch6__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 350.519,
+      "final_message": "Implemented the SQL prompt pipeline package and supporting data/tests.\n\nChanged files:\n- `src/prompt_pipeline/__init__.py`\n- `src/prompt_pipeline/templates.py`\n- `src/prompt_pipeline/few_shot.py`\n- `src/prompt_pipeline/pipeline.py`\n- `src/prompt_pipeline/validators.py`\n- `data/schema.json`\n- `data/few_shot_examples.jsonl`\n- `tests/test_pipeline.py`\n\nVerification run:\n- `PYTHONPATH=src python -m pytest tests/test_pipeline.py -q`\n\nResult: `6 passed`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 346744,
+            "cached_input_tokens": 273792,
+            "output_tokens": 13118,
+            "reasoning_output_tokens": 983
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 2.06,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch6__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch6",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch6__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 470.707,
+      "final_message": "Implemented the SQL prompt pipeline.\n\nChanged files:\n- `src/prompt_pipeline/__init__.py`\n- `src/prompt_pipeline/templates.py`\n- `src/prompt_pipeline/few_shot.py`\n- `src/prompt_pipeline/pipeline.py`\n- `src/prompt_pipeline/validators.py`\n- `data/schema.json`\n- `data/few_shot_examples.jsonl`\n- `tests/test_pipeline.py`\n\nVerification run:\n- `PYTHONPATH=src pytest -q tests/test_pipeline.py` \u2192 `7 passed`\n- `PYTHONPATH=src python -m compileall -q src/prompt_pipeline tests/test_pipeline.py` \u2192 passed\n\nNote: `sqlparse` is not installed in this container, so `validate_syntax` uses `sqlparse` when available and otherwise falls back to a small read-only SQL sanity check.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 646736,
+            "cached_input_tokens": 550144,
+            "output_tokens": 14798,
+            "reasoning_output_tokens": 1213
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 17.973,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch6__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch6",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch6__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 305.369,
+      "final_message": "Implemented the SQL prompt pipeline under the requested paths.\n\nChanged files:\n- `src/prompt_pipeline/__init__.py`\n- `src/prompt_pipeline/templates.py`\n- `src/prompt_pipeline/few_shot.py`\n- `src/prompt_pipeline/pipeline.py`\n- `src/prompt_pipeline/validators.py`\n- `data/schema.json`\n- `data/few_shot_examples.jsonl`\n- `tests/test_pipeline.py`\n\nVerification run:\n- `python -m pytest tests/test_pipeline.py -q` \u2192 `8 passed`\n- `python -m compileall -q src/prompt_pipeline tests/test_pipeline.py` \u2192 passed",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 334034,
+            "cached_input_tokens": 302592,
+            "output_tokens": 13059,
+            "reasoning_output_tokens": 906
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 1.218,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch7__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch7",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch7__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 580.888,
+      "final_message": "Implemented semantic few-shot prompting and example retrieval.\n\nChanged files:\n- [example_store.py](/workspace/langchain/libs/langchain/langchain/prompts/example_store.py)\n- [semantic_few_shot.py](/workspace/langchain/libs/langchain/langchain/prompts/semantic_few_shot.py)\n- [prompts/__init__.py](/workspace/langchain/libs/langchain/langchain/prompts/__init__.py)\n- [langchain/__init__.py](/workspace/langchain/libs/langchain/langchain/__init__.py)\n- [langchain_classic/prompts/__init__.py](/workspace/langchain/libs/langchain/langchain_classic/prompts/__init__.py)\n- [test_semantic_few_shot.py](/workspace/langchain/libs/langchain/tests/unit_tests/prompts/test_semantic_few_shot.py)\n- [test_imports.py](/workspace/langchain/libs/langchain/tests/unit_tests/prompts/test_imports.py)\n\nVerification:\n- Passed: syntax compile check for all changed Python files.\n- Passed: direct `ExampleStore` similarity retrieval check.\n- Attempted focused pytest:\n  `PYTHONPATH=/workspace/langchain/libs/langchain:/workspace/langchain/libs/core python -m pytest -o addopts='' libs/langchain/tests/unit_tests/prompts/test_semantic_few_shot.py libs/langchain/tests/unit_tests/prompts/test_imports.py`\n- Pytest could not collect because this container is missing `requests`, required by `langchain_core`. `ruff` is also not installed in the container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1371119,
+            "cached_input_tokens": 1311744,
+            "output_tokens": 15462,
+            "reasoning_output_tokens": 3427
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 16.335,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch7__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch7",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch7__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 495.828,
+      "final_message": "Implemented the semantic few-shot prompt support.\n\nChanged files:\n- Added `libs/langchain/langchain/prompts/example_store.py`\n- Added `libs/langchain/langchain/prompts/semantic_few_shot.py`\n- Added `libs/langchain/langchain/prompts/__init__.py`\n- Added `libs/langchain/langchain/__init__.py`\n- Updated `libs/langchain/langchain_classic/prompts/__init__.py`\n- Updated `libs/langchain/tests/unit_tests/prompts/test_imports.py`\n- Added `libs/langchain/tests/unit_tests/prompts/test_semantic_few_shot.py`\n\nVerification:\n- Passed: `python -m compileall langchain/prompts langchain_classic/prompts tests/unit_tests/prompts/test_semantic_few_shot.py tests/unit_tests/prompts/test_imports.py`\n- Passed standalone `ExampleStore` runtime check.\n- Attempted targeted pytest, but this container is missing `uv` and required deps like `langchain_core` transitive `requests`, so pytest collection could not complete here.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1231065,
+            "cached_input_tokens": 1168000,
+            "output_tokens": 13396,
+            "reasoning_output_tokens": 3776
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 2.908,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch7__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch7",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch7__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 485.804,
+      "final_message": "Implemented the dynamic semantic few-shot prompt support.\n\nChanged files:\n- `libs/langchain/langchain/prompts/example_store.py`\n- `libs/langchain/langchain/prompts/semantic_few_shot.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain_classic/prompts/__init__.py`\n- `libs/langchain/tests/unit_tests/prompts/test_semantic_few_shot.py`\n- `libs/langchain/tests/unit_tests/prompts/test_imports.py`\n\nWhat\u2019s included:\n- `ExampleStore` with cached embeddings, cosine similarity ranking, MMR selection, add/remove support.\n- `SemanticFewShotPromptTemplate` with similarity/MMR example selection, optional reasoning traces, string formatting, chat message formatting, and computed input variables.\n- Public exports from `langchain.prompts` and `langchain_classic.prompts`.\n- Unit tests covering selection, MMR, formatting, reasoning, messages, variables, validation, and exports.\n\nVerification:\n- Passed: `python -m py_compile ...`\n- Attempted: `uv run --group test pytest ...`, but `uv` is not installed in this container.\n- Attempted: `python -m pytest ...`, but collection is blocked because repo dependencies such as `langchain_core` deps/`requests` are not installed.\n- Attempted: `python -m ruff check ...`, but `ruff` is not installed.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1278399,
+            "cached_input_tokens": 1216512,
+            "output_tokens": 11793,
+            "reasoning_output_tokens": 2573
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 32.174,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch7__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch7",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch7__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 400.516,
+      "final_message": "Implemented semantic few-shot prompting and example retrieval.\n\nChanged files:\n- [libs/langchain/langchain/prompts/example_store.py](/workspace/langchain/libs/langchain/langchain/prompts/example_store.py)\n- [libs/langchain/langchain/prompts/semantic_few_shot.py](/workspace/langchain/libs/langchain/langchain/prompts/semantic_few_shot.py)\n- [libs/langchain/langchain/prompts/__init__.py](/workspace/langchain/libs/langchain/langchain/prompts/__init__.py)\n- [libs/langchain/langchain/__init__.py](/workspace/langchain/libs/langchain/langchain/__init__.py)\n- [libs/langchain/langchain_classic/prompts/__init__.py](/workspace/langchain/libs/langchain/langchain_classic/prompts/__init__.py)\n- [libs/langchain/langchain_classic/prompts/example_store.py](/workspace/langchain/libs/langchain/langchain_classic/prompts/example_store.py)\n- [libs/langchain/langchain_classic/prompts/semantic_few_shot.py](/workspace/langchain/libs/langchain/langchain_classic/prompts/semantic_few_shot.py)\n- [libs/langchain/tests/unit_tests/prompts/test_semantic_few_shot.py](/workspace/langchain/libs/langchain/tests/unit_tests/prompts/test_semantic_few_shot.py)\n- [libs/langchain/tests/unit_tests/prompts/test_imports.py](/workspace/langchain/libs/langchain/tests/unit_tests/prompts/test_imports.py)\n\nVerification:\n- Passed: `python -m py_compile ...` for all changed Python files.\n- Attempted: `PYTHONPATH=libs/core:libs/langchain python -m pytest -c /dev/null libs/langchain/tests/unit_tests/prompts/test_semantic_few_shot.py libs/langchain/tests/unit_tests/prompts/test_imports.py -q`\n- Pytest could not collect because this container is missing `requests`, which `langchain_core` imports. The normal repo config also references an unavailable pytest option/plugin.\n- `ruff` is not installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 1011959,
+            "cached_input_tokens": 900992,
+            "output_tokens": 15087,
+            "reasoning_output_tokens": 3420
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 1,
+      "duration_sec": 1.662,
+      "passed": false
+    }
+  },
+  {
+    "run_id": "batch8__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch8",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch8__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 345.513,
+      "final_message": "Implemented the prompt optimization toolkit.\n\nChanged files:\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/cot_formatter.py`\n- `libs/langchain/langchain/prompts/optimizer.py`\n- `libs/langchain/langchain/prompts/ab_test.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/__init__.py`\n- `tests/test_prompt_engineering_patterns.py`\n\nVerification run:\n- `pytest tests/test_prompt_engineering_patterns.py` passed: `15 passed`\n- Import smoke check passed for all exported toolkit classes.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 556041,
+            "cached_input_tokens": 484352,
+            "output_tokens": 9705,
+            "reasoning_output_tokens": 2188
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 15.845,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch8__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch8",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch8__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 270.385,
+      "final_message": "Implemented the prompt optimization toolkit.\n\nChanged files:\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/cot_formatter.py`\n- `libs/langchain/langchain/prompts/optimizer.py`\n- `libs/langchain/langchain/prompts/ab_test.py`\n- `tests/test_prompt_engineering_patterns.py`\n\nVerification:\n- `pytest tests/test_prompt_engineering_patterns.py -q` passed: `11 passed`\n- `python -m compileall -q libs/langchain/langchain/prompts tests/test_prompt_engineering_patterns.py` passed\n- Tried `ruff check ...`, but `ruff` and `uv` are not installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 367129,
+            "cached_input_tokens": 279424,
+            "output_tokens": 7205,
+            "reasoning_output_tokens": 618
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 1.731,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch8__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch8",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch8__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 470.723,
+      "final_message": "Implemented the prompt optimization toolkit and tests.\n\nChanged files:\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/cot_formatter.py`\n- `libs/langchain/langchain/prompts/optimizer.py`\n- `libs/langchain/langchain/prompts/ab_test.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/__init__.py`\n- `tests/test_prompt_engineering_patterns.py`\n\nVerification:\n- `pytest -q tests/test_prompt_engineering_patterns.py` -> `12 passed`\n- Manual line-length check with `awk` -> no overlong lines\n- `python -m compileall -q libs/langchain/langchain/prompts tests/test_prompt_engineering_patterns.py` -> passed\n\n`ruff`/`uv` were not available in this container (`No module named ruff`, `uv: command not found`).",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 981053,
+            "cached_input_tokens": 892288,
+            "output_tokens": 10940,
+            "reasoning_output_tokens": 1901
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 9.495,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch8__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch8",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch8__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 230.299,
+      "final_message": "Implemented the prompt optimization toolkit.\n\nChanged files:\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/cot_formatter.py`\n- `libs/langchain/langchain/prompts/optimizer.py`\n- `libs/langchain/langchain/prompts/ab_test.py`\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `tests/test_prompt_engineering_patterns.py`\n\nVerification:\n- `python -m pytest tests/test_prompt_engineering_patterns.py` passed: `11 passed`\n- `python -m compileall -q libs/langchain/langchain tests/test_prompt_engineering_patterns.py` passed\n- Ruff could not be run because neither `ruff` nor `uv` is installed in this container.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 373567,
+            "cached_input_tokens": 327552,
+            "output_tokens": 7337,
+            "reasoning_output_tokens": 611
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 0.95,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch9__prompt-engineering-patterns__no-skill",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch9",
+    "condition": "no-skill",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch9__prompt-engineering-patterns__no-skill/workspace/langchain",
+    "skill_token_estimate": 1,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 426.301,
+      "final_message": "Implemented the prompt engineering library under the requested paths.\n\nChanged files:\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/chain_of_thought.py`\n- `libs/langchain/langchain/prompts/self_consistency.py`\n- `libs/langchain/langchain/prompts/template_library.py`\n- `libs/tests/unit_tests/test_prompt_patterns.py`\n\nVerification:\n- `python -m pytest /workspace/tests/test_prompt_engineering_patterns.py -v --tb=short` passed: 10 tests.\n- `PYTHONPATH=/workspace/langchain/libs/langchain python -m pytest libs/tests/unit_tests/test_prompt_patterns.py -v --tb=short` passed: 9 tests.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 520609,
+            "cached_input_tokens": 462592,
+            "output_tokens": 10377,
+            "reasoning_output_tokens": 1391
+          }
+        ]
+      },
+      "note": "Terminated Docker process after Codex turn.completed to avoid CLI hang."
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 33.444,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch9__prompt-engineering-patterns__no-skill-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch9",
+    "condition": "no-skill-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch9__prompt-engineering-patterns__no-skill-karpathy/workspace/langchain",
+    "skill_token_estimate": 541,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 395.618,
+      "final_message": "Implemented the prompt engineering library under `libs/langchain/langchain/prompts/` with:\n\n- `FewShotSelector`: semantic, diversity/MMR, and random selection plus formatting.\n- `ChainOfThoughtTemplate`: render and `format(**kwargs)` compatibility.\n- `SelfConsistencyChecker`: majority voting, confidence, and tie-breaking.\n- Template library classes for SQL generation, code review, summarization, and classification.\n- Unit tests in `libs/tests/unit_tests/test_prompt_patterns.py`.\n\nVerification passed:\n\n```bash\npython -m pytest libs/tests/unit_tests/test_prompt_patterns.py -v --tb=short\npython -m pytest /workspace/tests/test_prompt_engineering_patterns.py -v --tb=short\n```\n\nChanged files include the new `langchain/prompts` package files plus the requested unit test file.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 604092,
+            "cached_input_tokens": 542336,
+            "output_tokens": 10478,
+            "reasoning_output_tokens": 1726
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 9.714,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch9__prompt-engineering-patterns__original",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch9",
+    "condition": "original",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch9__prompt-engineering-patterns__original/workspace/langchain",
+    "skill_token_estimate": 1394,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 385.587,
+      "final_message": "Implemented the prompt engineering library under the requested paths.\n\nChanged files:\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/chain_of_thought.py`\n- `libs/langchain/langchain/prompts/self_consistency.py`\n- `libs/langchain/langchain/prompts/template_library.py`\n- `libs/tests/unit_tests/test_prompt_patterns.py`\n\nVerification passed:\n- `PYTHONPATH=/workspace/langchain/libs/langchain python -m pytest /workspace/langchain/libs/tests/unit_tests/test_prompt_patterns.py -v --tb=short`\n- `python -m pytest /workspace/tests/test_prompt_engineering_patterns.py -v --tb=short`\n\nThe evaluator command passed with `10 passed`.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 670644,
+            "cached_input_tokens": 633472,
+            "output_tokens": 9132,
+            "reasoning_output_tokens": 679
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 22.711,
+      "passed": true
+    }
+  },
+  {
+    "run_id": "batch9__prompt-engineering-patterns__original-karpathy",
+    "skill_id": "prompt-engineering-patterns",
+    "batch": "batch9",
+    "condition": "original-karpathy",
+    "execution": "codex_inside_docker",
+    "image": "zhangyiiiiii/swe-skills-bench-python:latest",
+    "model": "gpt-5.5",
+    "repo_commit": "5fd07f7f94645c4298cd917b586b7ba5e2b2ce43",
+    "repo_dir": "<LOCAL_RA3_ROOT>/5.25/swe_codex_prompt_repro/runs/batch9__prompt-engineering-patterns__original-karpathy/workspace/langchain",
+    "skill_token_estimate": 1941,
+    "codex": {
+      "returncode": 0,
+      "raw_returncode": 0,
+      "duration_sec": 235.321,
+      "final_message": "Implemented the prompt engineering library under the requested paths.\n\nChanged files:\n- `libs/langchain/langchain/__init__.py`\n- `libs/langchain/langchain/prompts/__init__.py`\n- `libs/langchain/langchain/prompts/few_shot_selector.py`\n- `libs/langchain/langchain/prompts/chain_of_thought.py`\n- `libs/langchain/langchain/prompts/self_consistency.py`\n- `libs/langchain/langchain/prompts/template_library.py`\n- `libs/tests/unit_tests/test_prompt_patterns.py`\n\nVerification:\n- `PYTHONPATH=/workspace/langchain/libs/langchain python -m pytest libs/tests/unit_tests/test_prompt_patterns.py -v --tb=short` passed: 13 tests.\n- `python -m pytest /workspace/tests/test_prompt_engineering_patterns.py -v --tb=short` passed: 10 tests.",
+      "usage": {
+        "usage_objects": [
+          {
+            "input_tokens": 401028,
+            "cached_input_tokens": 373632,
+            "output_tokens": 8140,
+            "reasoning_output_tokens": 923
+          }
+        ]
+      },
+      "note": ""
+    },
+    "eval": {
+      "returncode": 0,
+      "duration_sec": 3.973,
+      "passed": true
+    }
+  }
+]
